@@ -49,6 +49,12 @@ class NowPlayingActivity : AppCompatActivity() {
         })
     }
 
+    override fun onResume() {
+        super.onResume()
+        // 下雪插件:开关打开才显示,关闭则不生效
+        b.snow.visibility = if (Prefs.isSnow(this)) android.view.View.VISIBLE else android.view.View.GONE
+    }
+
     override fun onStart() {
         super.onStart()
         started = true
@@ -71,7 +77,12 @@ class NowPlayingActivity : AppCompatActivity() {
         val item = p.currentMediaItem ?: run { finish(); return }
         b.title.text = item.mediaMetadata.title
         b.artist.text = item.mediaMetadata.artist
-        if (item.mediaId != lastId) { lastId = item.mediaId; ArtLoader.load(b.art, item, 1024, 0) }
+        if (item.mediaId != lastId) {
+            lastId = item.mediaId
+            // 换背景:开启"始终使用"时直接显示所选背景,否则歌曲没有封面时才显示
+            if (Backgrounds.always(this)) b.art.setImageDrawable(Backgrounds.drawable(this))
+            else ArtLoader.load(b.art, item, 1024, 0) { Backgrounds.drawable(this) }
+        }
         b.play.setImageResource(if (p.isPlaying) R.drawable.pause_light else R.drawable.play_light)
         tint(b.shuffle, p.shuffleModeEnabled)
         b.repeat.setImageResource(if (p.repeatMode == Player.REPEAT_MODE_ONE) R.drawable.ic_repeat_one else R.drawable.ic_repeat)

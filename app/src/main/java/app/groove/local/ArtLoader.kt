@@ -28,26 +28,31 @@ object ArtLoader {
     fun load(v: ImageView, s: Song, size: Int = 256, placeholder: Int = R.drawable.ic_missing_album_art) =
         load(v, s.uri, size, placeholder)
 
-    fun load(v: ImageView, item: MediaItem, size: Int = 256, placeholder: Int = R.drawable.ic_missing_album_art) {
+    /** [fallback]:歌曲没有内嵌封面(或读取失败)时显示的图片(这里用所选的播放器背景);有封面时不会闪现它 */
+    fun load(v: ImageView, item: MediaItem, size: Int = 256, placeholder: Int = R.drawable.ic_missing_album_art, fallback: (() -> android.graphics.drawable.Drawable?)? = null) {
         val uri = item.localConfiguration?.uri ?: return
-        load(v, uri, size, placeholder)
+        load(v, uri, size, placeholder, fallback)
     }
 
-    fun load(v: ImageView, uri: Uri, size: Int, placeholder: Int) {
+    fun load(v: ImageView, uri: Uri, size: Int, placeholder: Int, fallback: (() -> android.graphics.drawable.Drawable?)? = null) {
         val key = "$uri@$size"
         v.setTag(R.id.art_tag, key)
         cache.get(key)?.let { v.setImageBitmap(it); return }
         if (placeholder != 0) v.setImageResource(placeholder) else v.setImageDrawable(null)
         val app = v.context.applicationContext
         pool.execute {
-            val bmp = try { decode(app, uri, size) } catch (e: Exception) { null } ?: return@execute
+            val bmp = try { embedded(app, uri, size) } catch (e: Exception) { null }
+            if (bmp == null) {
+                if (fallback != null) main.post { if (v.getTag(R.id.art_tag) == key) v.setImageDrawable(fallback()) }
+                return@execute
+            }
             cache.put(key, bmp)
             main.post { if (v.getTag(R.id.art_tag) == key) v.setImageBitmap(bmp) }
         }
     }
 
     // 只读取音频文件内嵌的封面，不读取文件夹里的本地图片
-    private fun decode(ctx: Context, uri: Uri, size: Int): Bitmap? {
+    fun embedded(ctx: Context, uri: Uri, size: Int): Bitmap? {
         val r = MediaMetadataRetriever()
         try {
             r.setDataSource(ctx, uri)

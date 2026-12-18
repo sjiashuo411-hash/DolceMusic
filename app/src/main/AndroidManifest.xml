@@ -17,6 +17,7 @@
         <activity android:name=".EqualizerActivity" />
         <activity android:name=".SettingsActivity" />
         <activity android:name=".AboutActivity" />
+        <activity android:name=".BackgroundActivity" />
         <activity android:name=".NowPlayingActivity" android:launchMode="singleTop" />
         <service android:name=".PlaybackService" android:exported="true" android:foregroundServiceType="mediaPlayback">
             <intent-filter><action android:name="androidx.media3.session.MediaSessionService" /></intent-filter>

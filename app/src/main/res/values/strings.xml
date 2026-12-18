@@ -36,6 +36,17 @@
 
     <string name="section_appearance">外观</string>
     <string name="section_more">更多</string>
+    <string name="section_plugins">高级</string>
+    <string name="bg_title">换背景</string>
+    <string name="bg_title_desc">更换播放器背景图,可使用相册图片</string>
+    <string name="bg_pick">相册选取</string>
+    <string name="bg_always">始终使用此背景</string>
+    <string name="bg_always_desc">关闭时,仅在歌曲没有封面时显示</string>
+    <string name="bg_failed">图片读取失败</string>
+    <string name="bg_delete_title">删除这张背景?</string>
+    <string name="delete">删除</string>
+    <string name="plugin_snow">下雪效果</string>
+    <string name="plugin_snow_desc">开启后,播放界面会飘落雪花;关闭则不生效</string>
     <string name="night_mode">夜间模式</string>
     <string name="night_mode_desc">关闭后使用白天模式</string>
     <string name="about_player">关于播放器</string>

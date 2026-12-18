@@ -14,6 +14,11 @@ class SettingsActivity : AppCompatActivity() {
         b.switchNight.isChecked = Prefs.isNight(this)   // 默认夜间模式
         b.switchNight.setOnCheckedChangeListener { _, on -> Prefs.setNight(this, on) }  // 切换后 Activity 会自动重建
         b.rowNight.setOnClickListener { b.switchNight.toggle() }
+        // 高级:下雪效果 / 换背景
+        b.switchSnow.isChecked = Prefs.isSnow(this)
+        b.switchSnow.setOnCheckedChangeListener { _, on -> Prefs.setSnow(this, on) }
+        b.rowSnow.setOnClickListener { b.switchSnow.toggle() }
+        b.rowBg.setOnClickListener { startActivity(Intent(this, BackgroundActivity::class.java)) }
         b.rowAbout.setOnClickListener { startActivity(Intent(this, AboutActivity::class.java)) }
     }
 }
