@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="theme">#0078D7</color>
+    <color name="mini_player">#F2045BA4</color>
+    <color name="now_playing_default">#666666</color>
+    <color name="white_60">#99FFFFFF</color>
+    <color name="white_20">#33FFFFFF</color>
+    <color name="white_40">#64FFFFFF</color>
+    <color name="white_10">#1AFFFFFF</color>
+
+    <!-- 白天模式配色(values-night 里是夜间模式,即原版 Groove 的深色配色) -->
+    <color name="bg">#FFFFFF</color>
+    <color name="header">#F2F2F2</color>
+    <color name="toolbar">#E6E6E6</color>
+    <color name="text_primary">#FF111111</color>
+    <color name="text_secondary">#99000000</color>
+    <color name="icon">#FF111111</color>
+    <color name="ripple">#1A000000</color>
+</resources>

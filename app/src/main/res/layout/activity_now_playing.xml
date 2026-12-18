@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/now_playing_default">
+    <ImageView android:id="@+id/art" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" />
+    <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/now_playing_gradient" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:fitsSystemWindows="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical">
+            <ImageButton android:id="@+id/back" android:layout_width="56dp" android:layout_height="56dp" android:padding="16dp" android:src="@drawable/ic_back"
+                android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@null" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/now_playing" android:textColor="#FFFFFF"
+                android:textSize="18sp" android:fontFamily="@font/roboto_light" />
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="24dp" android:paddingBottom="24dp">
+            <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="28sp" android:fontFamily="@font/roboto_light"
+                android:textColor="#FFFFFF" android:maxLines="2" android:ellipsize="end" />
+            <TextView android:id="@+id/artist" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:fontFamily="@font/roboto_regular"
+                android:textColor="@color/white_60" android:singleLine="true" android:ellipsize="end" />
+            <SeekBar android:id="@+id/seek" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp"
+                android:paddingHorizontal="0dp" android:progressTint="@color/theme" android:thumbTint="@color/theme" android:progressBackgroundTint="@color/white_40" />
+            <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:id="@+id/pos" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white_60" android:textSize="12sp" />
+                <TextView android:id="@+id/dur" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:textColor="@color/white_60" android:textSize="12sp" />
+            </RelativeLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:gravity="center_vertical">
+                <ImageButton android:id="@+id/shuffle" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:padding="12dp" android:src="@drawable/ic_shuffle"
+                    android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@null" />
+                <ImageButton android:id="@+id/prev" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:padding="14dp" android:scaleType="fitCenter" android:src="@drawable/previous_light"
+                    android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@null" />
+                <ImageButton android:id="@+id/play" android:layout_width="72dp" android:layout_height="72dp" android:padding="22dp" android:scaleType="fitCenter" android:src="@drawable/play_light"
+                    android:background="@drawable/bg_play_circle" android:contentDescription="@null" />
+                <ImageButton android:id="@+id/next" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:padding="14dp" android:scaleType="fitCenter" android:src="@drawable/skip_light"
+                    android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@null" />
+                <ImageButton android:id="@+id/repeat" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:padding="12dp" android:src="@drawable/ic_repeat"
+                    android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@null" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

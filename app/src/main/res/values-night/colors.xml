@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#101010</color>
+    <color name="header">#171717</color>
+    <color name="toolbar">#2B2B2B</color>
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#99FFFFFF</color>
+    <color name="icon">#FFFFFFFF</color>
+    <color name="ripple">#1AFFFFFF</color>
+</resources>

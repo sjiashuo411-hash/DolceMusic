@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/bg">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="56dp"
+        android:background="@color/header" app:title="@string/app_name" app:titleTextColor="@color/text_primary" app:titleTextAppearance="@style/ToolbarTitle" />
+    <com.google.android.material.tabs.TabLayout android:id="@+id/tabs" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@color/header" app:tabMode="fixed" app:tabGravity="fill" app:tabIndicatorColor="@color/theme" app:tabIndicatorHeight="3dp"
+        app:tabTextColor="@color/text_secondary" app:tabSelectedTextColor="@color/text_primary" app:tabTextAppearance="@style/TabText" app:tabRippleColor="@color/ripple" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.viewpager2.widget.ViewPager2 android:id="@+id/pager" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <LinearLayout android:id="@+id/permissionGroup" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:orientation="vertical" android:gravity="center" android:visibility="gone">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/need_permission"
+                android:textColor="@color/text_secondary" android:textSize="16sp" android:fontFamily="@font/roboto_light" />
+            <Button android:id="@+id/grantButton" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:text="@string/grant" android:backgroundTint="@color/theme" android:textColor="#FFFFFF" />
+        </LinearLayout>
+    </FrameLayout>
+    <app.groove.local.MiniPlayerView android:id="@+id/miniPlayer" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>
