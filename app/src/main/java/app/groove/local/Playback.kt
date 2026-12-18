@@ -35,7 +35,7 @@ class PlaybackService : MediaSessionService() {
             override fun onAudioSessionIdChanged(audioSessionId: Int) { EqEngine.attach(this@PlaybackService, audioSessionId) }
         })
         val open = PendingIntent.getActivity(this, 0, Intent(this, NowPlayingActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-        session = MediaSession.Builder(this, player).setSessionActivity(open).build()
+        session = MediaSession.Builder(this, player).setSessionActivity(open).setBitmapLoader(GrooveBitmapLoader(this)).build()
     }
 
     override fun onGetSession(info: MediaSession.ControllerInfo) = session
@@ -79,7 +79,7 @@ object PlayerConnection {
     }
 
     private fun item(s: Song) = MediaItem.Builder().setMediaId(s.id.toString()).setUri(s.uri)
-        .setMediaMetadata(MediaMetadata.Builder().setTitle(s.title).setArtist(s.artist).setAlbumTitle(s.album)
+        .setMediaMetadata(MediaMetadata.Builder().setTitle(s.title).setArtist(s.artist).setAlbumTitle(s.album).setArtworkUri(GrooveBitmapLoader.artUri(s.uri))
             .setExtras(Bundle().apply { putLong("albumId", s.albumId) }).build()).build()
 
     /** Calls [cb] with the current media id whenever it changes, while [owner] is started. */

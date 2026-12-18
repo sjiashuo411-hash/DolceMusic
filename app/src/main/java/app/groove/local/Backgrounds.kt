@@ -14,15 +14,10 @@ import java.io.FileOutputStream
 import java.io.InputStream
 import kotlin.math.max
 
-/** 播放器背景图:内置背景 + 用户从相册添加的自定义图片 */
+/** 播放器背景图:内置 3 张 + 用户从相册添加的自定义图片 */
 object Backgrounds {
-    /**
-     * 内置背景:麦田、SCP Eve
-     * 星空图 default_cover 没有提交到仓库,先去掉;
-     * 把图片放到 res/drawable-nodpi/default_cover.jpg 后,
-     * 可把 R.drawable.default_cover 加回数组最前面。
-     */
-    val builtin = intArrayOf(R.drawable.bg_wheat, R.drawable.bg_scp_eve)
+    /** 内置背景:星空(原默认封面)、阿楞、SCP Eve */
+    val builtin = intArrayOf(R.drawable.default_cover, R.drawable.bg_wheat, R.drawable.bg_scp_eve)
 
     private var cacheKey: String? = null
     private var cacheBmp: Bitmap? = null
@@ -62,17 +57,17 @@ object Backgrounds {
 
     /** 从相册选的图片:缩小到长边 2048 以内,存到应用私有目录(之后不再依赖相册权限) */
     fun addCustom(c: Context, uri: Uri): File? {
-        return try {
-            var bmp = decodeSampled({ c.contentResolver.openInputStream(uri) }, 2048) ?: return null
-            val rot = exifRotation(c, uri)
-            if (rot != 0) bmp = Bitmap.createBitmap(bmp, 0, 0, bmp.width, bmp.height, Matrix().apply { postRotate(rot.toFloat()) }, true)
-            val side = max(bmp.width, bmp.height)
-            if (side > 2048) { val k = 2048f / side; bmp = Bitmap.createScaledBitmap(bmp, (bmp.width * k).toInt(), (bmp.height * k).toInt(), true) }
-            val f = File(dir(c), "bg_${System.currentTimeMillis()}.jpg")
-            FileOutputStream(f).use { bmp.compress(Bitmap.CompressFormat.JPEG, 90, it) }
-            f
-        } catch (e: Throwable) { null }
-    }
+    return try {
+        var bmp = decodeSampled({ c.contentResolver.openInputStream(uri) }, 2048) ?: return null
+        val rot = exifRotation(c, uri)
+        if (rot != 0) bmp = Bitmap.createBitmap(bmp, 0, 0, bmp.width, bmp.height, Matrix().apply { postRotate(rot.toFloat()) }, true)
+        val side = max(bmp.width, bmp.height)
+        if (side > 2048) { val k = 2048f / side; bmp = Bitmap.createScaledBitmap(bmp, (bmp.width * k).toInt(), (bmp.height * k).toInt(), true) }
+        val f = File(dir(c), "bg_${System.currentTimeMillis()}.jpg")
+        FileOutputStream(f).use { bmp.compress(Bitmap.CompressFormat.JPEG, 90, it) }
+        f
+    } catch (e: Throwable) { null }
+}
 
     fun decodeSampled(open: () -> InputStream?, maxSide: Int): Bitmap? {
         val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
