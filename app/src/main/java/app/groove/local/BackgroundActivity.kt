@@ -49,9 +49,6 @@ class BackgroundActivity : AppCompatActivity() {
         super.onCreate(s)
         b = ActivityBackgroundBinding.inflate(layoutInflater); setContentView(b.root)
         b.toolbar.setNavigationOnClickListener { finish() }
-        b.switchAlways.isChecked = Backgrounds.always(this)
-        b.switchAlways.setOnCheckedChangeListener { _, on -> Backgrounds.setAlways(this, on) }
-        b.rowAlways.setOnClickListener { b.switchAlways.toggle() }
         b.list.layoutManager = GridLayoutManager(this, 4)
         b.list.adapter = adapter
         b.pick.setOnClickListener { picker.launch("image/*") }

@@ -29,7 +29,7 @@ class GrooveBitmapLoader(ctx: Context) : BitmapLoader {
 
     override fun loadBitmap(uri: Uri): ListenableFuture<Bitmap> = executor.submit(Callable<Bitmap> {
         val song = uri.getQueryParameter("src")?.let { Uri.parse(it) }
-        val art = if (song != null) try { ArtLoader.embedded(app, song, 512) } catch (e: Exception) { null } else null
+        val art = if (song != null) try { ArtLoader.cover(app, song, 512) } catch (e: Exception) { null } else null
         art ?: fallback()
     })
 

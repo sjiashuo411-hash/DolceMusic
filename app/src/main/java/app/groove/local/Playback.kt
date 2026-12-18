@@ -108,7 +108,7 @@ object PlayerConnection {
 
     private fun item(s: Song) = MediaItem.Builder().setMediaId(s.id.toString()).setUri(s.uri)
         .setMediaMetadata(MediaMetadata.Builder().setTitle(s.title).setArtist(s.artist).setAlbumTitle(s.album).setArtworkUri(GrooveBitmapLoader.artUri(s.uri))
-            .setExtras(Bundle().apply { putLong("albumId", s.albumId) }).build()).build()
+            .setExtras(Bundle().apply { putLong("albumId", s.albumId); putString("fileName", s.fileName); putString("path", s.path) }).build()).build()
 
     /** 保存当前队列、歌曲、进度和播放模式,供下次启动恢复和桌面小组件显示 */
     fun saveLast(ctx: Context, player: Player) {
@@ -130,6 +130,7 @@ object PlayerConnection {
             .putString("last_title", current.mediaMetadata.title?.toString())
             .putString("last_artist", current.mediaMetadata.artist?.toString())
             .putString("last_uri", current.localConfiguration?.uri?.toString())
+            .putLong("last_album_id", current.mediaMetadata.extras?.getLong("albumId", -1L) ?: -1L)
             .putBoolean("last_playing", player.isPlaying)
             .apply()
         if (changed) GrooveWidgetProvider.updateAll(ctx)
@@ -139,7 +140,7 @@ object PlayerConnection {
         Prefs.sp(ctx).edit()
             .remove("last_queue").remove("last_song_id").remove("last_index")
             .remove("last_position").remove("last_shuffle").remove("last_repeat")
-            .remove("last_title").remove("last_artist").remove("last_uri")
+            .remove("last_title").remove("last_artist").remove("last_uri").remove("last_album_id")
             .putBoolean("last_playing", false)
             .apply()
         GrooveWidgetProvider.updateAll(ctx)

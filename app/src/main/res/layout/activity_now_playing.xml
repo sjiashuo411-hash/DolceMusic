@@ -10,7 +10,13 @@
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/now_playing" android:textColor="#FFFFFF"
                 android:textSize="18sp" android:fontFamily="@font/roboto_light" />
         </LinearLayout>
-        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <!-- 歌词区:高级设置里打开歌词开关后显示,左对齐,当前行放大;关闭时整块隐藏 -->
+        <ScrollView android:id="@+id/lyricsScroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:clipToPadding="false" android:fadeScrollbars="true" android:paddingHorizontal="24dp"
+            android:paddingVertical="48dp" android:scrollbars="none" android:visibility="gone">
+            <LinearLayout android:id="@+id/lyricsList" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </ScrollView>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="24dp" android:paddingBottom="24dp">
             <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="28sp" android:fontFamily="@font/roboto_light"
                 android:textColor="#FFFFFF" android:maxLines="2" android:ellipsize="end" />

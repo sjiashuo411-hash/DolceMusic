@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 注意:桌面小组件(RemoteViews)只支持有限的控件,
-     不能用普通 View 做分隔,也不要用自定义字体和矢量图,否则桌面会报"载入窗口小部件时出现问题" -->
+     不能用普通 View 做分隔,也不要用自定义字体和矢量图,否则桌面会报"载入窗口小部件时出现问题"。
+     这里是夜间模式的初始样子,白天模式的浅底黑字由 GrooveWidgetProvider 更新时切换;
+     封面圆角也是更新时把图片切成圆角再传给桌面。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widgetRoot" android:layout_width="match_parent" android:layout_height="match_parent"
     android:background="@drawable/widget_bg" android:orientation="vertical" android:padding="14dp">
@@ -9,9 +11,9 @@
             android:layout_gravity="start|center_vertical"
             android:contentDescription="@null" android:scaleType="centerCrop"
             android:src="@drawable/default_notification_art" />
-        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:alpha="0.6"
+        <ImageView android:id="@+id/widgetLogo" android:layout_width="24dp" android:layout_height="24dp"
             android:layout_gravity="end|center_vertical"
-            android:contentDescription="@null" android:src="@mipmap/ic_launcher" />
+            android:contentDescription="@null" android:src="@drawable/widget_logo_white" />
     </FrameLayout>
     <TextView android:id="@+id/widgetTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="10dp" android:ellipsize="end"
@@ -22,15 +24,15 @@
         android:singleLine="true" android:text="@string/widget_no_song" android:textColor="@color/white_60" android:textSize="13sp" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="10dp"
         android:gravity="center_vertical" android:orientation="horizontal">
-        <ImageButton android:id="@+id/widgetFavorite" android:layout_width="40dp" android:layout_height="40dp"
+        <ImageButton android:id="@+id/widgetPlay" android:layout_width="40dp" android:layout_height="40dp"
             android:background="@drawable/widget_button_bg" android:contentDescription="@null"
-            android:padding="9dp" android:scaleType="fitCenter" android:src="@drawable/widget_favorite_border" />
-        <LinearLayout android:layout_width="0dp" android:layout_height="40dp" android:layout_marginStart="8dp"
+            android:padding="11dp" android:scaleType="fitCenter" android:src="@drawable/play_light" />
+        <LinearLayout android:id="@+id/widgetPill" android:layout_width="0dp" android:layout_height="40dp" android:layout_marginStart="8dp"
             android:layout_weight="1" android:background="@drawable/widget_button_bg"
             android:gravity="center" android:orientation="horizontal">
-            <ImageButton android:id="@+id/widgetPlay" android:layout_width="44dp" android:layout_height="40dp"
+            <ImageButton android:id="@+id/widgetPrev" android:layout_width="44dp" android:layout_height="40dp"
                 android:background="@android:color/transparent" android:contentDescription="@null"
-                android:padding="10dp" android:scaleType="fitCenter" android:src="@drawable/play_light" />
+                android:padding="10dp" android:scaleType="fitCenter" android:src="@drawable/previous_light" />
             <ImageButton android:id="@+id/widgetNext" android:layout_width="44dp" android:layout_height="40dp"
                 android:background="@android:color/transparent" android:contentDescription="@null"
                 android:padding="10dp" android:scaleType="fitCenter" android:src="@drawable/skip_light" />

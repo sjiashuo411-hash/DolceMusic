@@ -29,9 +29,7 @@ object Backgrounds {
     fun selected(c: Context): String = Prefs.sp(c).getString("bg_sel", "builtin:0") ?: "builtin:0"
     fun select(c: Context, key: String) { Prefs.sp(c).edit().putString("bg_sel", key).apply(); cacheKey = null }
 
-    /** 为 true 时播放界面始终显示所选背景(忽略歌曲封面);为 false 时仅在歌曲没有封面时显示 */
-    fun always(c: Context) = Prefs.sp(c).getBoolean("bg_always", false)
-    fun setAlways(c: Context, v: Boolean) { Prefs.sp(c).edit().putBoolean("bg_always", v).apply() }
+    // 播放界面背景规则:歌曲有封面就显示封面,没有封面才显示这里选的默认背景
 
     fun bitmap(c: Context): Bitmap? {
         val key = selected(c)

@@ -23,6 +23,10 @@ object Prefs {
     fun isSnow(c: Context) = sp(c).getBoolean("plugin_snow", false)
     fun setSnow(c: Context, v: Boolean) { sp(c).edit().putBoolean("plugin_snow", v).apply() }
 
+    /** 高级:歌词(默认关闭;打开后自动读取与歌曲同名的 .lrc 文件) */
+    fun isLyrics(c: Context) = sp(c).getBoolean("plugin_lyrics", false)
+    fun setLyrics(c: Context, v: Boolean) { sp(c).edit().putBoolean("plugin_lyrics", v).apply() }
+
     /**
      * 应用语言:system(跟随手机)/ zh-CN / en / ko / ja / hi。
      * 用 AppCompat 的 per-app language,切换后界面(含均衡器)自动重建为所选语言,
