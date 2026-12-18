@@ -54,7 +54,7 @@
     <string name="plugin_lyrics_desc">चालू करने पर गाने के समान नाम वाली .lrc फ़ाइल अपने आप पढ़कर प्लेयर पर दिखाता है</string>
     <string name="lyrics_none">बोल नहीं हैं</string>
     <string name="lyrics_permission_title">फ़ाइल अनुमति चाहिए</string>
-    <string name="lyrics_permission_desc">जब बोल फ़ाइल गाने के ही फ़ोल्डर में हो, तो उसे पढ़ने के लिए सभी फ़ाइलों की अनुमति चाहिए। 'अनुमति दें' दबाकर स्विच चालू करें और वापस आएँ।</string>
+    <string name="lyrics_permission_desc">जब बोल फ़ाइल गाने के ही फ़ोल्डर में हो, तो उसे पढ़ने के लिए सभी फ़ाइलों की अनुमति चाहिए। 「अनुमति दें」 दबाकर स्विच चालू करें और वापस आएँ।</string>
     <string name="lyrics_permission_go">अनुमति दें</string>
     <string name="night_mode">नाइट मोड</string>
     <string name="night_mode_desc">लाइट मोड के लिए बंद करें</string>

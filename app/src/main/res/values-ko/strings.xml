@@ -54,7 +54,7 @@
     <string name="plugin_lyrics_desc">켜면 노래와 같은 이름의 .lrc 가사 파일을 자동으로 읽어 재생 화면에 표시합니다</string>
     <string name="lyrics_none">가사 없음</string>
     <string name="lyrics_permission_title">파일 접근 권한 필요</string>
-    <string name="lyrics_permission_desc">가사 파일이 노래와 같은 폴더에 있을 때는 모든 파일 접근 권한이 필요합니다. '권한 허용'을 눌러 스위치를 켠 뒤 돌아오세요.</string>
+    <string name="lyrics_permission_desc">가사 파일이 노래와 같은 폴더에 있을 때는 모든 파일 접근 권한이 필요합니다. 「권한 허용」을 눌러 스위치를 켠 뒤 돌아오세요.</string>
     <string name="lyrics_permission_go">권한 허용</string>
     <string name="night_mode">야간 모드</string>
     <string name="night_mode_desc">끄면 라이트 모드를 사용합니다</string>
