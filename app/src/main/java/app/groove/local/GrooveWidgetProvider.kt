@@ -69,7 +69,6 @@ class GrooveWidgetProvider : AppWidgetProvider() {
                 val artist = sp.getString("last_artist", null)
                 val playing = sp.getBoolean("last_playing", false)
                 val uri = sp.getString("last_uri", null)
-                val albumId = sp.getLong("last_album_id", -1L)
                 val night = Prefs.isNight(app)
 
                 val views = RemoteViews(app.packageName, R.layout.widget_groove)
@@ -115,7 +114,7 @@ class GrooveWidgetProvider : AppWidgetProvider() {
                 )
 
                 val art = if (uri != null) {
-                    try { ArtLoader.cover(app, Uri.parse(uri), 256, albumId) } catch (e: Exception) { null }
+                    try { ArtLoader.cover(app, Uri.parse(uri), 256) } catch (e: Exception) { null }
                 } else null
                 val cover = art ?: BitmapFactory.decodeResource(
                     app.resources, R.drawable.default_notification_art
