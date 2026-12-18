@@ -1,27 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 注意:桌面小组件(RemoteViews)只支持有限的控件,
+     不能用普通 View 做分隔,也不要用自定义字体和矢量图,否则桌面会报"载入窗口小部件时出现问题" -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widgetRoot" android:layout_width="match_parent" android:layout_height="match_parent"
     android:background="@drawable/widget_bg" android:orientation="vertical" android:padding="14dp">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:gravity="center_vertical" android:orientation="horizontal">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="52dp">
         <ImageView android:id="@+id/widgetArt" android:layout_width="52dp" android:layout_height="52dp"
+            android:layout_gravity="start|center_vertical"
             android:contentDescription="@null" android:scaleType="centerCrop"
             android:src="@drawable/default_notification_art" />
-        <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
         <ImageView android:layout_width="24dp" android:layout_height="24dp" android:alpha="0.6"
+            android:layout_gravity="end|center_vertical"
             android:contentDescription="@null" android:src="@mipmap/ic_launcher" />
-    </LinearLayout>
+    </FrameLayout>
     <TextView android:id="@+id/widgetTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="10dp" android:ellipsize="end" android:fontFamily="@font/roboto_medium"
-        android:singleLine="true" android:text="@string/app_name" android:textColor="#FFFFFF" android:textSize="16sp" />
+        android:layout_marginTop="10dp" android:ellipsize="end"
+        android:singleLine="true" android:text="@string/app_name" android:textColor="#FFFFFF"
+        android:textSize="16sp" android:textStyle="bold" />
     <TextView android:id="@+id/widgetArtist" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="2dp" android:ellipsize="end" android:fontFamily="@font/roboto_light"
+        android:layout_marginTop="2dp" android:ellipsize="end"
         android:singleLine="true" android:text="@string/widget_no_song" android:textColor="@color/white_60" android:textSize="13sp" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="10dp"
         android:gravity="center_vertical" android:orientation="horizontal">
         <ImageButton android:id="@+id/widgetFavorite" android:layout_width="40dp" android:layout_height="40dp"
             android:background="@drawable/widget_button_bg" android:contentDescription="@null"
-            android:padding="9dp" android:scaleType="fitCenter" android:src="@drawable/ic_favorite_border" />
+            android:padding="9dp" android:scaleType="fitCenter" android:src="@drawable/widget_favorite_border" />
         <LinearLayout android:layout_width="0dp" android:layout_height="40dp" android:layout_marginStart="8dp"
             android:layout_weight="1" android:background="@drawable/widget_button_bg"
             android:gravity="center" android:orientation="horizontal">

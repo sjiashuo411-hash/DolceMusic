@@ -57,6 +57,7 @@ class GrooveWidgetProvider : AppWidgetProvider() {
             val app = context.applicationContext
             // 封面解码放后台线程,避免卡住桌面
             Thread {
+              try {
                 val sp = Prefs.sp(app)
                 val title = sp.getString("last_title", null)
                 val artist = sp.getString("last_artist", null)
@@ -74,14 +75,23 @@ class GrooveWidgetProvider : AppWidgetProvider() {
                 )
                 views.setImageViewResource(
                     R.id.widgetFavorite,
-                    if (songId > 0 && Prefs.isFavorite(app, songId)) R.drawable.ic_favorite
-                    else R.drawable.ic_favorite_border
+                    if (songId > 0 && Prefs.isFavorite(app, songId)) R.drawable.widget_favorite
+                    else R.drawable.widget_favorite_border
                 )
                 val art = if (uri != null) {
                     try { ArtLoader.embedded(app, Uri.parse(uri), 256) } catch (e: Exception) { null }
                 } else null
-                if (art != null) views.setImageViewBitmap(R.id.widgetArt, art)
-                else views.setImageViewResource(R.id.widgetArt, R.drawable.default_notification_art)
+                if (art != null) {
+                    // 缩到 256 以内再传给桌面,避免图片太大导致小组件更新失败
+                    val scaled = if (art.width > 256 || art.height > 256) {
+                        val ratio = 256f / maxOf(art.width, art.height)
+                        android.graphics.Bitmap.createScaledBitmap(
+                            art, (art.width * ratio).toInt().coerceAtLeast(1),
+                            (art.height * ratio).toInt().coerceAtLeast(1), true
+                        )
+                    } else art
+                    views.setImageViewBitmap(R.id.widgetArt, scaled)
+                } else views.setImageViewResource(R.id.widgetArt, R.drawable.default_notification_art)
 
                 val open = PendingIntent.getActivity(
                     app, 0,
@@ -95,6 +105,9 @@ class GrooveWidgetProvider : AppWidgetProvider() {
                 views.setOnClickPendingIntent(R.id.widgetFavorite, actionIntent(app, ACTION_FAVORITE, 3))
 
                 manager.updateAppWidget(id, views)
+              } catch (e: Exception) {
+                // 更新失败就保持桌面上的初始布局,不要让进程崩掉
+              }
             }.start()
         }
 
