@@ -5,6 +5,8 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
@@ -22,6 +24,15 @@ import androidx.media3.session.SessionToken
 
 class PlaybackService : MediaSessionService() {
     private var session: MediaSession? = null
+    private val handler = Handler(Looper.getMainLooper())
+
+    /** 每 3 秒保存一次播放进度,退出/被系统杀掉后也能恢复到上次没播完的位置 */
+    private val saveTick = object : Runnable {
+        override fun run() {
+            session?.player?.let { PlayerConnection.saveLast(this@PlaybackService, it) }
+            handler.postDelayed(this, 3000)
+        }
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -33,19 +44,36 @@ class PlaybackService : MediaSessionService() {
         EqEngine.attach(this, player.audioSessionId)
         player.addListener(object : Player.Listener {
             override fun onAudioSessionIdChanged(audioSessionId: Int) { EqEngine.attach(this@PlaybackService, audioSessionId) }
+            override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+                PlayerConnection.saveLast(this@PlaybackService, player)
+            }
+            override fun onIsPlayingChanged(isPlaying: Boolean) {
+                PlayerConnection.saveLast(this@PlaybackService, player)
+            }
+            override fun onPositionDiscontinuity(oldPosition: Player.PositionInfo, newPosition: Player.PositionInfo, reason: Int) {
+                PlayerConnection.saveLast(this@PlaybackService, player)
+            }
+            override fun onPlaybackStateChanged(playbackState: Int) {
+                if (playbackState == Player.STATE_ENDED) PlayerConnection.clearLast(this@PlaybackService)
+                else PlayerConnection.saveLast(this@PlaybackService, player)
+            }
         })
         val open = PendingIntent.getActivity(this, 0, Intent(this, NowPlayingActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         session = MediaSession.Builder(this, player).setSessionActivity(open).setBitmapLoader(GrooveBitmapLoader(this)).build()
+        handler.post(saveTick)
     }
 
     override fun onGetSession(info: MediaSession.ControllerInfo) = session
 
     override fun onTaskRemoved(rootIntent: Intent?) {
         val p = session?.player
+        if (p != null) PlayerConnection.saveLast(this, p)
         if (p == null || !p.playWhenReady || p.mediaItemCount == 0) stopSelf()
     }
 
     override fun onDestroy() {
+        handler.removeCallbacks(saveTick)
+        session?.player?.let { PlayerConnection.saveLast(this, it) }
         EqEngine.release()
         session?.run { player.release(); release() }
         session = null
@@ -81,6 +109,54 @@ object PlayerConnection {
     private fun item(s: Song) = MediaItem.Builder().setMediaId(s.id.toString()).setUri(s.uri)
         .setMediaMetadata(MediaMetadata.Builder().setTitle(s.title).setArtist(s.artist).setAlbumTitle(s.album).setArtworkUri(GrooveBitmapLoader.artUri(s.uri))
             .setExtras(Bundle().apply { putLong("albumId", s.albumId) }).build()).build()
+
+    /** 保存当前队列、歌曲、进度和播放模式,供下次启动恢复 */
+    fun saveLast(ctx: Context, player: Player) {
+        if (player.mediaItemCount == 0) return
+        if (player.playbackState == Player.STATE_ENDED) { clearLast(ctx); return }
+        val current = player.currentMediaItem ?: return
+        val ids = (0 until player.mediaItemCount).joinToString(",") { player.getMediaItemAt(it).mediaId }
+        Prefs.sp(ctx).edit()
+            .putString("last_queue", ids)
+            .putLong("last_song_id", current.mediaId.toLongOrNull() ?: -1L)
+            .putInt("last_index", player.currentMediaItemIndex)
+            .putLong("last_position", player.currentPosition.coerceAtLeast(0L))
+            .putBoolean("last_shuffle", player.shuffleModeEnabled)
+            .putInt("last_repeat", player.repeatMode)
+            .apply()
+    }
+
+    fun clearLast(ctx: Context) {
+        Prefs.sp(ctx).edit()
+            .remove("last_queue").remove("last_song_id").remove("last_index")
+            .remove("last_position").remove("last_shuffle").remove("last_repeat")
+            .apply()
+    }
+
+    /**
+     * 启动时恢复上次没播完的音乐:底部播放条显示那首歌并停在上次进度,
+     * 不自动播放,点播放按钮继续。播放器里已有歌曲时不做任何事。
+     * 调用前需先 Library.load(),以便按歌曲 id 找回文件。
+     */
+    fun restoreLast(ctx: Context) = whenReady(ctx) { c ->
+        if (c.mediaItemCount > 0) return@whenReady
+        val sp = Prefs.sp(ctx)
+        val ids = sp.getString("last_queue", null)
+            ?.split(",")?.mapNotNull { it.toLongOrNull() } ?: return@whenReady
+        if (ids.isEmpty()) return@whenReady
+        val byId = Library.songs.associateBy { it.id }
+        val songs = ids.mapNotNull { byId[it] }
+        if (songs.isEmpty()) return@whenReady
+        val savedId = sp.getLong("last_song_id", -1L)
+        val found = songs.indexOfFirst { it.id == savedId }
+        val index = if (found >= 0) found else sp.getInt("last_index", 0).coerceIn(songs.indices)
+        val position = sp.getLong("last_position", 0L).coerceAtLeast(0L)
+        c.shuffleModeEnabled = sp.getBoolean("last_shuffle", false)
+        c.repeatMode = sp.getInt("last_repeat", Player.REPEAT_MODE_OFF)
+        c.setMediaItems(songs.map(::item), index, position)
+        c.prepare()
+        c.pause()
+    }
 
     /** Calls [cb] with the current media id whenever it changes, while [owner] is started. */
     fun observeCurrent(ctx: Context, owner: LifecycleOwner, cb: (String?) -> Unit) {

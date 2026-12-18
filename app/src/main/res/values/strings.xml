@@ -11,6 +11,9 @@
     <string name="now_playing">正在播放</string>
     <string name="song_count">%d 首歌曲</string>
 
+    <string name="search">搜索</string>
+    <string name="search_hint">搜索歌曲、艺术家或专辑</string>
+    <string name="search_empty">没有找到匹配的歌曲</string>
     <string name="equalizer">均衡器</string>
     <string name="sleep_timer">定时关闭</string>
     <string name="settings">设置</string>

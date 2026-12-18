@@ -50,6 +50,8 @@ class MainActivity : AppCompatActivity() {
                 }
                 val titles = intArrayOf(R.string.tab_songs, R.string.tab_albums, R.string.tab_artists)
                 TabLayoutMediator(b.tabs, b.pager) { t, p -> t.setText(titles[p]) }.attach()
+                // 恢复上次没播完的音乐到底部播放条(暂停状态,不自动播放)
+                PlayerConnection.restoreLast(this)
                 if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
                     askNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
             }
