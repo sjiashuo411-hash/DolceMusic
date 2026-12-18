@@ -36,4 +36,7 @@
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
+    <!-- 下雪效果覆盖层:默认隐藏,NowPlayingActivity 按设置开关显示/隐藏,不拦截触摸 -->
+    <app.groove.local.SnowView android:id="@+id/snow" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:clickable="false" android:focusable="false" android:visibility="gone" />
 </FrameLayout>
