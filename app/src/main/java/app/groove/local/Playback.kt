@@ -110,27 +110,39 @@ object PlayerConnection {
         .setMediaMetadata(MediaMetadata.Builder().setTitle(s.title).setArtist(s.artist).setAlbumTitle(s.album).setArtworkUri(GrooveBitmapLoader.artUri(s.uri))
             .setExtras(Bundle().apply { putLong("albumId", s.albumId) }).build()).build()
 
-    /** 保存当前队列、歌曲、进度和播放模式,供下次启动恢复 */
+    /** 保存当前队列、歌曲、进度和播放模式,供下次启动恢复和桌面小组件显示 */
     fun saveLast(ctx: Context, player: Player) {
         if (player.mediaItemCount == 0) return
         if (player.playbackState == Player.STATE_ENDED) { clearLast(ctx); return }
         val current = player.currentMediaItem ?: return
+        val sp = Prefs.sp(ctx)
+        val songId = current.mediaId.toLongOrNull() ?: -1L
+        val changed = sp.getLong("last_song_id", -1L) != songId ||
+            sp.getBoolean("last_playing", false) != player.isPlaying
         val ids = (0 until player.mediaItemCount).joinToString(",") { player.getMediaItemAt(it).mediaId }
-        Prefs.sp(ctx).edit()
+        sp.edit()
             .putString("last_queue", ids)
-            .putLong("last_song_id", current.mediaId.toLongOrNull() ?: -1L)
+            .putLong("last_song_id", songId)
             .putInt("last_index", player.currentMediaItemIndex)
             .putLong("last_position", player.currentPosition.coerceAtLeast(0L))
             .putBoolean("last_shuffle", player.shuffleModeEnabled)
             .putInt("last_repeat", player.repeatMode)
+            .putString("last_title", current.mediaMetadata.title?.toString())
+            .putString("last_artist", current.mediaMetadata.artist?.toString())
+            .putString("last_uri", current.localConfiguration?.uri?.toString())
+            .putBoolean("last_playing", player.isPlaying)
             .apply()
+        if (changed) GrooveWidgetProvider.updateAll(ctx)
     }
 
     fun clearLast(ctx: Context) {
         Prefs.sp(ctx).edit()
             .remove("last_queue").remove("last_song_id").remove("last_index")
             .remove("last_position").remove("last_shuffle").remove("last_repeat")
+            .remove("last_title").remove("last_artist").remove("last_uri")
+            .putBoolean("last_playing", false)
             .apply()
+        GrooveWidgetProvider.updateAll(ctx)
     }
 
     /**
@@ -138,8 +150,23 @@ object PlayerConnection {
      * 不自动播放,点播放按钮继续。播放器里已有歌曲时不做任何事。
      * 调用前需先 Library.load(),以便按歌曲 id 找回文件。
      */
-    fun restoreLast(ctx: Context) = whenReady(ctx) { c ->
-        if (c.mediaItemCount > 0) return@whenReady
+    fun restoreLast(ctx: Context, autoplay: Boolean = false) {
+        // 小组件点播放时音乐库可能还没加载,先在后台加载再恢复
+        if (Library.songs.isEmpty()) {
+            Thread {
+                Library.load(ctx.applicationContext)
+                ContextCompat.getMainExecutor(ctx).execute { restoreLoaded(ctx, autoplay) }
+            }.start()
+            return
+        }
+        restoreLoaded(ctx, autoplay)
+    }
+
+    private fun restoreLoaded(ctx: Context, autoplay: Boolean) = whenReady(ctx) { c ->
+        if (c.mediaItemCount > 0) {
+            if (autoplay) c.play()
+            return@whenReady
+        }
         val sp = Prefs.sp(ctx)
         val ids = sp.getString("last_queue", null)
             ?.split(",")?.mapNotNull { it.toLongOrNull() } ?: return@whenReady
@@ -155,7 +182,7 @@ object PlayerConnection {
         c.repeatMode = sp.getInt("last_repeat", Player.REPEAT_MODE_OFF)
         c.setMediaItems(songs.map(::item), index, position)
         c.prepare()
-        c.pause()
+        if (autoplay) c.play() else c.pause()
     }
 
     /** Calls [cb] with the current media id whenever it changes, while [owner] is started. */

@@ -22,11 +22,14 @@ object Library {
             MediaStore.Audio.Media.ALBUM, MediaStore.Audio.Media.ALBUM_ID, MediaStore.Audio.Media.TRACK
         )
         val list = ArrayList<Song>()
+        val res = Prefs.localizedContext(ctx)
+        val unknownArtist = res.getString(R.string.unknown_artist)
+        val unknownAlbum = res.getString(R.string.unknown_album)
         ctx.contentResolver.query(coll, proj, "${MediaStore.Audio.Media.IS_MUSIC} != 0", null, "${MediaStore.Audio.Media.TITLE} COLLATE NOCASE ASC")?.use { c ->
             while (c.moveToNext()) {
                 val id = c.getLong(0)
-                list.add(Song(id, c.getString(1) ?: "", c.getString(2)?.takeIf { it != "<unknown>" } ?: "未知艺术家",
-                    c.getString(3) ?: "未知专辑", c.getLong(4), c.getInt(5) % 1000, ContentUris.withAppendedId(coll, id)))
+                list.add(Song(id, c.getString(1) ?: "", c.getString(2)?.takeIf { it != "<unknown>" } ?: unknownArtist,
+                    c.getString(3) ?: unknownAlbum, c.getLong(4), c.getInt(5) % 1000, ContentUris.withAppendedId(coll, id)))
             }
         }
         albums = list.groupBy { it.albumId }.map { (id, l) -> AlbumItem(id, l[0].album, l[0].artist, l.sortedBy { it.track }) }.sortedBy { it.name.lowercase() }

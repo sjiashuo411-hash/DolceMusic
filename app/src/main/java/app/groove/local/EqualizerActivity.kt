@@ -65,7 +65,7 @@ class EqualizerActivity : AppCompatActivity() {
 
         b.btnPreset.setOnClickListener {
             val n = e.numberOfPresets.toInt()
-            val names = Array(n) { e.getPresetName(it.toShort()) }
+            val names = Array(n) { displayPresetName(e.getPresetName(it.toShort())) }
             MaterialAlertDialogBuilder(this).setTitle(R.string.eq_choose_preset)
                 .setItems(names) { _, i -> EqEngine.usePreset(i); refreshBands(); updatePreset() }.show()
         }
@@ -80,7 +80,22 @@ class EqualizerActivity : AppCompatActivity() {
 
     private fun updatePreset() {
         val name = EqEngine.presetName.ifEmpty { getString(R.string.eq_custom) }
-        b.btnPreset.text = getString(R.string.eq_preset, name)
+        b.btnPreset.text = getString(R.string.eq_preset, displayPresetName(name))
+    }
+
+    /** 系统均衡器预设名是英文的,按应用所选语言显示;不认识的原样显示 */
+    private fun displayPresetName(name: String): String = when (name.lowercase()) {
+        "normal" -> getString(R.string.preset_normal)
+        "classical" -> getString(R.string.preset_classical)
+        "dance" -> getString(R.string.preset_dance)
+        "flat" -> getString(R.string.preset_flat)
+        "folk" -> getString(R.string.preset_folk)
+        "heavy metal" -> getString(R.string.preset_heavy_metal)
+        "hip hop" -> getString(R.string.preset_hip_hop)
+        "jazz" -> getString(R.string.preset_jazz)
+        "pop" -> getString(R.string.preset_pop)
+        "rock" -> getString(R.string.preset_rock)
+        else -> name
     }
 
     private fun updateEnabled() {

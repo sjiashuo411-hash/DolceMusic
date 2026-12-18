@@ -3,6 +3,7 @@ package app.groove.local
 import android.app.Application
 import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 
 class GrooveApp : Application() {
     override fun onCreate() {
@@ -21,6 +22,54 @@ object Prefs {
     /** 插件:下雪效果(默认关闭) */
     fun isSnow(c: Context) = sp(c).getBoolean("plugin_snow", false)
     fun setSnow(c: Context, v: Boolean) { sp(c).edit().putBoolean("plugin_snow", v).apply() }
+
+    /**
+     * 应用语言:system(跟随手机)/ zh-CN / en / ko / ja / hi。
+     * 用 AppCompat 的 per-app language,切换后界面(含均衡器)自动重建为所选语言,
+     * 并由系统/AppCompat 保存,下次启动仍然生效。
+     */
+    fun language(): String {
+        val locales = AppCompatDelegate.getApplicationLocales()
+        if (locales.isEmpty) return "system"
+        return when (locales[0]?.language) {
+            "zh" -> "zh-CN"
+            "en" -> "en"
+            "ko" -> "ko"
+            "ja" -> "ja"
+            "hi" -> "hi"
+            else -> "system"
+        }
+    }
+
+    fun setLanguage(tag: String) {
+        val locales = if (tag == "system") LocaleListCompat.getEmptyLocaleList()
+            else LocaleListCompat.forLanguageTags(tag)
+        AppCompatDelegate.setApplicationLocales(locales)
+    }
+
+    /** 给非 Activity 的地方(小组件、音乐库、提示)用的所选语言 Context */
+    fun localizedContext(c: Context): Context {
+        val tag = language()
+        if (tag == "system") return c
+        val config = android.content.res.Configuration(c.resources.configuration)
+        config.setLocale(java.util.Locale.forLanguageTag(tag))
+        return c.createConfigurationContext(config)
+    }
+
+    /** 喜欢的歌曲 id 集合(小组件爱心按钮) */
+    fun isFavorite(c: Context, songId: Long): Boolean =
+        sp(c).getStringSet("favorites", emptySet())?.contains(songId.toString()) == true
+
+    fun toggleFavorite(c: Context, songId: Long): Boolean {
+        val set = HashSet(sp(c).getStringSet("favorites", emptySet()) ?: emptySet())
+        val nowFavorite = if (set.contains(songId.toString())) {
+            set.remove(songId.toString()); false
+        } else {
+            set.add(songId.toString()); true
+        }
+        sp(c).edit().putStringSet("favorites", set).apply()
+        return nowFavorite
+    }
 
     fun applyTheme(c: Context) = AppCompatDelegate.setDefaultNightMode(
         if (isNight(c)) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO

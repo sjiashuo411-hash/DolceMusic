@@ -6,7 +6,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <application android:name=".GrooveApp" android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:theme="@style/Theme.Groove" android:allowBackup="true">
+    <application android:name=".GrooveApp" android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:theme="@style/Theme.Groove" android:allowBackup="true" android:localeConfig="@xml/locales_config">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -22,6 +22,21 @@
         <activity android:name=".NowPlayingActivity" android:launchMode="singleTop" />
         <service android:name=".PlaybackService" android:exported="true" android:foregroundServiceType="mediaPlayback">
             <intent-filter><action android:name="androidx.media3.session.MediaSessionService" /></intent-filter>
+        </service>
+        <!-- 2x2 桌面小组件 -->
+        <receiver android:name=".GrooveWidgetProvider" android:exported="false" android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="app.groove.local.WIDGET_PLAY" />
+                <action android:name="app.groove.local.WIDGET_NEXT" />
+                <action android:name="app.groove.local.WIDGET_FAVORITE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/groove_widget_info" />
+        </receiver>
+        <!-- AppCompat per-app language:保存所选语言,下次启动自动生效 -->
+        <service android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false" android:exported="false">
+            <meta-data android:name="autoStoreLocales" android:value="true" />
         </service>
     </application>
 </manifest>

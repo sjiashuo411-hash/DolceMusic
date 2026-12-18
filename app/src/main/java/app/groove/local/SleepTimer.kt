@@ -27,7 +27,7 @@ object SleepTimer {
         val t = Runnable { task = null; endAt = 0L; PlayerConnection.whenReady(app) { it.pause() } }
         task = t
         handler.postDelayed(t, minutes * 60_000L)
-        Toast.makeText(app, app.getString(R.string.sleep_set, minutes), Toast.LENGTH_SHORT).show()
+        Toast.makeText(app, Prefs.localizedContext(app).getString(R.string.sleep_set, minutes), Toast.LENGTH_SHORT).show()
     }
 
     fun cancel() {
