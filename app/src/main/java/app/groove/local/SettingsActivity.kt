@@ -79,6 +79,10 @@ class SettingsActivity : AppCompatActivity() {
         }
         b.rowLyrics.setOnClickListener { b.switchLyrics.toggle() }
         b.rowBg.setOnClickListener { startActivity(Intent(this, BackgroundActivity::class.java)) }
+        // 高级:始终显示背景图(打开后不显示歌曲封面背景)
+        b.switchBgAlways.isChecked = Prefs.isBgAlways(this)
+        b.switchBgAlways.setOnCheckedChangeListener { _, on -> Prefs.setBgAlways(this, on) }
+        b.rowBgAlways.setOnClickListener { b.switchBgAlways.toggle() }
         b.rowDonate.setOnClickListener { startActivity(Intent(this, DonateActivity::class.java)) }
         b.rowFeedback.setOnClickListener { startActivity(Intent(this, FeedbackActivity::class.java)) }
         b.rowAbout.setOnClickListener { startActivity(Intent(this, AboutActivity::class.java)) }

@@ -128,4 +128,6 @@
     <string name="feedback_subject">GrooveLocal 反馈 Bug</string>
     <string name="feedback_body_desc">问题描述:</string>
     <string name="feedback_body_empty">(未填写)</string>
+    <string name="bg_always">始终显示背景图</string>
+    <string name="bg_always_desc">打开后无论歌曲有没有封面,播放界面都显示所选背景图</string>
 </resources>

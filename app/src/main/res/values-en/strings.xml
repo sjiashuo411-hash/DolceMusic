@@ -128,4 +128,6 @@
     <string name="feedback_subject">GrooveLocal bug report</string>
     <string name="feedback_body_desc">Description:</string>
     <string name="feedback_body_empty">(not filled in)</string>
+    <string name="bg_always">Always show background</string>
+    <string name="bg_always_desc">When on, the player always shows the selected background, even if the song has cover art</string>
 </resources>

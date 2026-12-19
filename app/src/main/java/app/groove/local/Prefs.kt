@@ -23,6 +23,10 @@ object Prefs {
     fun isSnow(c: Context) = sp(c).getBoolean("plugin_snow", false)
     fun setSnow(c: Context, v: Boolean) { sp(c).edit().putBoolean("plugin_snow", v).apply() }
 
+    /** 高级:始终显示背景图(打开后无论歌曲有没有封面,播放界面都显示所选背景图) */
+    fun isBgAlways(c: Context) = sp(c).getBoolean("bg_always", false)
+    fun setBgAlways(c: Context, v: Boolean) { sp(c).edit().putBoolean("bg_always", v).apply() }
+
     /** 高级:歌词(默认关闭;打开后自动读取与歌曲同名的 .lrc 文件) */
     fun isLyrics(c: Context) = sp(c).getBoolean("plugin_lyrics", false)
     fun setLyrics(c: Context, v: Boolean) { sp(c).edit().putBoolean("plugin_lyrics", v).apply() }

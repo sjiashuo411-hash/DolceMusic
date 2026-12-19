@@ -128,4 +128,6 @@
     <string name="feedback_subject">GrooveLocal बग रिपोर्ट</string>
     <string name="feedback_body_desc">समस्या का विवरण:</string>
     <string name="feedback_body_empty">(नहीं भरा गया)</string>
+    <string name="bg_always">हमेशा पृष्ठभूमि दिखाएँ</string>
+    <string name="bg_always_desc">चालू होने पर गाने का कवर होने पर भी प्लेयर में चुनी हुई पृष्ठभूमि ही दिखेगी</string>
 </resources>

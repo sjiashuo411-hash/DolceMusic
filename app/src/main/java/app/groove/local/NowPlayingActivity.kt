@@ -1,6 +1,8 @@
 package app.groove.local
 
+import android.animation.ValueAnimator
 import android.graphics.Color
+import android.view.animation.DecelerateInterpolator
 import android.graphics.Typeface
 import android.os.Bundle
 import android.os.Handler
@@ -23,9 +25,10 @@ class NowPlayingActivity : AppCompatActivity() {
     private var started = false
     private var dragging = false
     private var lastId: String? = null
+    private var lastArtKey: String? = null
     private val handler = Handler(Looper.getMainLooper())
     private val listener = object : Player.Listener { override fun onEvents(p: Player, e: Player.Events) = update() }
-    private val tick = object : Runnable { override fun run() { progress(); handler.postDelayed(this, 500) } }
+    private val tick = object : Runnable { override fun run() { progress(); handler.postDelayed(this, 200) } }
 
     // 歌词(高级设置里打开后,自动读与歌曲同名的 .lrc)
     private var lyricLines: List<LyricLine> = emptyList()
@@ -34,6 +37,8 @@ class NowPlayingActivity : AppCompatActivity() {
     private var currentLyricIndex = -2
     private var userScrolledLyricsAt = 0L
     private val lyricsPool = Executors.newSingleThreadExecutor()
+    private val lyricAnimators = java.util.WeakHashMap<TextView, ValueAnimator>()
+    private var lyricScrollAnimator: ValueAnimator? = null
 
     override fun onCreate(s: Bundle?) {
         super.onCreate(s)
@@ -96,6 +101,8 @@ class NowPlayingActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        lyricAnimators.values.forEach { it.cancel() }
+        lyricScrollAnimator?.cancel()
         lyricsPool.shutdown()
         super.onDestroy()
     }
@@ -105,10 +112,19 @@ class NowPlayingActivity : AppCompatActivity() {
         val item = p.currentMediaItem ?: run { finish(); return }
         b.title.text = item.mediaMetadata.title
         b.artist.text = item.mediaMetadata.artist
-        if (item.mediaId != lastId) {
-            lastId = item.mediaId
-            // 背景:歌曲有封面就显示封面图,没有封面才显示设置里选的默认背景
-            ArtLoader.load(b.art, item, 1024, 0) { Backgrounds.drawable(this) }
+        lastId = item.mediaId
+        // 背景:默认歌曲有封面显示封面、没有显示所选背景;
+        // 打开「始终显示背景图」后,无论有没有封面都显示所选背景图
+        val bgAlways = Prefs.isBgAlways(this)
+        val artKey = item.mediaId + "|" + bgAlways + "|" + Backgrounds.selected(this)
+        if (artKey != lastArtKey) {
+            lastArtKey = artKey
+            if (bgAlways) {
+                b.art.setTag(R.id.art_tag, artKey)
+                b.art.setImageDrawable(Backgrounds.drawable(this))
+            } else {
+                ArtLoader.load(b.art, item, 1024, 0) { Backgrounds.drawable(this) }
+            }
         }
         ensureLyrics(item)
         b.play.setImageResource(if (p.isPlaying) R.drawable.pause_light else R.drawable.play_light)
@@ -193,30 +209,77 @@ class NowPlayingActivity : AppCompatActivity() {
         return v
     }
 
+    /**
+     * 歌词切换丝滑:当前行字号/颜色用动画渐变放大,上一行渐变缩小,
+     * 滚动用减速动画平滑跟随,不再瞬间跳变。
+     */
     private fun highlightLyric(positionMs: Long) {
         if (lyricLines.isEmpty() || lyricViews.isEmpty()) return
         var index = lyricLines.binarySearch { it.timeMs.compareTo(positionMs) }
         index = if (index >= 0) index else -index - 2
         if (index == currentLyricIndex) return
+        val prev = currentLyricIndex
         currentLyricIndex = index
-        lyricViews.forEachIndexed { i, v ->
-            if (i == index) {
-                v.textSize = 20f
-                v.typeface = Typeface.DEFAULT_BOLD
-                v.setTextColor(Color.WHITE)
-            } else {
-                v.textSize = 15f
-                v.typeface = Typeface.DEFAULT
-                v.setTextColor(getColor(R.color.white_60))
-            }
+        if (prev in lyricViews.indices) {
+            lyricViews[prev].typeface = Typeface.DEFAULT
+            animateLyric(lyricViews[prev], 15f, getColor(R.color.white_60))
         }
         if (index < 0) return
-        if (System.currentTimeMillis() - userScrolledLyricsAt < 5000) return
         val target = lyricViews[index]
+        target.typeface = Typeface.DEFAULT_BOLD
+        animateLyric(target, 20f, Color.WHITE)
+        if (System.currentTimeMillis() - userScrolledLyricsAt < 5000) return
         b.lyricsScroll.post {
-            val y = target.top - b.lyricsScroll.height / 2 + target.height / 2
-            b.lyricsScroll.smoothScrollTo(0, y.coerceAtLeast(0))
+            val y = (target.top - b.lyricsScroll.height / 2 + target.height / 2).coerceAtLeast(0)
+            // 首次定位或大幅跳跃(拖动进度)直接到位,逐行切换才平滑滚动
+            if (prev < 0 || kotlin.math.abs(index - prev) > 3) {
+                lyricScrollAnimator?.cancel()
+                b.lyricsScroll.scrollTo(0, y)
+            } else {
+                animateLyricScroll(y)
+            }
         }
+    }
+
+    private fun animateLyric(v: TextView, targetSizeSp: Float, targetColor: Int) {
+        lyricAnimators.remove(v)?.cancel()
+        val startSize = v.textSize / resources.displayMetrics.scaledDensity
+        val startColor = v.currentTextColor
+        if (kotlin.math.abs(startSize - targetSizeSp) < 0.1f && startColor == targetColor) {
+            v.textSize = targetSizeSp; v.setTextColor(targetColor); return
+        }
+        val anim = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 350
+            interpolator = DecelerateInterpolator()
+            addUpdateListener { a ->
+                val f = a.animatedValue as Float
+                v.textSize = startSize + (targetSizeSp - startSize) * f
+                v.setTextColor(blendColor(startColor, targetColor, f))
+            }
+        }
+        lyricAnimators[v] = anim
+        anim.start()
+    }
+
+    private fun animateLyricScroll(targetY: Int) {
+        lyricScrollAnimator?.cancel()
+        val startY = b.lyricsScroll.scrollY
+        if (startY == targetY) return
+        lyricScrollAnimator = ValueAnimator.ofInt(startY, targetY).apply {
+            duration = 450
+            interpolator = DecelerateInterpolator()
+            addUpdateListener { a -> b.lyricsScroll.scrollTo(0, a.animatedValue as Int) }
+            start()
+        }
+    }
+
+    private fun blendColor(from: Int, to: Int, f: Float): Int {
+        fun ch(shift: Int): Int {
+            val a = (from shr shift) and 0xFF
+            val b = (to shr shift) and 0xFF
+            return (a + (b - a) * f).toInt().coerceIn(0, 255)
+        }
+        return Color.argb(ch(24), ch(16), ch(8), ch(0))
     }
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
