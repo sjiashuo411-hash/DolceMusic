@@ -151,7 +151,9 @@ class NowPlayingActivity : AppCompatActivity() {
         val title = item.mediaMetadata.title?.toString()
         val forId = item.mediaId
         lyricsPool.execute {
-            val lines = try { Lyrics.load(app, fileName, title, path) } catch (e: Exception) { emptyList() }
+            val uri = item.localConfiguration?.uri?.toString()
+            val duration = player?.duration?.takeIf { it > 0 } ?: 0L
+            val lines = try { Lyrics.load(app, fileName, title, path, uri, duration) } catch (e: Exception) { emptyList() }
             runOnUiThread {
                 if (isDestroyed || lyricsForId != forId) return@runOnUiThread
                 showLyrics(lines)

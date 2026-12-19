@@ -79,6 +79,8 @@ class SettingsActivity : AppCompatActivity() {
         }
         b.rowLyrics.setOnClickListener { b.switchLyrics.toggle() }
         b.rowBg.setOnClickListener { startActivity(Intent(this, BackgroundActivity::class.java)) }
+        b.rowDonate.setOnClickListener { startActivity(Intent(this, DonateActivity::class.java)) }
+        b.rowFeedback.setOnClickListener { startActivity(Intent(this, FeedbackActivity::class.java)) }
         b.rowAbout.setOnClickListener { startActivity(Intent(this, AboutActivity::class.java)) }
     }
 }

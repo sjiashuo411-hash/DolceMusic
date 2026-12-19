@@ -51,7 +51,7 @@
     <string name="bg_default">默认背景</string>
     <string name="bg_default_desc">歌曲没有封面时,播放界面显示所选背景;有封面时显示封面图</string>
     <string name="plugin_lyrics">歌词</string>
-    <string name="plugin_lyrics_desc">开启后自动读取与歌曲同名的 .lrc 歌词文件,在播放界面显示</string>
+    <string name="plugin_lyrics_desc">开启后自动读取与歌曲同名的 .lrc 歌词文件,没有时读取音乐文件内嵌的歌词,在播放界面显示</string>
     <string name="lyrics_none">暂无歌词</string>
     <string name="lyrics_permission_title">需要文件访问权限</string>
     <string name="lyrics_permission_desc">歌词文件和歌曲放在同一文件夹时,需要允许访问所有文件才能读到。点「去授权」后打开开关,再返回即可。</string>
@@ -105,4 +105,26 @@
     <string name="delete_failed">删除失败</string>
     <string name="favorite">收藏</string>
     <string name="unfavorite">取消收藏</string>
+    <string name="donate">捐赠</string>
+    <string name="donate_row_desc">微信支付 / 支付宝,感谢支持</string>
+    <string name="donate_desc">如果这个播放器对你有帮助,可以请作者喝杯咖啡。点下面的按钮显示收款码,用微信或支付宝扫一扫即可,金额随意。</string>
+    <string name="donate_wechat">微信支付</string>
+    <string name="donate_alipay">支付宝</string>
+    <string name="donate_qr_missing">收款码图片还没有添加</string>
+    <string name="donate_scan_tip">长按或截图后,用对应应用扫一扫选取图片也可以</string>
+    <string name="donate_save_qr">保存收款码到相册</string>
+    <string name="donate_saved">已保存到相册 Pictures/Groove</string>
+    <string name="donate_save_failed">保存失败</string>
+    <string name="feedback">反馈 Bug</string>
+    <string name="feedback_row_desc">通过电子邮件发送给作者</string>
+    <string name="feedback_desc">描述你遇到的问题,点发送会打开邮件应用,设备信息会自动附上,发到 sjiashuo411@163.com。</string>
+    <string name="feedback_hint">例如:播放某首歌时闪退、歌词不显示……</string>
+    <string name="feedback_device_info">将附带的设备信息</string>
+    <string name="feedback_send">通过邮件发送</string>
+    <string name="feedback_copy">复制反馈内容</string>
+    <string name="feedback_copied">已复制,可以粘贴到任意邮件或聊天里发送</string>
+    <string name="feedback_no_email_app">没有找到邮件应用,可以点下面复制后手动发送</string>
+    <string name="feedback_subject">Groove 反馈 Bug</string>
+    <string name="feedback_body_desc">问题描述:</string>
+    <string name="feedback_body_empty">(未填写)</string>
 </resources>

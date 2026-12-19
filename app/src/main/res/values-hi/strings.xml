@@ -51,7 +51,7 @@
     <string name="bg_default">डिफ़ॉल्ट पृष्ठभूमि</string>
     <string name="bg_default_desc">जब गाने का कवर न हो तो प्लेयर पर दिखती है; कवर वाले गाने अपना कवर दिखाते हैं</string>
     <string name="plugin_lyrics">गीत के बोल</string>
-    <string name="plugin_lyrics_desc">चालू करने पर गाने के समान नाम वाली .lrc फ़ाइल अपने आप पढ़कर प्लेयर पर दिखाता है</string>
+    <string name="plugin_lyrics_desc">चालू होने पर गाने के समान नाम वाली .lrc फ़ाइल अपने आप पढ़ता है, न हो तो संगीत फ़ाइल में मौजूद बोल पढ़कर प्लेयर पर दिखाता है</string>
     <string name="lyrics_none">बोल नहीं हैं</string>
     <string name="lyrics_permission_title">फ़ाइल अनुमति चाहिए</string>
     <string name="lyrics_permission_desc">जब बोल फ़ाइल गाने के ही फ़ोल्डर में हो, तो उसे पढ़ने के लिए सभी फ़ाइलों की अनुमति चाहिए। 「अनुमति दें」 दबाकर स्विच चालू करें और वापस आएँ।</string>
@@ -105,4 +105,26 @@
     <string name="delete_failed">हटाना विफल रहा</string>
     <string name="favorite">पसंदीदा</string>
     <string name="unfavorite">पसंदीदा हटाएँ</string>
+    <string name="donate">दान</string>
+    <string name="donate_row_desc">WeChat Pay / Alipay, आपके समर्थन के लिए धन्यवाद</string>
+    <string name="donate_desc">अगर यह प्लेयर आपके काम आता है, तो लेखक को एक कॉफ़ी पिला सकते हैं। नीचे बटन दबाकर भुगतान QR कोड दिखाएँ और WeChat या Alipay से स्कैन करें। राशि आपकी इच्छा पर है।</string>
+    <string name="donate_wechat">WeChat Pay</string>
+    <string name="donate_alipay">Alipay</string>
+    <string name="donate_qr_missing">भुगतान QR कोड की छवि अभी नहीं जोड़ी गई है</string>
+    <string name="donate_scan_tip">स्क्रीनशॉट लेकर ऐप में छवि स्कैन भी कर सकते हैं</string>
+    <string name="donate_save_qr">QR कोड गैलरी में सहेजें</string>
+    <string name="donate_saved">Pictures/Groove में सहेजा गया</string>
+    <string name="donate_save_failed">सहेजना विफल रहा</string>
+    <string name="feedback">बग रिपोर्ट करें</string>
+    <string name="feedback_row_desc">ईमेल से लेखक को भेजें</string>
+    <string name="feedback_desc">समस्या बताएँ और भेजें दबाएँ, ईमेल ऐप खुलेगा। डिवाइस जानकारी अपने आप जुड़कर sjiashuo411@163.com पर भेजी जाएगी।</string>
+    <string name="feedback_hint">उदाहरण: किसी गाने पर ऐप बंद हो जाता है, बोल नहीं दिखते...</string>
+    <string name="feedback_device_info">जोड़ी जाने वाली डिवाइस जानकारी</string>
+    <string name="feedback_send">ईमेल से भेजें</string>
+    <string name="feedback_copy">रिपोर्ट टेक्स्ट कॉपी करें</string>
+    <string name="feedback_copied">कॉपी हो गया। किसी भी ईमेल या चैट में चिपकाकर भेजें</string>
+    <string name="feedback_no_email_app">कोई ईमेल ऐप नहीं मिला। नीचे का टेक्स्ट कॉपी करके खुद भेजें</string>
+    <string name="feedback_subject">Groove बग रिपोर्ट</string>
+    <string name="feedback_body_desc">समस्या का विवरण:</string>
+    <string name="feedback_body_empty">(नहीं भरा गया)</string>
 </resources>

@@ -51,7 +51,7 @@
     <string name="bg_default">デフォルト背景</string>
     <string name="bg_default_desc">曲にカバーがないときに再生画面に表示されます。カバーがある曲はカバー画像が表示されます</string>
     <string name="plugin_lyrics">歌詞</string>
-    <string name="plugin_lyrics_desc">オンにすると曲と同じ名前の .lrc 歌詞ファイルを自動で読み込み、再生画面に表示します</string>
+    <string name="plugin_lyrics_desc">オンにすると曲と同名の .lrc ファイルを自動で読み、なければ音楽ファイルに埋め込まれた歌詞を読み取ってプレーヤーに表示します</string>
     <string name="lyrics_none">歌詞がありません</string>
     <string name="lyrics_permission_title">ファイルアクセスが必要です</string>
     <string name="lyrics_permission_desc">歌詞ファイルが曲と同じフォルダにある場合、読み込むにはすべてのファイルへのアクセス許可が必要です。「許可する」をタップしてスイッチをオンにし、戻ってください。</string>
@@ -105,4 +105,26 @@
     <string name="delete_failed">削除に失敗しました</string>
     <string name="favorite">お気に入り</string>
     <string name="unfavorite">お気に入りを解除</string>
+    <string name="donate">寄付</string>
+    <string name="donate_row_desc">WeChat Pay / Alipay、ご支援ありがとうございます</string>
+    <string name="donate_desc">このプレーヤーが役に立ったら、コーヒー一杯分のご支援をお願いします。下のボタンで支払いQRコードを表示し、WeChatまたはAlipayでスキャンしてください。金額は自由です。</string>
+    <string name="donate_wechat">WeChat Pay</string>
+    <string name="donate_alipay">Alipay</string>
+    <string name="donate_qr_missing">支払いQRコード画像はまだ追加されていません</string>
+    <string name="donate_scan_tip">スクリーンショットを撮ってアプリで画像をスキャンすることもできます</string>
+    <string name="donate_save_qr">QRコードをギャラリーに保存</string>
+    <string name="donate_saved">Pictures/Grooveに保存しました</string>
+    <string name="donate_save_failed">保存に失敗しました</string>
+    <string name="feedback">バグ報告</string>
+    <string name="feedback_row_desc">メールで作者に送信</string>
+    <string name="feedback_desc">問題を説明して送信をタップするとメールアプリが開きます。デバイス情報が自動で添付され、sjiashuo411@163.comに送信されます。</string>
+    <string name="feedback_hint">例:特定の曲で落ちる、歌詞が表示されない...</string>
+    <string name="feedback_device_info">添付されるデバイス情報</string>
+    <string name="feedback_send">メールで送信</string>
+    <string name="feedback_copy">報告内容をコピー</string>
+    <string name="feedback_copied">コピーしました。任意のメールやチャットに貼り付けて送信してください</string>
+    <string name="feedback_no_email_app">メールアプリが見つかりません。下の内容をコピーして手動で送信してください</string>
+    <string name="feedback_subject">Groove バグ報告</string>
+    <string name="feedback_body_desc">問題の説明:</string>
+    <string name="feedback_body_empty">(未入力)</string>
 </resources>

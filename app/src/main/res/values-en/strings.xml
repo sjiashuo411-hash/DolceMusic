@@ -51,7 +51,7 @@
     <string name="bg_default">Default background</string>
     <string name="bg_default_desc">Shown on the player when a song has no cover; songs with a cover show their cover art</string>
     <string name="plugin_lyrics">Lyrics</string>
-    <string name="plugin_lyrics_desc">When on, automatically reads the .lrc file with the same name as the song and shows it on the player</string>
+    <string name="plugin_lyrics_desc">When on, automatically reads the .lrc file with the same name as the song, or lyrics embedded in the music file, and shows them on the player</string>
     <string name="lyrics_none">No lyrics</string>
     <string name="lyrics_permission_title">File access needed</string>
     <string name="lyrics_permission_desc">When the lyrics file sits in the same folder as the song, all-files access is needed to read it. Tap Grant, turn the switch on, then come back.</string>
@@ -105,4 +105,26 @@
     <string name="delete_failed">Delete failed</string>
     <string name="favorite">Favorite</string>
     <string name="unfavorite">Unfavorite</string>
+    <string name="donate">Donate</string>
+    <string name="donate_row_desc">WeChat Pay / Alipay, thank you for your support</string>
+    <string name="donate_desc">If this player helps you, you can buy the author a coffee. Tap a button below to show the payment QR code and scan it with WeChat or Alipay. Any amount is appreciated.</string>
+    <string name="donate_wechat">WeChat Pay</string>
+    <string name="donate_alipay">Alipay</string>
+    <string name="donate_qr_missing">The payment QR code image has not been added yet</string>
+    <string name="donate_scan_tip">You can also screenshot it and scan the image in the app</string>
+    <string name="donate_save_qr">Save QR code to gallery</string>
+    <string name="donate_saved">Saved to Pictures/Groove</string>
+    <string name="donate_save_failed">Save failed</string>
+    <string name="feedback">Report a bug</string>
+    <string name="feedback_row_desc">Send it to the author by email</string>
+    <string name="feedback_desc">Describe the problem and tap send to open your email app. Device info is attached automatically and sent to sjiashuo411@163.com.</string>
+    <string name="feedback_hint">For example: the app crashes on a song, lyrics do not show...</string>
+    <string name="feedback_device_info">Device info that will be attached</string>
+    <string name="feedback_send">Send by email</string>
+    <string name="feedback_copy">Copy feedback text</string>
+    <string name="feedback_copied">Copied. Paste it into any email or chat to send</string>
+    <string name="feedback_no_email_app">No email app found. Copy the text below and send it manually</string>
+    <string name="feedback_subject">Groove bug report</string>
+    <string name="feedback_body_desc">Description:</string>
+    <string name="feedback_body_empty">(not filled in)</string>
 </resources>

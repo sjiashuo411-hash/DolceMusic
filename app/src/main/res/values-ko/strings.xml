@@ -51,7 +51,7 @@
     <string name="bg_default">기본 배경</string>
     <string name="bg_default_desc">노래에 커버가 없을 때 재생 화면에 표시됩니다. 커버가 있으면 커버 이미지가 표시됩니다</string>
     <string name="plugin_lyrics">가사</string>
-    <string name="plugin_lyrics_desc">켜면 노래와 같은 이름의 .lrc 가사 파일을 자동으로 읽어 재생 화면에 표시합니다</string>
+    <string name="plugin_lyrics_desc">켜면 곡과 같은 이름의 .lrc 파일을 자동으로 읽고, 없으면 음악 파일에 내장된 가사를 읽어 플레이어에 표시합니다</string>
     <string name="lyrics_none">가사 없음</string>
     <string name="lyrics_permission_title">파일 접근 권한 필요</string>
     <string name="lyrics_permission_desc">가사 파일이 노래와 같은 폴더에 있을 때는 모든 파일 접근 권한이 필요합니다. 「권한 허용」을 눌러 스위치를 켠 뒤 돌아오세요.</string>
@@ -105,4 +105,26 @@
     <string name="delete_failed">삭제 실패</string>
     <string name="favorite">즐겨찾기</string>
     <string name="unfavorite">즐겨찾기 해제</string>
+    <string name="donate">후원</string>
+    <string name="donate_row_desc">위챗페이 / 알리페이, 지원 감사합니다</string>
+    <string name="donate_desc">이 플레이어가 도움이 되었다면 커피 한 잔 후원해 주세요. 아래 버튼을 눌러 결제 QR 코드를 표시하고 위챗이나 알리페이로 스캔하면 됩니다. 금액은 자유입니다.</string>
+    <string name="donate_wechat">위챗페이</string>
+    <string name="donate_alipay">알리페이</string>
+    <string name="donate_qr_missing">결제 QR 코드 이미지가 아직 추가되지 않았습니다</string>
+    <string name="donate_scan_tip">스크린샷을 찍어 앱에서 이미지를 스캔해도 됩니다</string>
+    <string name="donate_save_qr">QR 코드를 갤러리에 저장</string>
+    <string name="donate_saved">Pictures/Groove에 저장됨</string>
+    <string name="donate_save_failed">저장 실패</string>
+    <string name="feedback">버그 신고</string>
+    <string name="feedback_row_desc">이메일로 개발자에게 보내기</string>
+    <string name="feedback_desc">문제를 설명하고 보내기를 누르면 메일 앱이 열립니다. 기기 정보가 자동으로 첨부되어 sjiashuo411@163.com으로 전송됩니다.</string>
+    <string name="feedback_hint">예: 특정 곡 재생 시 종료됨, 가사가 표시되지 않음...</string>
+    <string name="feedback_device_info">첨부될 기기 정보</string>
+    <string name="feedback_send">이메일로 보내기</string>
+    <string name="feedback_copy">신고 내용 복사</string>
+    <string name="feedback_copied">복사됨. 아무 메일이나 채팅에 붙여넣어 보내세요</string>
+    <string name="feedback_no_email_app">메일 앱을 찾을 수 없습니다. 아래 내용을 복사해 직접 보내세요</string>
+    <string name="feedback_subject">Groove 버그 신고</string>
+    <string name="feedback_body_desc">문제 설명:</string>
+    <string name="feedback_body_empty">(미입력)</string>
 </resources>
