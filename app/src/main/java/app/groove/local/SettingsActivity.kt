@@ -83,6 +83,10 @@ class SettingsActivity : AppCompatActivity() {
         b.switchBgAlways.isChecked = Prefs.isBgAlways(this)
         b.switchBgAlways.setOnCheckedChangeListener { _, on -> Prefs.setBgAlways(this, on) }
         b.rowBgAlways.setOnClickListener { b.switchBgAlways.toggle() }
+        // 高级:背景图模糊(按封面颜色模糊压暗,歌词用封面主色突出)
+        b.switchBgBlur.isChecked = Prefs.isBgBlur(this)
+        b.switchBgBlur.setOnCheckedChangeListener { _, on -> Prefs.setBgBlur(this, on) }
+        b.rowBgBlur.setOnClickListener { b.switchBgBlur.toggle() }
         b.rowDonate.setOnClickListener { startActivity(Intent(this, DonateActivity::class.java)) }
         b.rowFeedback.setOnClickListener { startActivity(Intent(this, FeedbackActivity::class.java)) }
         b.rowAbout.setOnClickListener { startActivity(Intent(this, AboutActivity::class.java)) }

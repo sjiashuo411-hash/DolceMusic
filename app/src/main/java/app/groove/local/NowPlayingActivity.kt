@@ -39,6 +39,16 @@ class NowPlayingActivity : AppCompatActivity() {
     private val lyricsPool = Executors.newSingleThreadExecutor()
     private val lyricAnimators = java.util.WeakHashMap<TextView, ValueAnimator>()
     private var lyricScrollAnimator: ValueAnimator? = null
+    // 背景模糊时歌词当前行的突出色(封面主色);未开启模糊时为白色
+    private var lyricAccent: Int = Color.WHITE
+    private val bgPool = Executors.newSingleThreadExecutor()
+    private var blurCacheKey: String? = null
+    private var blurCache: BgBlur.Result? = null
+    private var lastPlaying: Boolean? = null
+    private var lastShuffle: Boolean? = null
+    private var lastRepeat: Int? = null
+    private var lastDuration: Long = -1L
+    private var lastPosSecond: Long = -1L
 
     override fun onCreate(s: Bundle?) {
         super.onCreate(s)
@@ -104,44 +114,126 @@ class NowPlayingActivity : AppCompatActivity() {
         lyricAnimators.values.forEach { it.cancel() }
         lyricScrollAnimator?.cancel()
         lyricsPool.shutdown()
+        bgPool.shutdown()
         super.onDestroy()
     }
 
     private fun update() {
         val p = player ?: return
         val item = p.currentMediaItem ?: run { finish(); return }
-        b.title.text = item.mediaMetadata.title
-        b.artist.text = item.mediaMetadata.artist
-        lastId = item.mediaId
+        // 只在变化时更新控件,避免播放器频繁事件导致重复布局,更流畅
+        if (item.mediaId != lastId) {
+            lastId = item.mediaId
+            b.title.text = item.mediaMetadata.title
+            b.artist.text = item.mediaMetadata.artist
+            lastPosSecond = -1L
+        }
         // 背景:默认歌曲有封面显示封面、没有显示所选背景;
-        // 打开「始终显示背景图」后,无论有没有封面都显示所选背景图
+        // 打开「始终显示背景图」后,无论有没有封面都显示所选背景图;
+        // 打开「背景图模糊」后,背景按封面/背景图颜色模糊压暗,歌词用封面主色突出
         val bgAlways = Prefs.isBgAlways(this)
-        val artKey = item.mediaId + "|" + bgAlways + "|" + Backgrounds.selected(this)
+        val bgBlur = Prefs.isBgBlur(this)
+        val artKey = item.mediaId + "|" + bgAlways + "|" + bgBlur + "|" + Backgrounds.selected(this)
         if (artKey != lastArtKey) {
             lastArtKey = artKey
-            if (bgAlways) {
-                b.art.setTag(R.id.art_tag, artKey)
-                b.art.setImageDrawable(Backgrounds.drawable(this))
-            } else {
-                ArtLoader.load(b.art, item, 1024, 0) { Backgrounds.drawable(this) }
+            when {
+                bgBlur -> loadBlurredBackground(item, bgAlways, artKey)
+                bgAlways -> {
+                    applyLyricAccent(Color.WHITE)
+                    b.art.setTag(R.id.art_tag, artKey)
+                    b.art.setImageDrawable(Backgrounds.drawable(this))
+                }
+                else -> {
+                    applyLyricAccent(Color.WHITE)
+                    ArtLoader.load(b.art, item, 1024, 0) { Backgrounds.drawable(this) }
+                }
             }
         }
         ensureLyrics(item)
-        b.play.setImageResource(if (p.isPlaying) R.drawable.pause_light else R.drawable.play_light)
-        tint(b.shuffle, p.shuffleModeEnabled)
-        b.repeat.setImageResource(if (p.repeatMode == Player.REPEAT_MODE_ONE) R.drawable.ic_repeat_one else R.drawable.ic_repeat)
-        tint(b.repeat, p.repeatMode != Player.REPEAT_MODE_OFF)
+        if (p.isPlaying != lastPlaying) {
+            lastPlaying = p.isPlaying
+            b.play.setImageResource(if (p.isPlaying) R.drawable.pause_light else R.drawable.play_light)
+        }
+        if (p.shuffleModeEnabled != lastShuffle) {
+            lastShuffle = p.shuffleModeEnabled
+            tint(b.shuffle, p.shuffleModeEnabled)
+        }
+        if (p.repeatMode != lastRepeat) {
+            lastRepeat = p.repeatMode
+            b.repeat.setImageResource(if (p.repeatMode == Player.REPEAT_MODE_ONE) R.drawable.ic_repeat_one else R.drawable.ic_repeat)
+            tint(b.repeat, p.repeatMode != Player.REPEAT_MODE_OFF)
+        }
         val d = p.duration.coerceAtLeast(0L)
-        b.seek.max = d.toInt(); b.dur.text = fmt(d)
+        if (d != lastDuration) {
+            lastDuration = d
+            b.seek.max = d.toInt(); b.dur.text = fmt(d)
+        }
         progress()
+    }
+
+    /**
+     * 背景模糊:后台线程取封面(或所选背景图)缩小模糊压暗后显示,
+     * 歌词层不受影响;提取的封面主色用于突出当前歌词行和进度条。
+     * 结果按歌曲+设置缓存,切回同一首歌不重复计算。
+     */
+    private fun loadBlurredBackground(item: MediaItem, bgAlways: Boolean, artKey: String) {
+        blurCache?.takeIf { blurCacheKey == artKey }?.let { cached ->
+            b.art.setTag(R.id.art_tag, artKey)
+            b.art.setImageBitmap(cached.bitmap)
+            applyLyricAccent(cached.accent)
+            return
+        }
+        val app = applicationContext
+        val uri = item.localConfiguration?.uri
+        try {
+            bgPool.execute {
+                val result = try {
+                    val src = if (bgAlways || uri == null) Backgrounds.bitmap(app)
+                              else ArtLoader.cover(app, uri, 512) ?: Backgrounds.bitmap(app)
+                    src?.let { BgBlur.process(it) }
+                } catch (e: Exception) { null }
+                runOnUiThread {
+                    if (isDestroyed || lastArtKey != artKey) return@runOnUiThread
+                    if (result != null) {
+                        blurCacheKey = artKey; blurCache = result
+                        b.art.setTag(R.id.art_tag, artKey)
+                        b.art.setImageBitmap(result.bitmap)
+                        applyLyricAccent(result.accent)
+                    } else {
+                        // 模糊失败就退回普通背景,绝不留黑屏
+                        applyLyricAccent(Color.WHITE)
+                        if (bgAlways) b.art.setImageDrawable(Backgrounds.drawable(this))
+                        else ArtLoader.load(b.art, item, 1024, 0) { Backgrounds.drawable(this) }
+                    }
+                }
+            }
+        } catch (e: Exception) { /* 线程池已关闭(页面销毁中),忽略 */ }
+    }
+
+    /** 歌词突出色:当前行和进度条跟随封面主色;关闭模糊时恢复白色/主题色 */
+    private fun applyLyricAccent(accent: Int) {
+        if (lyricAccent == accent) return
+        lyricAccent = accent
+        val tint = android.content.res.ColorStateList.valueOf(
+            if (accent == Color.WHITE) getColor(R.color.theme) else accent
+        )
+        b.seek.progressTintList = tint
+        b.seek.thumbTintList = tint
+        if (currentLyricIndex in lyricViews.indices) {
+            animateLyric(lyricViews[currentLyricIndex], 20f, accent)
+        }
     }
 
     private fun progress() {
         val p = player ?: return
         if (dragging) return
-        b.seek.progress = p.currentPosition.toInt()
-        b.pos.text = fmt(p.currentPosition)
-        highlightLyric(p.currentPosition)
+        val pos = p.currentPosition
+        b.seek.progress = pos.toInt()
+        if (pos / 1000 != lastPosSecond) {
+            lastPosSecond = pos / 1000
+            b.pos.text = fmt(pos)
+        }
+        highlightLyric(pos)
     }
 
     /** 歌词开关打开时,按当前歌曲加载同名 .lrc;关闭时整块隐藏 */
@@ -170,14 +262,14 @@ class NowPlayingActivity : AppCompatActivity() {
         // 否则 Media3 会抛 "Player is accessed on the wrong thread" 导致闪退
         val uri = item.localConfiguration?.uri?.toString()
         val duration = player?.duration?.takeIf { it > 0 } ?: 0L
-        lyricsPool.execute {
+        try { lyricsPool.execute {
             val lines = try { Lyrics.load(app, fileName, title, path, uri, duration) } catch (e: Exception) { emptyList() }
             runOnUiThread {
                 if (isDestroyed || lyricsForId != forId) return@runOnUiThread
                 showLyrics(lines)
                 player?.let { highlightLyric(it.currentPosition) }
             }
-        }
+        } } catch (e: Exception) { /* 线程池已关闭(页面销毁中),忽略 */ }
     }
 
     /** 歌词左对齐显示在播放界面中部,当前唱到的那行放大加粗 */
@@ -227,7 +319,7 @@ class NowPlayingActivity : AppCompatActivity() {
         if (index < 0) return
         val target = lyricViews[index]
         target.typeface = Typeface.DEFAULT_BOLD
-        animateLyric(target, 20f, Color.WHITE)
+        animateLyric(target, 20f, lyricAccent)
         if (System.currentTimeMillis() - userScrolledLyricsAt < 5000) return
         b.lyricsScroll.post {
             val y = (target.top - b.lyricsScroll.height / 2 + target.height / 2).coerceAtLeast(0)

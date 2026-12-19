@@ -18,13 +18,13 @@
 - **均衡器**:启用开关、系统预设、各频段手动调节,设置自动保存
 - **定时关闭**:15/30/45/60/90 分钟或自定义,到点暂停播放
 - **桌面小组件**:2×2 小组件显示当前歌曲封面、歌名和艺术家,可播放/暂停、上一首,标志随夜间模式黑白切换
-- **外观**:夜间模式开关、播放界面背景可选、封面背景、下雪效果
+- **外观**:夜间模式开关、播放界面背景可选、封面背景、始终显示背景图、背景图模糊(按封面颜色模糊压暗,歌词用封面主色突出)、下雪效果
 - **多语言**:中文 / English / 한국어 / 日本語 / हिन्दी,可跟随系统语言;首页标题随语言显示(我的音乐 / My Music / 내 음악 / 私の音楽 / मेरा संगीत)
 - **捐赠与反馈**:设置 → 更多里可通过微信支付 / 支付宝捐赠,或一键把设备信息和问题描述通过邮件反馈给作者
 
 ## 下载与安装
 
-到 [Actions](https://github.com/sjiashuo411-hash/GrooveLocal/actions) 页面打开最新一次成功的 **Build APK** 构建,下载产物 `GrooveLocal-debug-apk`,解压后安装其中的 APK 即可。
+到 [Releases](https://github.com/sjiashuo411-hash/GrooveLocal/releases/latest) 页面下载最新版 APK 安装即可。
 
 首次启动会请求音乐读取权限;Android 13+ 还会请求通知权限,用于后台播放控制。歌词读取同文件夹的 `.lrc` 需要「所有文件访问」权限,打开歌词开关时会引导授权。
 
@@ -54,8 +54,8 @@
 
 GrooveLocal is an Android local music player (Kotlin, package `app.groove.local`) inspired by the look of Groove Music.
 
-Features include: Songs / Playlists / Albums / Artists tabs with starred favorites pinned to the front; long-press multi-select to add songs to playlists or delete them; search by title, artist, or album; playback restore after relaunch; lyrics from same-name `.lrc` files or embedded lyrics (ID3 USLT/SYLT, FLAC/OGG LYRICS tag, M4A ©lyr) with highlighted auto-scrolling; equalizer with presets; sleep timer; a 2×2 home-screen widget; dark mode, custom player backgrounds, and a snow effect; five languages (Chinese, English, Korean, Japanese, Hindi) following the system language by default; and in-app donation (WeChat Pay / Alipay) and bug feedback by email.
+Features include: Songs / Playlists / Albums / Artists tabs with starred favorites pinned to the front; long-press multi-select to add songs to playlists or delete them; search by title, artist, or album; playback restore after relaunch; lyrics from same-name `.lrc` files or embedded lyrics (ID3 USLT/SYLT, FLAC/OGG LYRICS tag, M4A ©lyr) with highlighted auto-scrolling; equalizer with presets; sleep timer; a 2×2 home-screen widget; dark mode, custom player backgrounds, always-background and blurred-background (cover-color blur with accent-colored lyrics) options, and a snow effect; five languages (Chinese, English, Korean, Japanese, Hindi) following the system language by default; and in-app donation (WeChat Pay / Alipay) and bug feedback by email.
 
-Build with Android Studio or `./gradlew assembleDebug`, or download the `GrooveLocal-debug-apk` artifact from the latest successful [Actions](https://github.com/sjiashuo411-hash/GrooveLocal/actions) run. Requires Android 6.0 (API 23) or later.
+Build with Android Studio or `./gradlew assembleDebug`, or download the APK from the latest [Release](https://github.com/sjiashuo411-hash/GrooveLocal/releases/latest). Requires Android 6.0 (API 23) or later.
 
 Licensed under the [MIT License](LICENSE). Third-party assets (Groove Music derived visuals, Roboto, payment logos/QR codes, libraries) remain under their owners' rights; see the third-party notices in [LICENSE](LICENSE).

@@ -72,6 +72,8 @@ object ArtLoader {
             var s = 1
             while (o.outWidth / (s * 2) >= size) s *= 2
             return BitmapFactory.decodeByteArray(data, 0, data.size, BitmapFactory.Options().apply { inSampleSize = s })
+        } catch (e: Exception) {
+            return null
         } finally {
             r.release()
         }
