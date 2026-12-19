@@ -132,4 +132,7 @@
     <string name="bg_always_desc">When on, the player always shows the selected background, even if the song has cover art</string>
     <string name="bg_blur">Blur background</string>
     <string name="bg_blur_desc">When on, the player background is blurred and darkened from the cover colors, and lyrics are highlighted in the cover accent color</string>
+    <string name="liquid_glass">Liquid glass</string>
+    <string name="liquid_glass_desc">When on, the home screen relayouts with a rounded floating player, capsule tabs with a search droplet, and glass droplet playback buttons</string>
+    <string name="tab_music">Music</string>
 </resources>

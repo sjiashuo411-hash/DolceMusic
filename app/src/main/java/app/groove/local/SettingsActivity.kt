@@ -87,6 +87,10 @@ class SettingsActivity : AppCompatActivity() {
         b.switchBgBlur.isChecked = Prefs.isBgBlur(this)
         b.switchBgBlur.setOnCheckedChangeListener { _, on -> Prefs.setBgBlur(this, on) }
         b.rowBgBlur.setOnClickListener { b.switchBgBlur.toggle() }
+        // 高级:液态玻璃(首页重新布局,播放按键变玻璃水滴)
+        b.switchLiquidGlass.isChecked = Prefs.isLiquidGlass(this)
+        b.switchLiquidGlass.setOnCheckedChangeListener { _, on -> Prefs.setLiquidGlass(this, on) }
+        b.rowLiquidGlass.setOnClickListener { b.switchLiquidGlass.toggle() }
         b.rowDonate.setOnClickListener { startActivity(Intent(this, DonateActivity::class.java)) }
         b.rowFeedback.setOnClickListener { startActivity(Intent(this, FeedbackActivity::class.java)) }
         b.rowAbout.setOnClickListener { startActivity(Intent(this, AboutActivity::class.java)) }

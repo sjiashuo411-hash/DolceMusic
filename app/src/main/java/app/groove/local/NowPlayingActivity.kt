@@ -78,6 +78,7 @@ class NowPlayingActivity : AppCompatActivity() {
             override fun onStartTrackingTouch(sb: SeekBar) { dragging = true }
             override fun onStopTrackingTouch(sb: SeekBar) { dragging = false; player?.seekTo(sb.progress.toLong()) }
         })
+        applyLiquidGlass()
         // 用户手动滑动歌词时,几秒内不自动滚动,免得跟手指抢
         b.lyricsScroll.setOnTouchListener { _, _ ->
             userScrolledLyricsAt = System.currentTimeMillis()
@@ -87,6 +88,7 @@ class NowPlayingActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        applyLiquidGlass()
         // 下雪插件:开关打开才显示,关闭则不生效
         b.snow.visibility = if (Prefs.isSnow(this)) View.VISIBLE else View.GONE
         // 从设置回来时歌词开关可能变了,刷新一次
@@ -116,6 +118,19 @@ class NowPlayingActivity : AppCompatActivity() {
         lyricsPool.shutdown()
         bgPool.shutdown()
         super.onDestroy()
+    }
+
+    /** 液态玻璃:播放主界面按键变玻璃水滴(播放键更晶莹),按下放大跟随手指、松手弹性回弹 */
+    private var glassApplied = false
+    private fun applyLiquidGlass() {
+        if (!Prefs.isLiquidGlass(this) || glassApplied) return
+        glassApplied = true
+        listOf(b.shuffle, b.prev, b.next, b.repeat, b.back).forEach { btn ->
+            btn.setBackgroundResource(R.drawable.glass_circle)
+            LiquidGlass.dropletPress(btn, 1.15f)
+        }
+        b.play.setBackgroundResource(R.drawable.glass_circle)
+        LiquidGlass.dropletPress(b.play, 1.18f)
     }
 
     private fun update() {

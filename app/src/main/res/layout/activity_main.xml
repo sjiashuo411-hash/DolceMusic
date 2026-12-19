@@ -17,4 +17,24 @@
         </LinearLayout>
     </FrameLayout>
     <app.groove.local.MiniPlayerView android:id="@+id/miniPlayer" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <!-- 液态玻璃布局:底部胶囊标签(音乐/播放列表/专辑/艺术家)+ 独立搜索水滴 -->
+    <LinearLayout android:id="@+id/glassBar" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingHorizontal="12dp" android:paddingTop="8dp" android:paddingBottom="14dp" android:visibility="gone">
+        <LinearLayout android:id="@+id/glassTabs" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1"
+            android:orientation="horizontal" android:gravity="center_vertical" android:padding="4dp"
+            android:background="@drawable/glass_capsule">
+            <TextView android:id="@+id/glassTab0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                android:gravity="center" android:text="@string/tab_music" android:textSize="14sp" android:textColor="@color/text_primary" />
+            <TextView android:id="@+id/glassTab1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                android:gravity="center" android:text="@string/tab_playlists" android:textSize="14sp" android:textColor="@color/text_primary" />
+            <TextView android:id="@+id/glassTab2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                android:gravity="center" android:text="@string/tab_albums" android:textSize="14sp" android:textColor="@color/text_primary" />
+            <TextView android:id="@+id/glassTab3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                android:gravity="center" android:text="@string/tab_artists" android:textSize="14sp" android:textColor="@color/text_primary" />
+        </LinearLayout>
+        <ImageButton android:id="@+id/glassSearch" android:layout_width="56dp" android:layout_height="56dp" android:layout_marginStart="10dp"
+            android:padding="16dp" android:scaleType="fitCenter" android:src="@drawable/ic_search"
+            android:background="@drawable/glass_circle" android:contentDescription="@string/search" />
+    </LinearLayout>
 </LinearLayout>

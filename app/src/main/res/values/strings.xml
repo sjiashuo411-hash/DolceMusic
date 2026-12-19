@@ -132,4 +132,7 @@
     <string name="bg_always_desc">打开后无论歌曲有没有封面,播放界面都显示所选背景图</string>
     <string name="bg_blur">背景图模糊</string>
     <string name="bg_blur_desc">打开后播放背景按封面颜色模糊压暗,歌词用封面主色突出显示</string>
+    <string name="liquid_glass">液态玻璃</string>
+    <string name="liquid_glass_desc">打开后首页重新布局:播放框上移变圆润,底部胶囊标签与搜索水滴,播放按键变玻璃水滴</string>
+    <string name="tab_music">音乐</string>
 </resources>
