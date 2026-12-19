@@ -17,11 +17,4 @@
     <color name="icon">#FF111111</color>
     <color name="ripple">#1A000000</color>
     <color name="selection_bg">#1F0078D7</color>
-    <color name="glass_fill_top">#8CFFFFFF</color>
-    <color name="glass_fill_bottom">#66DCEBF5</color>
-    <color name="glass_stroke">#66FFFFFF</color>
-    <color name="glass_highlight">#80FFFFFF</color>
-    <color name="glass_selected_top">#B3FFFFFF</color>
-    <color name="glass_selected_bottom">#80CFE4F2</color>
-    <color name="glass_tab_selected_text">#FF00796B</color>
 </resources>

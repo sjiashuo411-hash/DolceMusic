@@ -132,7 +132,4 @@
     <string name="bg_always_desc">켜면 곡에 커버가 있어도 플레이어에 선택한 배경이 항상 표시됩니다</string>
     <string name="bg_blur">배경 흐리게</string>
     <string name="bg_blur_desc">켜면 플레이어 배경이 커버 색상으로 흐려지고 어두워지며, 가사는 커버 강조 색상으로 표시됩니다</string>
-    <string name="liquid_glass">리퀴드 글래스</string>
-    <string name="liquid_glass_desc">켜면 홈 화면이 재배치됩니다: 둥근 플로팅 플레이어, 캡슐 탭과 검색 물방울, 유리 물방울 재생 버튼</string>
-    <string name="tab_music">음악</string>
 </resources>

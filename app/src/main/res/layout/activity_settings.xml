@@ -81,16 +81,6 @@
                 <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchBgBlur" android:layout_width="wrap_content" android:layout_height="wrap_content" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/rowLiquidGlass" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
-                android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/liquid_glass" android:textSize="16sp" android:textColor="@color/text_primary" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/liquid_glass_desc"
-                        android:textSize="13sp" android:textColor="@color/text_secondary" android:fontFamily="@font/roboto_light" />
-                </LinearLayout>
-                <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchLiquidGlass" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-            </LinearLayout>
-
             <TextView style="@style/SectionTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:paddingHorizontal="16dp" android:paddingTop="20dp" android:paddingBottom="8dp" android:text="@string/section_more" />
             <LinearLayout android:id="@+id/rowDonate" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"

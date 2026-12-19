@@ -31,10 +31,6 @@ object Prefs {
     fun isBgBlur(c: Context) = sp(c).getBoolean("bg_blur", false)
     fun setBgBlur(c: Context, v: Boolean) { sp(c).edit().putBoolean("bg_blur", v).apply() }
 
-    /** 高级:液态玻璃(打开后首页重新布局,底部胶囊标签+搜索水滴,播放按键变玻璃水滴) */
-    fun isLiquidGlass(c: Context) = sp(c).getBoolean("liquid_glass", false)
-    fun setLiquidGlass(c: Context, v: Boolean) { sp(c).edit().putBoolean("liquid_glass", v).apply() }
-
     /** 高级:歌词(默认关闭;打开后自动读取与歌曲同名的 .lrc 文件) */
     fun isLyrics(c: Context) = sp(c).getBoolean("plugin_lyrics", false)
     fun setLyrics(c: Context, v: Boolean) { sp(c).edit().putBoolean("plugin_lyrics", v).apply() }
