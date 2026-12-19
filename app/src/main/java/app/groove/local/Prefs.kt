@@ -60,7 +60,16 @@ object Prefs {
         return c.createConfigurationContext(config)
     }
 
-    /** 喜欢的歌曲 id 集合(小组件爱心按钮) */
+    /** 收藏(星星)的歌曲 id 集合 */
+    fun favorites(c: Context): Set<Long> =
+        (sp(c).getStringSet("favorites", emptySet()) ?: emptySet()).mapNotNull { it.toLongOrNull() }.toSet()
+
+    fun removeFavorites(c: Context, songIds: Collection<Long>) {
+        val set = HashSet(sp(c).getStringSet("favorites", emptySet()) ?: emptySet())
+        set.removeAll(songIds.map { it.toString() }.toSet())
+        sp(c).edit().putStringSet("favorites", set).apply()
+    }
+
     fun isFavorite(c: Context, songId: Long): Boolean =
         sp(c).getStringSet("favorites", emptySet())?.contains(songId.toString()) == true
 

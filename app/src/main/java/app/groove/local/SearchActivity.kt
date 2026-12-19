@@ -44,7 +44,7 @@ class SearchActivity : AppCompatActivity() {
                 it.artist.lowercase().contains(key) ||
                 it.album.lowercase().contains(key)
         }
-        val a = SongAdapter(results) { idx ->
+        val a = SongAdapter(results, enableSelection = false) { idx ->
             val song = results.getOrNull(idx)
             if (song != null) {
                 val fullIndex = Library.songs.indexOfFirst { it.id == song.id }

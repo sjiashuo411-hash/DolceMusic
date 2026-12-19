@@ -16,4 +16,5 @@
     <color name="text_secondary">#99000000</color>
     <color name="icon">#FF111111</color>
     <color name="ripple">#1A000000</color>
+    <color name="selection_bg">#1F0078D7</color>
 </resources>

@@ -84,4 +84,25 @@
     <string name="preset_jazz">ジャズ</string>
     <string name="preset_pop">ポップ</string>
     <string name="preset_rock">ロック</string>
+    <string name="tab_playlists">プレイリスト</string>
+    <string name="playlist_empty">プレイリストはまだありません\n曲を長押しして選択し、プレイリストに追加してください</string>
+    <string name="playlist_create">新規プレイリスト</string>
+    <string name="playlist_name_hint">プレイリスト名</string>
+    <string name="playlist_default_name">プレイリスト %d</string>
+    <string name="add_to_playlist">プレイリストに追加</string>
+    <string name="added_to_playlist">「%s」に追加しました</string>
+    <string name="already_in_playlist">すでに「%s」にあります</string>
+    <string name="selected_count">%d 曲選択中</string>
+    <string name="select_all">すべて選択</string>
+    <string name="delete_songs_title">曲を削除しますか?</string>
+    <string name="delete_songs_desc">選択した %d 曲のファイルがデバイスから削除されます。元に戻せません。</string>
+    <string name="removed_from_playlist">プレイリストから削除しました</string>
+    <string name="delete_playlist_title">プレイリストを削除しますか?</string>
+    <string name="delete_playlist_desc">「%s」が削除されます。曲ファイルには影響しません。</string>
+    <string name="rename">名前を変更</string>
+    <string name="playlist_deleted">プレイリストを削除しました</string>
+    <string name="songs_deleted">%d 曲を削除しました</string>
+    <string name="delete_failed">削除に失敗しました</string>
+    <string name="favorite">お気に入り</string>
+    <string name="unfavorite">お気に入りを解除</string>
 </resources>

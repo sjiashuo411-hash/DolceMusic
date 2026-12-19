@@ -14,6 +14,7 @@ import com.google.android.material.tabs.TabLayoutMediator
 
 class MainActivity : AppCompatActivity() {
     private lateinit var b: ActivityMainBinding
+    private var loadedVersion = -1
     private val audioPerm = if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_AUDIO else Manifest.permission.READ_EXTERNAL_STORAGE
     private val askAudio = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         if (ok) load() else b.permissionGroup.visibility = View.VISIBLE
@@ -38,6 +39,12 @@ class MainActivity : AppCompatActivity() {
         if (checkSelfPermission(audioPerm) == PackageManager.PERMISSION_GRANTED) load() else askAudio.launch(audioPerm)
     }
 
+    override fun onResume() {
+        super.onResume()
+        // 在其它页面删了歌回来后刷新列表
+        if (::b.isInitialized && loadedVersion >= 0 && Library.version != loadedVersion) recreate()
+    }
+
     private fun load() {
         b.permissionGroup.visibility = View.GONE
         Thread {
@@ -45,11 +52,12 @@ class MainActivity : AppCompatActivity() {
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
                 b.pager.adapter = object : FragmentStateAdapter(this) {
-                    override fun getItemCount() = 3
+                    override fun getItemCount() = 4
                     override fun createFragment(p: Int): Fragment = LibraryFragment.newInstance(p)
                 }
-                val titles = intArrayOf(R.string.tab_songs, R.string.tab_albums, R.string.tab_artists)
+                val titles = intArrayOf(R.string.tab_songs, R.string.tab_playlists, R.string.tab_albums, R.string.tab_artists)
                 TabLayoutMediator(b.tabs, b.pager) { t, p -> t.setText(titles[p]) }.attach()
+                loadedVersion = Library.version
                 // 恢复上次没播完的音乐到底部播放条(暂停状态,不自动播放)
                 PlayerConnection.restoreLast(this)
                 if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)

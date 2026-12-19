@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:orientation="vertical" android:minHeight="64dp" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:paddingVertical="10dp"
+    android:orientation="horizontal" android:minHeight="64dp" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="4dp" android:paddingVertical="10dp"
     android:background="?attr/selectableItemBackground">
-    <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp"
-        android:textColor="@color/text_primary" android:singleLine="true" android:ellipsize="end" />
-    <TextView android:id="@+id/sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textSize="13sp"
-        android:textColor="@color/text_secondary" android:fontFamily="@font/roboto_light" android:singleLine="true" android:ellipsize="end" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp"
+            android:textColor="@color/text_primary" android:singleLine="true" android:ellipsize="end" />
+        <TextView android:id="@+id/sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textSize="13sp"
+            android:textColor="@color/text_secondary" android:fontFamily="@font/roboto_light" android:singleLine="true" android:ellipsize="end" />
+    </LinearLayout>
+    <ImageButton android:id="@+id/star" android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp"
+        android:background="?attr/selectableItemBackgroundBorderless" android:src="@drawable/ic_star_border" android:contentDescription="@string/favorite" />
+    <ImageView android:id="@+id/check" android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp"
+        android:src="@drawable/ic_circle_outline" android:visibility="gone" android:contentDescription="@null" />
 </LinearLayout>

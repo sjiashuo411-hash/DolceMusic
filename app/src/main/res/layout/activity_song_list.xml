@@ -4,6 +4,12 @@
     <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="64dp"
         android:background="@color/header" app:navigationIcon="@drawable/ic_back" app:navigationIconTint="@color/icon" app:titleTextColor="@color/text_primary" app:subtitleTextColor="@color/text_secondary"
         app:titleTextAppearance="@style/ToolbarTitle" />
-    <androidx.recyclerview.widget.RecyclerView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <include layout="@layout/selection_bar" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <TextView android:id="@+id/empty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"
+            android:gravity="center" android:padding="24dp"
+            android:text="@string/playlist_empty" android:textColor="@color/text_secondary" android:textSize="16sp" android:fontFamily="@font/roboto_light" android:visibility="gone" />
+    </FrameLayout>
     <app.groove.local.MiniPlayerView android:id="@+id/miniPlayer" android:layout_width="match_parent" android:layout_height="wrap_content" />
 </LinearLayout>

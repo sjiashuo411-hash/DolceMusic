@@ -84,4 +84,25 @@
     <string name="preset_jazz">Jazz</string>
     <string name="preset_pop">Pop</string>
     <string name="preset_rock">Rock</string>
+    <string name="tab_playlists">Playlists</string>
+    <string name="playlist_empty">No playlists yet\nLong-press songs to select, then add them to a playlist</string>
+    <string name="playlist_create">New playlist</string>
+    <string name="playlist_name_hint">Playlist name</string>
+    <string name="playlist_default_name">Playlist %d</string>
+    <string name="add_to_playlist">Add to playlist</string>
+    <string name="added_to_playlist">Added to %s</string>
+    <string name="already_in_playlist">Already in %s</string>
+    <string name="selected_count">%d selected</string>
+    <string name="select_all">Select all</string>
+    <string name="delete_songs_title">Delete songs?</string>
+    <string name="delete_songs_desc">The %d selected song files will be deleted from this device. This cannot be undone.</string>
+    <string name="removed_from_playlist">Removed from playlist</string>
+    <string name="delete_playlist_title">Delete playlist?</string>
+    <string name="delete_playlist_desc">%s will be deleted. Song files are not affected.</string>
+    <string name="rename">Rename</string>
+    <string name="playlist_deleted">Playlist deleted</string>
+    <string name="songs_deleted">Deleted %d songs</string>
+    <string name="delete_failed">Delete failed</string>
+    <string name="favorite">Favorite</string>
+    <string name="unfavorite">Unfavorite</string>
 </resources>

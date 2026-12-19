@@ -7,4 +7,5 @@
     <color name="text_secondary">#99FFFFFF</color>
     <color name="icon">#FFFFFFFF</color>
     <color name="ripple">#1AFFFFFF</color>
+    <color name="selection_bg">#330078D7</color>
 </resources>

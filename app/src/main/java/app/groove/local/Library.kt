@@ -11,6 +11,8 @@ data class AlbumItem(val id: Long, val name: String, val artist: String, val son
 data class ArtistItem(val name: String, val songs: List<Song>)
 
 object Library {
+    /** 每次 load 后 +1,界面靠它判断要不要刷新 */
+    var version = 0; private set
     var songs: List<Song> = emptyList(); private set
     var albums: List<AlbumItem> = emptyList(); private set
     var artists: List<ArtistItem> = emptyList(); private set
@@ -48,8 +50,17 @@ object Library {
                     fileName, path))
             }
         }
+        // 收藏(星星)的歌默认排在前面,其余保持歌名顺序
+        val favs = Prefs.favorites(ctx)
+        songs = list.sortedByDescending { it.id in favs }
         albums = list.groupBy { it.albumId }.map { (id, l) -> AlbumItem(id, l[0].album, l[0].artist, l.sortedBy { it.track }) }.sortedBy { it.name.lowercase() }
         artists = list.groupBy { it.artist }.map { ArtistItem(it.key, it.value) }.sortedBy { it.name.lowercase() }
-        songs = list
+        version++
+    }
+
+    /** 星星收藏变化后重新排序:收藏在前,其余按歌名 */
+    fun resortFavorites(ctx: Context) {
+        val favs = Prefs.favorites(ctx)
+        songs = songs.sortedWith(compareByDescending<Song> { it.id in favs }.thenBy { it.title.lowercase() })
     }
 }
