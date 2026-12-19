@@ -150,9 +150,11 @@ class NowPlayingActivity : AppCompatActivity() {
         val path = extras?.getString("path")
         val title = item.mediaMetadata.title?.toString()
         val forId = item.mediaId
+        // 播放器只能在主线程访问,必须先在这里取好再进后台线程,
+        // 否则 Media3 会抛 "Player is accessed on the wrong thread" 导致闪退
+        val uri = item.localConfiguration?.uri?.toString()
+        val duration = player?.duration?.takeIf { it > 0 } ?: 0L
         lyricsPool.execute {
-            val uri = item.localConfiguration?.uri?.toString()
-            val duration = player?.duration?.takeIf { it > 0 } ?: 0L
             val lines = try { Lyrics.load(app, fileName, title, path, uri, duration) } catch (e: Exception) { emptyList() }
             runOnUiThread {
                 if (isDestroyed || lyricsForId != forId) return@runOnUiThread
@@ -163,7 +165,9 @@ class NowPlayingActivity : AppCompatActivity() {
     }
 
     /** 歌词左对齐显示在播放界面中部,当前唱到的那行放大加粗 */
-    private fun showLyrics(lines: List<LyricLine>) {
+    private fun showLyrics(allLines: List<LyricLine>) {
+        // 内嵌歌词异常时可能有上万行,截断避免创建过多 TextView 卡死
+        val lines = allLines.take(1000)
         lyricLines = lines
         currentLyricIndex = -2
         b.lyricsList.removeAllViews()
