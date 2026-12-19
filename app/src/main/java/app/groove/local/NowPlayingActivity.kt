@@ -126,11 +126,21 @@ class NowPlayingActivity : AppCompatActivity() {
         if (!Prefs.isLiquidGlass(this) || glassApplied) return
         glassApplied = true
         listOf(b.shuffle, b.prev, b.next, b.repeat, b.back).forEach { btn ->
-            btn.setBackgroundResource(R.drawable.glass_circle)
+            btn.background = null
+            btn.glassEnabled = true
             LiquidGlass.dropletPress(btn, 1.15f)
         }
-        b.play.setBackgroundResource(R.drawable.glass_circle)
+        b.play.background = null
+        b.play.glassEnabled = true
         LiquidGlass.dropletPress(b.play, 1.18f)
+        refreshGlassBackdrop()
+    }
+
+    /** 把当前背景图喂给玻璃水滴做折射采样 */
+    private fun refreshGlassBackdrop() {
+        if (!glassApplied) return
+        val bmp = (b.art.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap
+        listOf(b.shuffle, b.prev, b.play, b.next, b.repeat, b.back).forEach { it.setBackdrop(bmp) }
     }
 
     private fun update() {
@@ -165,6 +175,7 @@ class NowPlayingActivity : AppCompatActivity() {
             }
         }
         ensureLyrics(item)
+        if (glassApplied) b.art.postDelayed({ refreshGlassBackdrop() }, 700)
         if (p.isPlaying != lastPlaying) {
             lastPlaying = p.isPlaying
             b.play.setImageResource(if (p.isPlaying) R.drawable.pause_light else R.drawable.play_light)
@@ -214,6 +225,7 @@ class NowPlayingActivity : AppCompatActivity() {
                         b.art.setTag(R.id.art_tag, artKey)
                         b.art.setImageBitmap(result.bitmap)
                         applyLyricAccent(result.accent)
+                        refreshGlassBackdrop()
                     } else {
                         // 模糊失败就退回普通背景,绝不留黑屏
                         applyLyricAccent(Color.WHITE)

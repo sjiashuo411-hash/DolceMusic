@@ -64,6 +64,8 @@ class MainActivity : AppCompatActivity() {
         val glass = Prefs.isLiquidGlass(this)
         appliedGlass = glass
         if (!glass) return
+        // 取消顶栏:标题和按钮直接浮在背景上
+        b.toolbar.setBackgroundColor(android.graphics.Color.TRANSPARENT)
         b.tabs.visibility = View.GONE
         b.glassBar.visibility = View.VISIBLE
         // 播放框上移、圆润悬浮
@@ -79,6 +81,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         b.miniPlayer.clipToOutline = true
+        b.miniPlayer.setBackgroundResource(R.drawable.glass_mini)
         LiquidGlass.dropletPress(b.miniPlayer, 1.03f)
         // 胶囊标签与页面双向同步
         val tabViews = listOf(b.glassTab0, b.glassTab1, b.glassTab2, b.glassTab3)
@@ -86,6 +89,7 @@ class MainActivity : AppCompatActivity() {
             tabViews.forEachIndexed { i, v ->
                 v.setBackgroundResource(if (i == index) R.drawable.glass_pill_selected else 0)
                 v.typeface = if (i == index) android.graphics.Typeface.DEFAULT_BOLD else android.graphics.Typeface.DEFAULT
+                v.setTextColor(getColor(if (i == index) R.color.glass_tab_selected_text else R.color.text_primary))
             }
         }
         selectTab(0)
@@ -99,11 +103,15 @@ class MainActivity : AppCompatActivity() {
         // 独立搜索水滴
         LiquidGlass.dropletPress(b.glassSearch, 1.15f)
         b.glassSearch.setOnClickListener { startActivity(Intent(this, SearchActivity::class.java)) }
-        // 右上角更多:玻璃水滴
+        // 右上角随机和更多:都是玻璃水滴
         b.toolbar.post {
-            b.toolbar.findViewById<View>(R.id.action_more)?.let { more ->
-                more.setBackgroundResource(R.drawable.glass_circle)
-                LiquidGlass.dropletPress(more, 1.15f)
+            listOf(R.id.action_shuffle, R.id.action_more).forEach { id ->
+                b.toolbar.findViewById<View>(id)?.let { btn ->
+                    btn.setBackgroundResource(R.drawable.glass_circle)
+                    val size = (48 * dp).toInt()
+                    btn.layoutParams = btn.layoutParams.apply { width = size; height = size }
+                    LiquidGlass.dropletPress(btn, 1.15f)
+                }
             }
         }
     }
