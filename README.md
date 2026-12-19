@@ -1,18 +1,61 @@
-# Groove 本地播放器
+# GrooveLocal
 
-沿用 Groove Music (Android) 的配色、字体和图标的本地音乐播放器。只读取设备上的音乐,不联网,无需登录。
+[![Build APK](https://github.com/sjiashuo411-hash/GrooveLocal/actions/workflows/build.yml/badge.svg)](https://github.com/sjiashuo411-hash/GrooveLocal/actions/workflows/build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-构建:用 Android Studio (Koala 或更新) 打开本目录,等待 Gradle 同步后 Run。
-首次启动会请求音乐读取权限(Android 13+ 还会请求通知权限,用于后台播放控制)。
+**GrooveLocal** 是一款 Android 本地音乐播放器,外观沿用 Groove Music 的配色、字体与图标风格。它只读取设备上的音乐,不联网、无需登录,打开即听。
 
-沿用自原版的资源:主题色 #0078D7、背景 #101010、标题栏 #171717、迷你播放条 #045BA4、
-Roboto Light/Regular/Medium、播放/暂停/上一首/下一首图标、专辑/艺术家占位图、应用图标。
-这些资源版权属于微软,仅供个人使用,请勿公开发布。
+> GrooveLocal is a local music player for Android with a Groove Music inspired look. It only reads music stored on your device — no internet, no sign-in.
 
-云端构建:把本目录上传为一个 GitHub 仓库,在 Actions 页面运行 Build APK,完成后下载 GrooveLocal-debug-apk。
+## 功能
 
-## 更多菜单
-歌曲列表(以及专辑/艺术家详情页)右上角的"⋮"按钮:
-- 均衡器:启用开关、系统预设、各频段手动调节(设置会保存,下次启动自动生效)
-- 定时关闭:15/30/45/60/90 分钟或自定义,到点暂停播放
-- 设置:夜间模式开关(默认夜间模式)、关于播放器
+- **音乐库**:歌曲 / 播放列表 / 专辑 / 艺术家四个标签,按歌名排序,收藏的歌曲自动排在前面
+- **播放列表**:新建、重命名、删除播放列表;长按歌曲进入多选,可批量添加到播放列表或删除
+- **收藏**:每首歌右侧的星星一键收藏 / 取消收藏
+- **搜索**:右上角菜单里按歌名、艺术家、专辑搜索
+- **播放恢复**:退出再启动时,底部播放条停在上次没播完的歌曲和进度
+- **歌词**:设置 → 高级打开歌词开关后,自动读取与歌曲同名的 `.lrc` 文件,没有时读取音乐文件内嵌的歌词(MP3 的 ID3、FLAC/OGG 的 LYRICS 标签、M4A 的 ©lyr),当前行放大高亮并自动滚动
+- **均衡器**:启用开关、系统预设、各频段手动调节,设置自动保存
+- **定时关闭**:15/30/45/60/90 分钟或自定义,到点暂停播放
+- **桌面小组件**:2×2 小组件显示当前歌曲封面、歌名和艺术家,可播放/暂停、上一首,标志随夜间模式黑白切换
+- **外观**:夜间模式开关、播放界面背景可选、封面背景、下雪效果
+- **多语言**:中文 / English / 한국어 / 日本語 / हिन्दी,可跟随系统语言;首页标题随语言显示(我的音乐 / My Music / 내 음악 / 私の音楽 / मेरा संगीत)
+- **捐赠与反馈**:设置 → 更多里可通过微信支付 / 支付宝捐赠,或一键把设备信息和问题描述通过邮件反馈给作者
+
+## 下载与安装
+
+到 [Actions](https://github.com/sjiashuo411-hash/GrooveLocal/actions) 页面打开最新一次成功的 **Build APK** 构建,下载产物 `GrooveLocal-debug-apk`,解压后安装其中的 APK 即可。
+
+首次启动会请求音乐读取权限;Android 13+ 还会请求通知权限,用于后台播放控制。歌词读取同文件夹的 `.lrc` 需要「所有文件访问」权限,打开歌词开关时会引导授权。
+
+系统要求:Android 6.0(API 23)及以上。
+
+## 从源码构建
+
+用 Android Studio(Koala 或更新)打开本目录,等待 Gradle 同步后 Run;或命令行构建:
+
+```bash
+./gradlew assembleDebug
+```
+
+也可以把代码推到 GitHub,由 GitHub Actions 自动构建,产物名为 `GrooveLocal-debug-apk`。
+
+## 反馈
+
+发现 Bug 可以在应用内「设置 → 更多 → 反馈 Bug」直接发送邮件,或写信到 sjiashuo411@163.com,也可以在 GitHub 提 Issue。
+
+## 开源许可
+
+本项目源代码以 [MIT License](LICENSE) 开源。
+
+需要注意:仓库中沿用或仿照 Groove Music 的视觉资源(配色、图标、字体等)版权属于微软,Roboto 字体、微信支付 / 支付宝标志与收款码等第三方素材也归各自权利人所有,不在 MIT 许可范围内,详见 [LICENSE](LICENSE) 末尾的第三方声明。再分发时请自行确认相关素材的使用合规。
+
+## English
+
+GrooveLocal is an Android local music player (Kotlin, package `app.groove.local`) inspired by the look of Groove Music.
+
+Features include: Songs / Playlists / Albums / Artists tabs with starred favorites pinned to the front; long-press multi-select to add songs to playlists or delete them; search by title, artist, or album; playback restore after relaunch; lyrics from same-name `.lrc` files or embedded lyrics (ID3 USLT/SYLT, FLAC/OGG LYRICS tag, M4A ©lyr) with highlighted auto-scrolling; equalizer with presets; sleep timer; a 2×2 home-screen widget; dark mode, custom player backgrounds, and a snow effect; five languages (Chinese, English, Korean, Japanese, Hindi) following the system language by default; and in-app donation (WeChat Pay / Alipay) and bug feedback by email.
+
+Build with Android Studio or `./gradlew assembleDebug`, or download the `GrooveLocal-debug-apk` artifact from the latest successful [Actions](https://github.com/sjiashuo411-hash/GrooveLocal/actions) run. Requires Android 6.0 (API 23) or later.
+
+Licensed under the [MIT License](LICENSE). Third-party assets (Groove Music derived visuals, Roboto, payment logos/QR codes, libraries) remain under their owners' rights; see the third-party notices in [LICENSE](LICENSE).

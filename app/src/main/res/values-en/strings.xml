@@ -1,5 +1,6 @@
 <resources>
-    <string name="app_name">Groove</string>
+    <string name="app_name">GrooveLocal</string>
+    <string name="home_title">My Music</string>
     <string name="tab_songs">Songs</string>
     <string name="tab_albums">Albums</string>
     <string name="tab_artists">Artists</string>
@@ -61,7 +62,7 @@
     <string name="about_player">About the player</string>
     <string name="about_player_desc">Version and info</string>
     <string name="version_fmt">Version %s</string>
-    <string name="about_desc">A local music player with the look of Groove Music.\nIt only reads music on your device. No internet, no sign-in.</string>
+    <string name="about_desc">GrooveLocal is a local music player with the look of Groove Music.\nIt only reads music on your device. No internet, no sign-in.</string>
     <string name="about_social">Social</string>
     <string name="social_douyin">Douyin</string>
     <string name="social_douyin_desc">Follow me on Douyin</string>
@@ -69,7 +70,7 @@
     <string name="social_bilibili_desc">Follow me on Bilibili</string>
     <string name="social_github">GitHub</string>
     <string name="social_github_desc">View the source code</string>
-    <string name="widget_desc">Groove playback widget</string>
+    <string name="widget_desc">GrooveLocal playback widget</string>
     <string name="widget_no_song">Nothing playing</string>
 
     <string name="unknown_artist">Unknown artist</string>
@@ -113,7 +114,7 @@
     <string name="donate_qr_missing">The payment QR code image has not been added yet</string>
     <string name="donate_scan_tip">You can also screenshot it and scan the image in the app</string>
     <string name="donate_save_qr">Save QR code to gallery</string>
-    <string name="donate_saved">Saved to Pictures/Groove</string>
+    <string name="donate_saved">Saved to Pictures/GrooveLocal</string>
     <string name="donate_save_failed">Save failed</string>
     <string name="feedback">Report a bug</string>
     <string name="feedback_row_desc">Send it to the author by email</string>
@@ -124,7 +125,7 @@
     <string name="feedback_copy">Copy feedback text</string>
     <string name="feedback_copied">Copied. Paste it into any email or chat to send</string>
     <string name="feedback_no_email_app">No email app found. Copy the text below and send it manually</string>
-    <string name="feedback_subject">Groove bug report</string>
+    <string name="feedback_subject">GrooveLocal bug report</string>
     <string name="feedback_body_desc">Description:</string>
     <string name="feedback_body_empty">(not filled in)</string>
 </resources>

@@ -1,0 +1,43 @@
+MIT License
+
+Copyright (c) 2026 sjiashuo411-hash
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Third-party notices
+
+The MIT License above applies to the GrooveLocal source code written for
+this project. It does not grant any rights to third-party material included
+in or referenced by this repository, including but not limited to:
+
+- Visual design elements, icons, fonts, and other assets derived from or
+  inspired by Microsoft Groove Music. Groove Music and related marks and
+  assets belong to Microsoft Corporation.
+- The Roboto font family, licensed under the Apache License 2.0.
+- WeChat Pay and Alipay names, logos, and payment QR code images, which
+  belong to their respective owners and are included only so users can
+  donate to the author.
+- AndroidX, Media3, Material Components, and other libraries, which remain
+  under their own licenses.
+
+If you redistribute GrooveLocal or a derivative work, you are responsible
+for making sure your use of any third-party material complies with the
+rights of its owners.

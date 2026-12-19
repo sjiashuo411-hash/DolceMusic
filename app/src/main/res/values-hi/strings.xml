@@ -1,5 +1,6 @@
 <resources>
-    <string name="app_name">Groove</string>
+    <string name="app_name">GrooveLocal</string>
+    <string name="home_title">मेरा संगीत</string>
     <string name="tab_songs">गाने</string>
     <string name="tab_albums">एल्बम</string>
     <string name="tab_artists">कलाकार</string>
@@ -69,7 +70,7 @@
     <string name="social_bilibili_desc">Bilibili पर मुझे फ़ॉलो करें</string>
     <string name="social_github">GitHub</string>
     <string name="social_github_desc">सोर्स कोड देखें</string>
-    <string name="widget_desc">Groove प्लेबैक विजेट</string>
+    <string name="widget_desc">GrooveLocal प्लेबैक विजेट</string>
     <string name="widget_no_song">कुछ नहीं चल रहा</string>
 
     <string name="unknown_artist">अज्ञात कलाकार</string>
@@ -113,7 +114,7 @@
     <string name="donate_qr_missing">भुगतान QR कोड की छवि अभी नहीं जोड़ी गई है</string>
     <string name="donate_scan_tip">स्क्रीनशॉट लेकर ऐप में छवि स्कैन भी कर सकते हैं</string>
     <string name="donate_save_qr">QR कोड गैलरी में सहेजें</string>
-    <string name="donate_saved">Pictures/Groove में सहेजा गया</string>
+    <string name="donate_saved">Pictures/GrooveLocal में सहेजा गया</string>
     <string name="donate_save_failed">सहेजना विफल रहा</string>
     <string name="feedback">बग रिपोर्ट करें</string>
     <string name="feedback_row_desc">ईमेल से लेखक को भेजें</string>
@@ -124,7 +125,7 @@
     <string name="feedback_copy">रिपोर्ट टेक्स्ट कॉपी करें</string>
     <string name="feedback_copied">कॉपी हो गया। किसी भी ईमेल या चैट में चिपकाकर भेजें</string>
     <string name="feedback_no_email_app">कोई ईमेल ऐप नहीं मिला। नीचे का टेक्स्ट कॉपी करके खुद भेजें</string>
-    <string name="feedback_subject">Groove बग रिपोर्ट</string>
+    <string name="feedback_subject">GrooveLocal बग रिपोर्ट</string>
     <string name="feedback_body_desc">समस्या का विवरण:</string>
     <string name="feedback_body_empty">(नहीं भरा गया)</string>
 </resources>
