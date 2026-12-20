@@ -54,14 +54,11 @@ class MainActivity : AppCompatActivity() {
         // 首次启动:授权后不直接扫描,先显示空空如也,点添加音乐去扫描
         if (!Prefs.isScanDone(this)) {
             b.emptyGroup.visibility = View.VISIBLE
-            b.toolbar.visibility = View.GONE
-            b.tabs.visibility = View.GONE
-            runCatching { b.emptyBg.setImageDrawable(Backgrounds.drawable(this)) }
+            b.contentFrame.visibility = View.GONE
             return
         }
         b.emptyGroup.visibility = View.GONE
-        b.toolbar.visibility = View.VISIBLE
-        b.tabs.visibility = View.VISIBLE
+        b.contentFrame.visibility = View.VISIBLE
         Thread {
             Library.load(applicationContext)
             runOnUiThread {

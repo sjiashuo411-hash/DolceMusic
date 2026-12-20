@@ -132,7 +132,7 @@
     <string name="bg_always_desc">When on, the player always shows the selected background, even if the song has cover art</string>
     <string name="bg_blur">Blur background</string>
     <string name="bg_blur_desc">When on, the player background is blurred and darkened from the cover colors, and lyrics are highlighted in the cover accent color</string>
-    <string name="empty_nothing">Nothing here yet</string>
+    <string name="empty_nothing">Nothing here o(┬﹏┬)o</string>
     <string name="add_music">Add music</string>
     <string name="scan_music">Scan music</string>
     <string name="scan_settings">Scan settings</string>

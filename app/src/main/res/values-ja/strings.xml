@@ -132,7 +132,7 @@
     <string name="bg_always_desc">オンにすると曲にカバーがあってもプレーヤーには選択した背景が常に表示されます</string>
     <string name="bg_blur">背景をぼかす</string>
     <string name="bg_blur_desc">オンにするとプレーヤー背景がカバーの色でぼかされて暗くなり、歌詞はカバーのアクセント色で強調されます</string>
-    <string name="empty_nothing">まだ空です</string>
+    <string name="empty_nothing">空っぽです o(┬﹏┬)o</string>
     <string name="add_music">音楽を追加</string>
     <string name="scan_music">音楽をスキャン</string>
     <string name="scan_settings">スキャン設定</string>

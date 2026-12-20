@@ -132,7 +132,7 @@
     <string name="bg_always_desc">打开后无论歌曲有没有封面,播放界面都显示所选背景图</string>
     <string name="bg_blur">背景图模糊</string>
     <string name="bg_blur_desc">打开后播放背景按封面颜色模糊压暗,歌词用封面主色突出显示</string>
-    <string name="empty_nothing">空空如也</string>
+    <string name="empty_nothing">空空如也 o(┬﹏┬)o</string>
     <string name="add_music">添加音乐</string>
     <string name="scan_music">扫描音乐</string>
     <string name="scan_settings">扫描设置</string>

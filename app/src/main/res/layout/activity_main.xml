@@ -6,7 +6,7 @@
     <com.google.android.material.tabs.TabLayout android:id="@+id/tabs" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:background="@color/header" app:tabMode="fixed" app:tabGravity="fill" app:tabIndicatorColor="@color/theme" app:tabIndicatorHeight="3dp"
         app:tabTextColor="@color/text_secondary" app:tabSelectedTextColor="@color/text_primary" app:tabTextAppearance="@style/TabText" app:tabRippleColor="@color/ripple" />
-    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+    <FrameLayout android:id="@+id/contentFrame" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <androidx.viewpager2.widget.ViewPager2 android:id="@+id/pager" android:layout_width="match_parent" android:layout_height="match_parent" />
         <LinearLayout android:id="@+id/permissionGroup" android:layout_width="match_parent" android:layout_height="match_parent"
             android:orientation="vertical" android:gravity="center" android:visibility="gone">
@@ -16,15 +16,13 @@
                 android:layout_marginTop="16dp" android:text="@string/grant" android:backgroundTint="@color/theme" android:textColor="#FFFFFF" />
         </LinearLayout>
     </FrameLayout>
-    <FrameLayout android:id="@+id/emptyGroup" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:visibility="gone">
-        <ImageView android:id="@+id/emptyBg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/empty_nothing"
-                android:textColor="#FFFFFF" android:textSize="22sp" android:fontFamily="@font/roboto_light" />
-            <Button android:id="@+id/addMusicButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp"
-                android:paddingHorizontal="36dp" android:paddingVertical="12dp" android:text="@string/add_music" android:textSize="18sp"
-                android:textColor="#FFFFFF" android:backgroundTint="#8BC34A" />
-        </LinearLayout>
-    </FrameLayout>
+    <LinearLayout android:id="@+id/emptyGroup" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center" android:background="@color/bg" android:visibility="gone">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/empty_nothing"
+            android:textColor="@color/text_primary" android:textSize="26sp" android:textStyle="bold" />
+        <Button android:id="@+id/addMusicButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="36dp"
+            android:paddingHorizontal="48dp" android:paddingVertical="14dp" android:text="@string/scan_music" android:textSize="20sp"
+            android:textStyle="bold" android:textColor="#FFFFFF" android:background="@drawable/btn_blue_rounded" android:stateListAnimator="@null" />
+    </LinearLayout>
     <app.groove.local.MiniPlayerView android:id="@+id/miniPlayer" android:layout_width="match_parent" android:layout_height="wrap_content" />
 </LinearLayout>

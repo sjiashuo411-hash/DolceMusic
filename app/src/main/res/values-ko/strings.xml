@@ -132,7 +132,7 @@
     <string name="bg_always_desc">켜면 곡에 커버가 있어도 플레이어에 선택한 배경이 항상 표시됩니다</string>
     <string name="bg_blur">배경 흐리게</string>
     <string name="bg_blur_desc">켜면 플레이어 배경이 커버 색상으로 흐려지고 어두워지며, 가사는 커버 강조 색상으로 표시됩니다</string>
-    <string name="empty_nothing">아직 비어 있어요</string>
+    <string name="empty_nothing">비어 있어요 o(┬﹏┬)o</string>
     <string name="add_music">음악 추가</string>
     <string name="scan_music">음악 스캔</string>
     <string name="scan_settings">스캔 설정</string>

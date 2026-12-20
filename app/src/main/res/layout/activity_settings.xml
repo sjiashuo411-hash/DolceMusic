@@ -20,6 +20,13 @@
                     android:textSize="14sp" android:textColor="@color/text_secondary" />
             </LinearLayout>
 
+            <LinearLayout android:id="@+id/rowScan" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
+                android:orientation="vertical" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/scan_music" android:textSize="16sp" android:textColor="@color/text_primary" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/scan_desc"
+                    android:textSize="13sp" android:textColor="@color/text_secondary" android:fontFamily="@font/roboto_light" />
+            </LinearLayout>
+
             <TextView style="@style/SectionTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:paddingHorizontal="16dp" android:paddingTop="20dp" android:paddingBottom="8dp" android:text="@string/section_appearance" />
             <LinearLayout android:id="@+id/rowNight" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
@@ -84,12 +91,6 @@
 
             <TextView style="@style/SectionTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:paddingHorizontal="16dp" android:paddingTop="20dp" android:paddingBottom="8dp" android:text="@string/section_more" />
-            <LinearLayout android:id="@+id/rowScan" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
-                android:orientation="vertical" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/scan_music" android:textSize="16sp" android:textColor="@color/text_primary" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/scan_desc"
-                    android:textSize="13sp" android:textColor="@color/text_secondary" android:fontFamily="@font/roboto_light" />
-            </LinearLayout>
             <LinearLayout android:id="@+id/rowDonate" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
                 android:orientation="vertical" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/donate" android:textSize="16sp" android:textColor="@color/text_primary" />
