@@ -6,11 +6,10 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.SeekBar
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import app.groove.local.databinding.ActivityEqualizerBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
-class EqualizerActivity : AppCompatActivity() {
+class EqualizerActivity : BaseActivity() {
     private lateinit var b: ActivityEqualizerBinding
     private val seeks = ArrayList<SeekBar>()
     private val labels = ArrayList<TextView>()
@@ -43,11 +42,11 @@ class EqualizerActivity : AppCompatActivity() {
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
             val freq = TextView(this).apply {
                 text = freqText(e.getCenterFreq(i.toShort()))
-                setTextColor(getColor(R.color.text_secondary)); textSize = 13f; minWidth = dp(64)
+                setTextColor(Prefs.themeColor(this@EqualizerActivity, R.attr.grooveTextSecondary)); textSize = 13f; minWidth = dp(64)
             }
             val sb = SeekBar(this).apply { max = range; progress = levels[i] - minLevel }
             val value = TextView(this).apply {
-                setTextColor(getColor(R.color.text_secondary)); textSize = 13f; minWidth = dp(56); gravity = Gravity.END
+                setTextColor(Prefs.themeColor(this@EqualizerActivity, R.attr.grooveTextSecondary)); textSize = 13f; minWidth = dp(56); gravity = Gravity.END
             }
             value.text = dbText(levels[i])
             sb.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {

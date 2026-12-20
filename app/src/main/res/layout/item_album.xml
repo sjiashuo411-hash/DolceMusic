@@ -3,7 +3,7 @@
     android:orientation="vertical" android:padding="8dp" android:background="?attr/selectableItemBackground">
     <app.groove.local.SquareImageView android:id="@+id/art" android:layout_width="match_parent" android:layout_height="wrap_content" android:scaleType="centerCrop" />
     <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="14sp"
-        android:textColor="@color/text_primary" android:singleLine="true" android:ellipsize="end" />
+        android:textColor="?attr/grooveTextPrimary" android:singleLine="true" android:ellipsize="end" />
     <TextView android:id="@+id/sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp"
-        android:textColor="@color/text_secondary" android:fontFamily="@font/roboto_light" android:singleLine="true" android:ellipsize="end" />
+        android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" android:singleLine="true" android:ellipsize="end" />
 </LinearLayout>

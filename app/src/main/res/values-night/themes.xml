@@ -1,0 +1,31 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- 夜黑风高(夜间,也是默认主题);跟随系统且系统为夜间时也走这套 -->
+    <style name="Theme.Groove" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="grooveBg">#101010</item>
+        <item name="grooveHeader">#171717</item>
+        <item name="grooveToolbar">#2B2B2B</item>
+        <item name="grooveTextPrimary">#FFFFFFFF</item>
+        <item name="grooveTextSecondary">#99FFFFFF</item>
+        <item name="grooveIcon">#FFFFFFFF</item>
+        <item name="grooveAccent">#0078D7</item>
+        <item name="grooveMiniPlayer">#F2045BA4</item>
+        <item name="grooveRipple">#1AFFFFFF</item>
+        <item name="grooveSelectionBg">#330078D7</item>
+        <item name="grooveScanButton">#1E88E5</item>
+        <item name="grooveFontLight">@font/roboto_light</item>
+        <item name="grooveFontRegular">@font/roboto_regular</item>
+        <item name="grooveFontMedium">@font/roboto_medium</item>
+        <item name="grooveFontTitle">@font/roboto_light</item>
+        <item name="colorPrimary">?attr/grooveAccent</item>
+        <item name="colorPrimaryVariant">?attr/grooveHeader</item>
+        <item name="colorSecondary">?attr/grooveAccent</item>
+        <item name="colorSurface">?attr/grooveBg</item>
+        <item name="colorOnSurface">?attr/grooveTextPrimary</item>
+        <item name="android:windowBackground">?attr/grooveBg</item>
+        <item name="android:statusBarColor">?attr/grooveHeader</item>
+        <item name="android:navigationBarColor">?attr/grooveBg</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/light_bars</item>
+        <item name="android:fontFamily">?attr/grooveFontRegular</item>
+    </style>
+</resources>

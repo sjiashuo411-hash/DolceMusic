@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/bg">
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="?attr/grooveBg">
     <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="56dp"
-        android:background="@color/header" app:title="@string/home_title" app:titleTextColor="@color/text_primary" app:titleTextAppearance="@style/ToolbarTitle" />
+        android:background="?attr/grooveHeader" app:title="@string/home_title" app:titleTextColor="?attr/grooveTextPrimary" app:titleTextAppearance="@style/ToolbarTitle" />
     <com.google.android.material.tabs.TabLayout android:id="@+id/tabs" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:background="@color/header" app:tabMode="fixed" app:tabGravity="fill" app:tabIndicatorColor="@color/theme" app:tabIndicatorHeight="3dp"
-        app:tabTextColor="@color/text_secondary" app:tabSelectedTextColor="@color/text_primary" app:tabTextAppearance="@style/TabText" app:tabRippleColor="@color/ripple" />
+        android:background="?attr/grooveHeader" app:tabMode="fixed" app:tabGravity="fill" app:tabIndicatorColor="?attr/grooveAccent" app:tabIndicatorHeight="3dp"
+        app:tabTextColor="?attr/grooveTextSecondary" app:tabSelectedTextColor="?attr/grooveTextPrimary" app:tabTextAppearance="@style/TabText" app:tabRippleColor="?attr/grooveRipple" />
     <FrameLayout android:id="@+id/contentFrame" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <androidx.viewpager2.widget.ViewPager2 android:id="@+id/pager" android:layout_width="match_parent" android:layout_height="match_parent" />
         <LinearLayout android:id="@+id/permissionGroup" android:layout_width="match_parent" android:layout_height="match_parent"
             android:orientation="vertical" android:gravity="center" android:visibility="gone">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/need_permission"
-                android:textColor="@color/text_secondary" android:textSize="16sp" android:fontFamily="@font/roboto_light" />
+                android:textColor="?attr/grooveTextSecondary" android:textSize="16sp" android:fontFamily="?attr/grooveFontLight" />
             <Button android:id="@+id/grantButton" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="16dp" android:text="@string/grant" android:backgroundTint="@color/theme" android:textColor="#FFFFFF" />
+                android:layout_marginTop="16dp" android:text="@string/grant" android:backgroundTint="?attr/grooveAccent" android:textColor="#FFFFFF" />
         </LinearLayout>
     </FrameLayout>
     <LinearLayout android:id="@+id/emptyGroup" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
-        android:orientation="vertical" android:gravity="center" android:background="@color/bg" android:visibility="gone">
+        android:orientation="vertical" android:gravity="center" android:background="?attr/grooveBg" android:visibility="gone">
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/empty_nothing"
-            android:textColor="@color/text_primary" android:textSize="26sp" android:textStyle="bold" />
+            android:textColor="?attr/grooveTextPrimary" android:textSize="26sp" android:textStyle="bold" />
         <Button android:id="@+id/addMusicButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="36dp"
             android:paddingHorizontal="48dp" android:paddingVertical="14dp" android:text="@string/scan_music" android:textSize="20sp"
             android:textStyle="bold" android:textColor="#FFFFFF" android:background="@drawable/btn_blue_rounded" android:stateListAnimator="@null" />

@@ -6,11 +6,10 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.provider.Settings
-import androidx.appcompat.app.AppCompatActivity
 import app.groove.local.databinding.ActivitySettingsBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
-class SettingsActivity : AppCompatActivity() {
+class SettingsActivity : BaseActivity() {
     override fun onCreate(s: Bundle?) {
         super.onCreate(s)
         val b = ActivitySettingsBinding.inflate(layoutInflater); setContentView(b.root)
@@ -41,12 +40,31 @@ class SettingsActivity : AppCompatActivity() {
                 .show()
         }
 
-        b.switchNight.isChecked = Prefs.isNight(this)   // 默认夜间模式
-        b.switchNight.setOnCheckedChangeListener { _, on ->
-            Prefs.setNight(this, on)  // 切换后 Activity 会自动重建
-            GrooveWidgetProvider.updateAll(this)  // 小组件标志/配色跟随夜间模式
+        // 外观:主题选择(白色回忆/夜黑风高/跟随系统/红粉青蛾,默认夜黑风高)
+        val themeTags = listOf("white", "dark", "system", "pink")
+        val themeNames = listOf(
+            getString(R.string.theme_white), getString(R.string.theme_dark),
+            getString(R.string.theme_system), getString(R.string.theme_pink)
+        )
+        fun refreshTheme() {
+            val i = themeTags.indexOf(Prefs.theme(this)).coerceAtLeast(0)
+            b.themeValue.text = themeNames[i]
         }
-        b.rowNight.setOnClickListener { b.switchNight.toggle() }
+        refreshTheme()
+        b.rowTheme.setOnClickListener {
+            val checked = themeTags.indexOf(Prefs.theme(this)).coerceAtLeast(0)
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.theme_select)
+                .setSingleChoiceItems(themeNames.toTypedArray(), checked) { dialog, which ->
+                    dialog.dismiss()
+                    if (themeTags[which] != Prefs.theme(this)) {
+                        Prefs.setTheme(this, themeTags[which])
+                        GrooveWidgetProvider.updateAll(this)  // 小组件配色跟随主题
+                        recreate()  // 红粉青蛾要套粉色主题,白/黑/跟随系统也要重建才生效
+                    }
+                }
+                .show()
+        }
         // 高级:下雪效果 / 换背景
         b.switchSnow.isChecked = Prefs.isSnow(this)
         b.switchSnow.setOnCheckedChangeListener { _, on -> Prefs.setSnow(this, on) }

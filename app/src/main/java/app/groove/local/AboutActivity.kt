@@ -4,10 +4,9 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import app.groove.local.databinding.ActivityAboutBinding
 
-class AboutActivity : AppCompatActivity() {
+class AboutActivity : BaseActivity() {
     override fun onCreate(s: Bundle?) {
         super.onCreate(s)
         val b = ActivityAboutBinding.inflate(layoutInflater); setContentView(b.root)

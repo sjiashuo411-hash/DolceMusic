@@ -8,12 +8,11 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import app.groove.local.databinding.ActivityFeedbackBinding
 import java.util.Locale
 
 /** 反馈 Bug:自动读取手机设备信息,连同用户描述一起通过电子邮件发送 */
-class FeedbackActivity : AppCompatActivity() {
+class FeedbackActivity : BaseActivity() {
     companion object {
         const val FEEDBACK_EMAIL = "sjiashuo411@163.com"
     }
@@ -76,7 +75,7 @@ class FeedbackActivity : AppCompatActivity() {
             "CPU: ${Build.SUPPORTED_ABIS.joinToString(", ")}",
             "Screen: ${dm.widthPixels}x${dm.heightPixels} @${dm.densityDpi}dpi",
             "Language: $lang / ${Locale.getDefault().toLanguageTag()}",
-            "Night mode: ${Prefs.isNight(this)}",
+            "Theme: ${Prefs.theme(this)} (night=${Prefs.isNight(this)})",
             "Songs in library: ${Library.songs.size}"
         ).joinToString("\n")
     }

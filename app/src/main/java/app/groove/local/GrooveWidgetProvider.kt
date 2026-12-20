@@ -70,6 +70,7 @@ class GrooveWidgetProvider : AppWidgetProvider() {
                 val playing = sp.getBoolean("last_playing", false)
                 val uri = sp.getString("last_uri", null)
                 val night = Prefs.isNight(app)
+                val pink = Prefs.isPink(app)
 
                 val views = RemoteViews(app.packageName, R.layout.widget_groove)
                 val res = Prefs.localizedContext(app)
@@ -79,18 +80,18 @@ class GrooveWidgetProvider : AppWidgetProvider() {
                 // 配色跟随夜间模式:夜间深底白字白标志,白天浅底黑字黑标志
                 views.setInt(
                     R.id.widgetRoot, "setBackgroundResource",
-                    if (night) R.drawable.widget_bg else R.drawable.widget_bg_light
+                    when { pink -> R.drawable.widget_bg_pink; night -> R.drawable.widget_bg; else -> R.drawable.widget_bg_light }
                 )
                 views.setInt(
                     R.id.widgetPlay, "setBackgroundResource",
-                    if (night) R.drawable.widget_button_bg else R.drawable.widget_button_bg_light
+                    when { pink -> R.drawable.widget_button_bg_pink; night -> R.drawable.widget_button_bg; else -> R.drawable.widget_button_bg_light }
                 )
                 views.setInt(
                     R.id.widgetPill, "setBackgroundResource",
-                    if (night) R.drawable.widget_button_bg else R.drawable.widget_button_bg_light
+                    when { pink -> R.drawable.widget_button_bg_pink; night -> R.drawable.widget_button_bg; else -> R.drawable.widget_button_bg_light }
                 )
-                views.setTextColor(R.id.widgetTitle, if (night) 0xFFFFFFFF.toInt() else 0xFF111111.toInt())
-                views.setTextColor(R.id.widgetArtist, if (night) 0x99FFFFFF.toInt() else 0x99000000.toInt())
+                views.setTextColor(R.id.widgetTitle, when { pink -> 0xFF33272A.toInt(); night -> 0xFFFFFFFF.toInt(); else -> 0xFF111111.toInt() })
+                views.setTextColor(R.id.widgetArtist, when { pink -> 0x99574143.toInt(); night -> 0x99FFFFFF.toInt(); else -> 0x99000000.toInt() })
                 views.setImageViewResource(
                     R.id.widgetLogo,
                     if (night) R.drawable.widget_logo_white else R.drawable.widget_logo_black

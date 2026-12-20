@@ -3,11 +3,10 @@ package app.groove.local
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import androidx.appcompat.app.AppCompatActivity
 import app.groove.local.databinding.ActivityScanBinding
 
 /** 扫描音乐:一键扫描手机内的歌曲,按扫描设置过滤后录入 */
-class ScanActivity : AppCompatActivity() {
+class ScanActivity : BaseActivity() {
     private lateinit var b: ActivityScanBinding
 
     override fun onCreate(s: Bundle?) {

@@ -8,7 +8,6 @@ import android.os.Environment
 import android.provider.MediaStore
 import android.view.View
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import app.groove.local.databinding.ActivityDonateBinding
 
 /**
@@ -16,7 +15,7 @@ import app.groove.local.databinding.ActivityDonateBinding
  * 收款码图片放在 res/drawable-nodpi/donate_wechat.png 和 donate_alipay.png;
  * 图片还没放进去时显示占位提示,放好后重新打包即可。
  */
-class DonateActivity : AppCompatActivity() {
+class DonateActivity : BaseActivity() {
     private lateinit var b: ActivityDonateBinding
     private var currentRes = 0
     private var currentName = ""

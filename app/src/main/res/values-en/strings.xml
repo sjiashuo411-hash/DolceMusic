@@ -59,6 +59,12 @@
     <string name="lyrics_permission_go">Grant</string>
     <string name="night_mode">Night mode</string>
     <string name="night_mode_desc">Turn off to use light mode</string>
+    <string name="theme_select">Theme</string>
+    <string name="theme_select_desc">Choose a theme style that suits you</string>
+    <string name="theme_white">白色回忆</string>
+    <string name="theme_dark">夜黑风高</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_pink">红粉青蛾</string>
     <string name="about_player">About the player</string>
     <string name="about_player_desc">Version and info</string>
     <string name="version_fmt">Version %s</string>

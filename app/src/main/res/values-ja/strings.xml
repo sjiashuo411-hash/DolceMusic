@@ -59,6 +59,12 @@
     <string name="lyrics_permission_go">許可する</string>
     <string name="night_mode">ナイトモード</string>
     <string name="night_mode_desc">オフにするとライトモードになります</string>
+    <string name="theme_select">テーマ選択</string>
+    <string name="theme_select_desc">自分に合ったテーマスタイルを選択</string>
+    <string name="theme_white">白色回忆</string>
+    <string name="theme_dark">夜黑风高</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_pink">红粉青蛾</string>
     <string name="about_player">プレーヤーについて</string>
     <string name="about_player_desc">バージョンと情報</string>
     <string name="version_fmt">バージョン %s</string>

@@ -4,12 +4,11 @@ import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
-import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import app.groove.local.databinding.ActivitySearchBinding
 
 /** 搜索:按歌名 / 艺术家 / 专辑实时过滤,点结果在全部歌曲队列中播放 */
-class SearchActivity : AppCompatActivity() {
+class SearchActivity : BaseActivity() {
     private lateinit var b: ActivitySearchBinding
     private var results: List<Song> = emptyList()
     private var adapter: SongAdapter? = null

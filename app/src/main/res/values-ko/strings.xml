@@ -59,6 +59,12 @@
     <string name="lyrics_permission_go">권한 허용</string>
     <string name="night_mode">야간 모드</string>
     <string name="night_mode_desc">끄면 라이트 모드를 사용합니다</string>
+    <string name="theme_select">테마 선택</string>
+    <string name="theme_select_desc">자신에게 맞는 테마 스타일을 선택하세요</string>
+    <string name="theme_white">白色回忆</string>
+    <string name="theme_dark">夜黑风高</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_pink">红粉青蛾</string>
     <string name="about_player">플레이어 정보</string>
     <string name="about_player_desc">버전 및 정보</string>
     <string name="version_fmt">버전 %s</string>

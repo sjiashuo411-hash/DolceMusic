@@ -15,9 +15,33 @@ class GrooveApp : Application() {
 object Prefs {
     fun sp(c: Context) = c.applicationContext.getSharedPreferences("groove", Context.MODE_PRIVATE)
 
-    /** 默认夜间模式 */
-    fun isNight(c: Context) = sp(c).getBoolean("night", true)
-    fun setNight(c: Context, v: Boolean) { sp(c).edit().putBoolean("night", v).apply(); applyTheme(c) }
+    /**
+     * 界面主题:white 白色回忆 / dark 夜黑风高(默认) / system 跟随系统 / pink 红粉青蛾。
+     * 老版本只有夜间开关:开过夜间的是夜黑风高,关掉过的是白色回忆;没动过的默认夜黑风高。
+     */
+    fun theme(c: Context): String {
+        val s = sp(c)
+        s.getString("theme", null)?.let { return it }
+        return if (s.contains("night") && !s.getBoolean("night", true)) "white" else "dark"
+    }
+    fun setTheme(c: Context, v: String) { sp(c).edit().putString("theme", v).apply(); applyTheme(c) }
+    fun isPink(c: Context) = theme(c) == "pink"
+
+    /** 当前实际是不是深色(小组件配色、反馈信息用):跟随系统时看系统夜间状态 */
+    fun isNight(c: Context): Boolean = when (theme(c)) {
+        "dark" -> true
+        "system" -> (c.resources.configuration.uiMode and
+            android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+            android.content.res.Configuration.UI_MODE_NIGHT_YES
+        else -> false
+    }
+
+    /** 按当前主题解析 ?attr 颜色(代码里动态上色用,跟布局里的 ?attr/grooveXxx 一致) */
+    fun themeColor(c: Context, attr: Int): Int {
+        val tv = android.util.TypedValue()
+        c.theme.resolveAttribute(attr, tv, true)
+        return tv.data
+    }
 
     /** 插件:下雪效果(默认关闭) */
     fun isSnow(c: Context) = sp(c).getBoolean("plugin_snow", false)
@@ -104,6 +128,10 @@ object Prefs {
     }
 
     fun applyTheme(c: Context) = AppCompatDelegate.setDefaultNightMode(
-        if (isNight(c)) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
+        when (theme(c)) {
+            "dark" -> AppCompatDelegate.MODE_NIGHT_YES
+            "system" -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+            else -> AppCompatDelegate.MODE_NIGHT_NO   // 白色回忆 / 红粉青蛾
+        }
     )
 }

@@ -59,6 +59,12 @@
     <string name="lyrics_permission_go">去授权</string>
     <string name="night_mode">夜间模式</string>
     <string name="night_mode_desc">关闭后使用白天模式</string>
+    <string name="theme_select">主题选择</string>
+    <string name="theme_select_desc">选择适合自己的主题风格</string>
+    <string name="theme_white">白色回忆</string>
+    <string name="theme_dark">夜黑风高</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_pink">红粉青蛾</string>
     <string name="about_player">关于播放器</string>
     <string name="about_player_desc">版本与说明</string>
     <string name="version_fmt">版本 %s</string>

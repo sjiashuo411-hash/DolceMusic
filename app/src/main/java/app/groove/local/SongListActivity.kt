@@ -8,12 +8,11 @@ import android.view.View
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import app.groove.local.databinding.ActivitySongListBinding
 
 /** 专辑 / 艺术家 / 播放列表的歌曲列表,支持长按多选 */
-class SongListActivity : AppCompatActivity() {
+class SongListActivity : BaseActivity() {
     companion object {
         fun open(ctx: Context, kind: String, key: String, title: String) =
             ctx.startActivity(Intent(ctx, SongListActivity::class.java).putExtra("kind", kind).putExtra("key", key).putExtra("title", title))

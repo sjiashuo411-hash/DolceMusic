@@ -9,7 +9,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import app.groove.local.databinding.ActivityBackgroundBinding
@@ -20,7 +19,7 @@ import java.io.FileInputStream
 import java.util.concurrent.Executors
 
 /** 换背景:选择内置背景或从相册添加自定义图片(长按自定义图片可删除) */
-class BackgroundActivity : AppCompatActivity() {
+class BackgroundActivity : BaseActivity() {
     private class Item(val key: String, val res: Int, val file: File?)
 
     private lateinit var b: ActivityBackgroundBinding

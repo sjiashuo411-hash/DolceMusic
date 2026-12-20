@@ -12,14 +12,13 @@ import android.view.View
 import android.widget.ImageButton
 import android.widget.SeekBar
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import app.groove.local.databinding.ActivityNowPlayingBinding
 import java.util.concurrent.Executors
 
-class NowPlayingActivity : AppCompatActivity() {
+class NowPlayingActivity : BaseActivity() {
     private lateinit var b: ActivityNowPlayingBinding
     private var player: Player? = null
     private var started = false
@@ -215,7 +214,7 @@ class NowPlayingActivity : AppCompatActivity() {
         if (lyricAccent == accent) return
         lyricAccent = accent
         val tint = android.content.res.ColorStateList.valueOf(
-            if (accent == Color.WHITE) getColor(R.color.theme) else accent
+            if (accent == Color.WHITE) Prefs.themeColor(this, R.attr.grooveAccent) else accent
         )
         b.seek.progressTintList = tint
         b.seek.thumbTintList = tint
@@ -295,6 +294,7 @@ class NowPlayingActivity : AppCompatActivity() {
         v.text = text
         v.gravity = Gravity.START
         v.textSize = 15f
+        v.typeface = lyricTypeface(bold = false)
         v.setTextColor(if (dim) getColor(R.color.white_40) else getColor(R.color.white_60))
         v.setPadding(0, dp(7), 0, dp(7))
         v.setShadowLayer(6f, 0f, 2f, Color.argb(160, 0, 0, 0))
@@ -313,12 +313,12 @@ class NowPlayingActivity : AppCompatActivity() {
         val prev = currentLyricIndex
         currentLyricIndex = index
         if (prev in lyricViews.indices) {
-            lyricViews[prev].typeface = Typeface.DEFAULT
+            lyricViews[prev].typeface = lyricTypeface(bold = false)
             animateLyric(lyricViews[prev], 15f, getColor(R.color.white_60))
         }
         if (index < 0) return
         val target = lyricViews[index]
-        target.typeface = Typeface.DEFAULT_BOLD
+        target.typeface = lyricTypeface(bold = true)
         animateLyric(target, 20f, lyricAccent)
         if (System.currentTimeMillis() - userScrolledLyricsAt < 5000) return
         b.lyricsScroll.post {
@@ -374,7 +374,15 @@ class NowPlayingActivity : AppCompatActivity() {
         return Color.argb(ch(24), ch(16), ch(8), ch(0))
     }
 
+    /** 红粉青蛾主题歌词用 Mochi Mono(当前行粗体,其他细体);其他主题用原字体 */
+    private fun lyricTypeface(bold: Boolean): Typeface =
+        if (Prefs.isPink(this)) {
+            androidx.core.content.res.ResourcesCompat.getFont(
+                this, if (bold) R.font.mochi_bold else R.font.mochi_regular
+            ) ?: if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+        } else if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
-    private fun tint(v: ImageButton, on: Boolean) = v.setColorFilter(getColor(if (on) R.color.theme else R.color.white_60))
+    private fun tint(v: ImageButton, on: Boolean) = v.setColorFilter(if (on) Prefs.themeColor(this, R.attr.grooveAccent) else getColor(R.color.white_60))
     private fun fmt(ms: Long) = "%d:%02d".format(ms / 60000, ms / 1000 % 60)
 }

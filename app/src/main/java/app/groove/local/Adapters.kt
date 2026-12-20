@@ -76,19 +76,19 @@ class SongAdapter(
         val s = items[i]
         val ctx = h.itemView.context
         h.b.title.text = s.title
-        h.b.title.setTextColor(if (s.id.toString() == currentId) ctx.getColor(R.color.theme) else ctx.getColor(R.color.text_primary))
+        h.b.title.setTextColor(Prefs.themeColor(ctx, if (s.id.toString() == currentId) R.attr.grooveAccent else R.attr.grooveTextPrimary))
         h.b.sub.text = "${s.artist} · ${s.album}"
 
         val selected = s.id in selectedIds
-        h.itemView.setBackgroundResource(if (selectionMode && selected) R.color.selection_bg else android.R.color.transparent)
+        h.itemView.setBackgroundColor(if (selectionMode && selected) Prefs.themeColor(ctx, R.attr.grooveSelectionBg) else android.graphics.Color.TRANSPARENT)
         h.b.check.visibility = if (selectionMode) View.VISIBLE else View.GONE
         h.b.check.setImageResource(if (selected) R.drawable.ic_check_circle else R.drawable.ic_circle_outline)
-        h.b.check.setColorFilter(ctx.getColor(if (selected) R.color.theme else R.color.text_secondary))
+        h.b.check.setColorFilter(Prefs.themeColor(ctx, if (selected) R.attr.grooveAccent else R.attr.grooveTextSecondary))
 
         val fav = Prefs.isFavorite(ctx, s.id)
         h.b.star.visibility = if (selectionMode) View.GONE else View.VISIBLE
         h.b.star.setImageResource(if (fav) R.drawable.ic_star else R.drawable.ic_star_border)
-        h.b.star.setColorFilter(ctx.getColor(if (fav) R.color.theme else R.color.text_secondary))
+        h.b.star.setColorFilter(Prefs.themeColor(ctx, if (fav) R.attr.grooveAccent else R.attr.grooveTextSecondary))
         h.b.star.contentDescription = ctx.getString(if (fav) R.string.unfavorite else R.string.favorite)
         h.b.star.setOnClickListener {
             val nowFav = Prefs.toggleFavorite(ctx, s.id)

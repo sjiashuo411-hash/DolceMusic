@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 主题属性:白色回忆/夜黑风高/跟随系统走 values 与 values-night,红粉青蛾走 Theme.Groove.Pink -->
+    <attr name="grooveBg" format="color" />
+    <attr name="grooveHeader" format="color" />
+    <attr name="grooveToolbar" format="color" />
+    <attr name="grooveTextPrimary" format="color" />
+    <attr name="grooveTextSecondary" format="color" />
+    <attr name="grooveIcon" format="color" />
+    <attr name="grooveAccent" format="color" />
+    <attr name="grooveMiniPlayer" format="color" />
+    <attr name="grooveRipple" format="color" />
+    <attr name="grooveSelectionBg" format="color" />
+    <attr name="grooveScanButton" format="color" />
+    <attr name="grooveFontLight" format="reference" />
+    <attr name="grooveFontRegular" format="reference" />
+    <attr name="grooveFontMedium" format="reference" />
+    <attr name="grooveFontTitle" format="reference" />
+</resources>

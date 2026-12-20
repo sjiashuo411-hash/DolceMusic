@@ -8,7 +8,7 @@
             <ImageButton android:id="@+id/back" android:layout_width="56dp" android:layout_height="56dp" android:padding="16dp" android:src="@drawable/ic_back"
                 android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@null" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/now_playing" android:textColor="#FFFFFF"
-                android:textSize="18sp" android:fontFamily="@font/roboto_light" />
+                android:textSize="18sp" android:fontFamily="?attr/grooveFontTitle" />
         </LinearLayout>
         <!-- 中间占位区:歌词关掉时也占着空间,控制键始终在底部,不会往上移 -->
         <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
@@ -21,12 +21,12 @@
             </ScrollView>
         </FrameLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="24dp" android:paddingBottom="24dp">
-            <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="28sp" android:fontFamily="@font/roboto_light"
+            <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="28sp" android:fontFamily="?attr/grooveFontTitle"
                 android:textColor="#FFFFFF" android:maxLines="2" android:ellipsize="end" />
-            <TextView android:id="@+id/artist" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:fontFamily="@font/roboto_regular"
+            <TextView android:id="@+id/artist" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:fontFamily="?attr/grooveFontRegular"
                 android:textColor="@color/white_60" android:singleLine="true" android:ellipsize="end" />
             <SeekBar android:id="@+id/seek" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp"
-                android:paddingHorizontal="0dp" android:progressTint="@color/theme" android:thumbTint="@color/theme" android:progressBackgroundTint="@color/white_40" />
+                android:paddingHorizontal="0dp" android:progressTint="?attr/grooveAccent" android:thumbTint="?attr/grooveAccent" android:progressBackgroundTint="@color/white_40" />
             <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
                 <TextView android:id="@+id/pos" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white_60" android:textSize="12sp" />
                 <TextView android:id="@+id/dur" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:textColor="@color/white_60" android:textSize="12sp" />

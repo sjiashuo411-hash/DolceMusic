@@ -1,0 +1,6 @@
+<!-- 小组件红粉青蛾底:粉色圆角 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="24dp" />
+    <solid android:color="#E6F5C2CB" />
+    <stroke android:width="1dp" android:color="#33E456A0" />
+</shape>

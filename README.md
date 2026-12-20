@@ -17,8 +17,8 @@
 - **歌词**:设置 → 高级打开歌词开关后,自动读取与歌曲同名的 `.lrc` 文件,没有时读取音乐文件内嵌的歌词(MP3 的 ID3、FLAC/OGG 的 LYRICS 标签、M4A 的 ©lyr),当前行放大高亮并自动滚动
 - **均衡器**:启用开关、系统预设、各频段手动调节,设置自动保存
 - **定时关闭**:15/30/45/60/90 分钟或自定义,到点暂停播放
-- **桌面小组件**:2×2 小组件显示当前歌曲封面、歌名和艺术家,可播放/暂停、上一首,标志随夜间模式黑白切换
-- **外观**:夜间模式开关、播放界面背景可选、封面背景、始终显示背景图、背景图模糊(按封面颜色模糊压暗,歌词用封面主色突出)、下雪效果
+- **桌面小组件**:2×2 小组件显示当前歌曲封面、歌名和艺术家,可播放/暂停、上一首,标志随主题黑白切换
+- **外观**:主题选择(白色回忆 / 夜黑风高 / 跟随系统 / 红粉青蛾,默认夜黑风高;红粉青蛾为粉色主题并使用 Mochi Mono 字体)、播放界面背景可选、封面背景、始终显示背景图、背景图模糊(按封面颜色模糊压暗,歌词用封面主色突出)、下雪效果
 - **多语言**:中文 / English / 한국어 / 日本語 / हिन्दी,可跟随系统语言;首页标题随语言显示(我的音乐 / My Music / 내 음악 / 私の音楽 / मेरा संगीत)
 - **捐赠与反馈**:设置 → 更多里可通过微信支付 / 支付宝捐赠,或一键把设备信息和问题描述通过邮件反馈给作者
 
@@ -48,13 +48,13 @@
 
 本项目源代码以 [MIT License](LICENSE) 开源。
 
-需要注意:仓库中沿用或仿照 Groove Music 的视觉资源(配色、图标、字体等)版权属于微软,Roboto 字体、微信支付 / 支付宝标志与收款码等第三方素材也归各自权利人所有,不在 MIT 许可范围内,详见 [LICENSE](LICENSE) 末尾的第三方声明。再分发时请自行确认相关素材的使用合规。
+需要注意:仓库中沿用或仿照 Groove Music 的视觉资源(配色、图标、字体等)版权属于微软,Roboto 字体、Mochi Mono 字体(SIL Open Font License 1.1,见 licenses/MochiMono-OFL.txt)、微信支付 / 支付宝标志与收款码等第三方素材也归各自权利人所有,不在 MIT 许可范围内,详见 [LICENSE](LICENSE) 末尾的第三方声明。再分发时请自行确认相关素材的使用合规。
 
 ## English
 
 GrooveLocal is an Android local music player (Kotlin, package `app.groove.local`) inspired by the look of Groove Music.
 
-Features include: Songs / Playlists / Albums / Artists tabs with starred favorites pinned to the front; long-press multi-select to add songs to playlists or delete them; search by title, artist, or album; playback restore after relaunch; lyrics from same-name `.lrc` files or embedded lyrics (ID3 USLT/SYLT, FLAC/OGG LYRICS tag, M4A ©lyr) with highlighted auto-scrolling; equalizer with presets; sleep timer; a 2×2 home-screen widget; dark mode, custom player backgrounds, always-background and blurred-background (cover-color blur with accent-colored lyrics) options, and a snow effect; five languages (Chinese, English, Korean, Japanese, Hindi) following the system language by default; and in-app donation (WeChat Pay / Alipay) and bug feedback by email.
+Features include: Songs / Playlists / Albums / Artists tabs with starred favorites pinned to the front; long-press multi-select to add songs to playlists or delete them; search by title, artist, or album; playback restore after relaunch; lyrics from same-name `.lrc` files or embedded lyrics (ID3 USLT/SYLT, FLAC/OGG LYRICS tag, M4A ©lyr) with highlighted auto-scrolling; equalizer with presets; sleep timer; a 2×2 home-screen widget; theme selection (White Memories / Dark Night / Follow system / Pink Moth, dark by default), custom player backgrounds, always-background and blurred-background (cover-color blur with accent-colored lyrics) options, and a snow effect; five languages (Chinese, English, Korean, Japanese, Hindi) following the system language by default; and in-app donation (WeChat Pay / Alipay) and bug feedback by email.
 
 Build with Android Studio or `./gradlew assembleDebug`, or download the APK from the latest [Release](https://github.com/sjiashuo411-hash/GrooveLocal/releases/latest). Requires Android 6.0 (API 23) or later.
 

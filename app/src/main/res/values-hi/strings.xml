@@ -59,6 +59,12 @@
     <string name="lyrics_permission_go">अनुमति दें</string>
     <string name="night_mode">नाइट मोड</string>
     <string name="night_mode_desc">लाइट मोड के लिए बंद करें</string>
+    <string name="theme_select">थीम चुनें</string>
+    <string name="theme_select_desc">अपने लिए उपयुक्त थीम शैली चुनें</string>
+    <string name="theme_white">白色回忆</string>
+    <string name="theme_dark">夜黑风高</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_pink">红粉青蛾</string>
     <string name="about_player">प्लेयर के बारे में</string>
     <string name="about_player_desc">संस्करण और जानकारी</string>
     <string name="version_fmt">संस्करण %s</string>

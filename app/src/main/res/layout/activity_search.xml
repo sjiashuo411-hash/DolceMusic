@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/bg">
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="?attr/grooveBg">
     <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="64dp"
-        android:background="@color/header" app:title="@string/search" app:navigationIcon="@drawable/ic_back" app:navigationIconTint="@color/icon"
-        app:titleTextColor="@color/text_primary" app:titleTextAppearance="@style/ToolbarTitle" />
+        android:background="?attr/grooveHeader" app:title="@string/search" app:navigationIcon="@drawable/ic_back" app:navigationIconTint="?attr/grooveIcon"
+        app:titleTextColor="?attr/grooveTextPrimary" app:titleTextAppearance="@style/ToolbarTitle" />
     <EditText android:id="@+id/query" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:background="@color/header" android:hint="@string/search_hint" android:imeOptions="actionSearch"
+        android:background="?attr/grooveHeader" android:hint="@string/search_hint" android:imeOptions="actionSearch"
         android:inputType="text" android:paddingHorizontal="16dp" android:paddingVertical="14dp"
-        android:singleLine="true" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary"
-        android:textSize="16sp" android:fontFamily="@font/roboto_regular" />
+        android:singleLine="true" android:textColor="?attr/grooveTextPrimary" android:textColorHint="?attr/grooveTextSecondary"
+        android:textSize="16sp" android:fontFamily="?attr/grooveFontRegular" />
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <androidx.recyclerview.widget.RecyclerView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent" />
         <TextView android:id="@+id/empty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"
-            android:text="@string/search_empty" android:textColor="@color/text_secondary" android:textSize="16sp"
-            android:fontFamily="@font/roboto_light" android:visibility="gone" />
+            android:text="@string/search_empty" android:textColor="?attr/grooveTextSecondary" android:textSize="16sp"
+            android:fontFamily="?attr/grooveFontLight" android:visibility="gone" />
     </FrameLayout>
     <app.groove.local.MiniPlayerView android:id="@+id/miniPlayer" android:layout_width="match_parent" android:layout_height="wrap_content" />
 </LinearLayout>

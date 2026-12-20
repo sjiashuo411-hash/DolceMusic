@@ -6,11 +6,10 @@ import android.os.Environment
 import android.provider.DocumentsContract
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import app.groove.local.databinding.ActivityScanSettingsBinding
 
 /** 扫描设置:过滤短歌/小文件、不扫描的文件夹、自定义扫描文件夹 */
-class ScanSettingsActivity : AppCompatActivity() {
+class ScanSettingsActivity : BaseActivity() {
     private lateinit var b: ActivityScanSettingsBinding
     private var pickingExcluded = true
 
