@@ -33,13 +33,6 @@ object Prefs {
     /** 扫描:首次启动授权后不直接扫描,点「添加音乐」一键扫描后才录入 */
     fun isScanDone(c: Context) = sp(c).getBoolean("scan_done", false)
     fun setScanDone(c: Context, v: Boolean) { sp(c).edit().putBoolean("scan_done", v).apply() }
-    /** 老用户升级:已有使用痕迹就视为已扫描,不打扰 */
-    fun markScanDoneIfExistingUser(c: Context) {
-        val s = sp(c)
-        if (!s.getBoolean("scan_done", false) &&
-            (s.contains("night") || s.contains("favorites") || s.contains("playlists_json") || s.contains("plugin_lyrics")))
-            s.edit().putBoolean("scan_done", true).apply()
-    }
     fun filterShort(c: Context) = sp(c).getBoolean("scan_filter_short", true)
     fun setFilterShort(c: Context, v: Boolean) { sp(c).edit().putBoolean("scan_filter_short", v).apply() }
     fun filterSmall(c: Context) = sp(c).getBoolean("scan_filter_small", true)

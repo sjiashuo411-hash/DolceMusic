@@ -152,6 +152,8 @@ object PlayerConnection {
      * 调用前需先 Library.load(),以便按歌曲 id 找回文件。
      */
     fun restoreLast(ctx: Context, autoplay: Boolean = false) {
+        // 还没扫描过就不恢复,歌曲必须先扫描才能有
+        if (!Prefs.isScanDone(ctx)) return
         // 小组件点播放时音乐库可能还没加载,先在后台加载再恢复
         if (Library.songs.isEmpty()) {
             Thread {

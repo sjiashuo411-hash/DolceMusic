@@ -26,7 +26,7 @@ class SearchActivity : AppCompatActivity() {
             override fun afterTextChanged(s: Editable?) { update(s?.toString().orEmpty()) }
         })
         PlayerConnection.observeCurrent(this, this) { currentId = it; adapter?.currentId = it }
-        if (Library.songs.isEmpty()) {
+        if (Library.songs.isEmpty() && Prefs.isScanDone(this)) {
             Thread {
                 Library.load(applicationContext)
                 runOnUiThread { if (!isDestroyed) update(b.query.text.toString()) }

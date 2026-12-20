@@ -6,7 +6,7 @@
         app:navigationIcon="@drawable/ic_back" app:menu="@menu/scan" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
         android:orientation="vertical" android:gravity="center" android:paddingHorizontal="32dp">
-        <ImageView android:layout_width="150dp" android:layout_height="260dp" android:src="@drawable/ic_scan_phone" android:contentDescription="@null" />
+        <ImageView android:layout_width="180dp" android:layout_height="180dp" android:src="@drawable/ic_scan_target" android:contentDescription="@null" />
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="36dp"
             android:text="@string/scan_desc" android:textColor="@color/text_secondary" android:textSize="17sp" android:fontFamily="@font/roboto_light" />
         <Button android:id="@+id/scanButton" android:layout_width="280dp" android:layout_height="56dp" android:layout_marginTop="40dp"

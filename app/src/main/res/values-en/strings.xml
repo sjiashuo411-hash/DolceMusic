@@ -151,4 +151,6 @@
     <string name="scan_add_folder">+ Add folder</string>
     <string name="scan_remove_folder">Remove %1$s</string>
     <string name="scan_folder_hint">Tap the rows above to add or remove folders. Empty custom folders means scan everything; once added, only those folders are scanned. Go back and tap Scan now to apply.</string>
+    <string name="close">Close</string>
+    <string name="scp_website">SCP website</string>
 </resources>

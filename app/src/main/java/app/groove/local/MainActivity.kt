@@ -37,16 +37,19 @@ class MainActivity : AppCompatActivity() {
         }
         b.grantButton.setOnClickListener { askAudio.launch(audioPerm) }
         b.addMusicButton.setOnClickListener { startActivity(android.content.Intent(this, ScanActivity::class.java)) }
-        Prefs.markScanDoneIfExistingUser(this)
         if (checkSelfPermission(audioPerm) == PackageManager.PERMISSION_GRANTED) load() else askAudio.launch(audioPerm)
     }
 
     override fun onResume() {
         super.onResume()
         // 在其它页面删了歌回来后刷新列表
-        if (::b.isInitialized && b.emptyGroup.visibility == View.VISIBLE && Prefs.isScanDone(this) &&
-            checkSelfPermission(audioPerm) == PackageManager.PERMISSION_GRANTED) load()
-        else if (::b.isInitialized && loadedVersion >= 0 && Library.version != loadedVersion) recreate()
+        if (::b.isInitialized && checkSelfPermission(audioPerm) == PackageManager.PERMISSION_GRANTED) {
+            if (!Prefs.isScanDone(this)) {
+                // 没扫描过:无论去哪回来都停在空界面,必须点扫描
+                if (b.emptyGroup.visibility != View.VISIBLE) load()
+            } else if (b.emptyGroup.visibility == View.VISIBLE) load()
+            else if (loadedVersion >= 0 && Library.version != loadedVersion) recreate()
+        }
     }
 
     private fun load() {

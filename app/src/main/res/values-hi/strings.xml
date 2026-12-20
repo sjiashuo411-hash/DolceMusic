@@ -151,4 +151,6 @@
     <string name="scan_add_folder">+ फ़ोल्डर जोड़ें</string>
     <string name="scan_remove_folder">हटाएँ %1$s</string>
     <string name="scan_folder_hint">ऊपर की पंक्तियों पर टैप करके फ़ोल्डर जोड़ें या हटाएँ। कस्टम फ़ोल्डर खाली हो तो सब स्कैन होगा; जोड़ने पर केवल वही फ़ोल्डर स्कैन होंगे।</string>
+    <string name="close">बंद करें</string>
+    <string name="scp_website">SCP वेबसाइट</string>
 </resources>

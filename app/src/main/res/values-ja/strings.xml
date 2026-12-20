@@ -151,4 +151,6 @@
     <string name="scan_add_folder">+ フォルダーを追加</string>
     <string name="scan_remove_folder">削除 %1$s</string>
     <string name="scan_folder_hint">上の行をタップしてフォルダーを追加・削除できます。カスタムフォルダーが空なら全体をスキャンし、追加するとそのフォルダーだけをスキャンします。</string>
+    <string name="close">閉じる</string>
+    <string name="scp_website">SCPサイト</string>
 </resources>
