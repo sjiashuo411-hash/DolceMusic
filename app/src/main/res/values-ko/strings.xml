@@ -132,4 +132,6 @@
     <string name="bg_always_desc">켜면 곡에 커버가 있어도 플레이어에 선택한 배경이 항상 표시됩니다</string>
     <string name="bg_blur">배경 흐리게</string>
     <string name="bg_blur_desc">켜면 플레이어 배경이 커버 색상으로 흐려지고 어두워지며, 가사는 커버 강조 색상으로 표시됩니다</string>
+    <string name="transparent_mode">투명 모드</string>
+    <string name="transparent_mode_desc">상단 바와 재생 바가 그라데이션 아크릴로 바뀝니다. 곡 제목 영역에서 왼쪽으로 밀면 이전 곡, 오른쪽으로 밀면 다음 곡</string>
 </resources>

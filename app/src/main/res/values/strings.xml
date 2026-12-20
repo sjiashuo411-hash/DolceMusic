@@ -132,4 +132,6 @@
     <string name="bg_always_desc">打开后无论歌曲有没有封面,播放界面都显示所选背景图</string>
     <string name="bg_blur">背景图模糊</string>
     <string name="bg_blur_desc">打开后播放背景按封面颜色模糊压暗,歌词用封面主色突出显示</string>
+    <string name="transparent_mode">透明模式</string>
+    <string name="transparent_mode_desc">顶部栏和播放栏变渐变亚克力;在播放栏歌名区域左滑上一首、右滑下一首</string>
 </resources>

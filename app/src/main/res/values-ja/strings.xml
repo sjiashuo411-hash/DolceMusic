@@ -132,4 +132,6 @@
     <string name="bg_always_desc">オンにすると曲にカバーがあってもプレーヤーには選択した背景が常に表示されます</string>
     <string name="bg_blur">背景をぼかす</string>
     <string name="bg_blur_desc">オンにするとプレーヤー背景がカバーの色でぼかされて暗くなり、歌詞はカバーのアクセント色で強調されます</string>
+    <string name="transparent_mode">透明モード</string>
+    <string name="transparent_mode_desc">トップバーと再生バーがグラデーションアクリルに。曲名エリアを左スワイプで前の曲、右スワイプで次の曲</string>
 </resources>

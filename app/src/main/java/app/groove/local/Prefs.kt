@@ -30,6 +30,8 @@ object Prefs {
     /** 高级:背景图模糊(打开后播放背景按封面/背景图颜色模糊压暗,歌词用封面主色突出) */
     fun isBgBlur(c: Context) = sp(c).getBoolean("bg_blur", false)
     fun setBgBlur(c: Context, v: Boolean) { sp(c).edit().putBoolean("bg_blur", v).apply() }
+    fun isTransparent(c: Context) = sp(c).getBoolean("transparent_mode", false)
+    fun setTransparent(c: Context, v: Boolean) { sp(c).edit().putBoolean("transparent_mode", v).apply() }
 
     /** 高级:歌词(默认关闭;打开后自动读取与歌曲同名的 .lrc 文件) */
     fun isLyrics(c: Context) = sp(c).getBoolean("plugin_lyrics", false)

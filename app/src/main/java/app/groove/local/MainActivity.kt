@@ -43,6 +43,19 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         // 在其它页面删了歌回来后刷新列表
         if (::b.isInitialized && loadedVersion >= 0 && Library.version != loadedVersion) recreate()
+        if (::b.isInitialized) applyTransparent()
+    }
+
+    /** 透明模式:顶部栏渐变亚克力,播放栏透明亚克力 */
+    private fun applyTransparent() {
+        if (Prefs.isTransparent(this)) {
+            b.toolbar.setBackgroundResource(R.drawable.acrylic_top)
+            b.tabs.setBackgroundResource(R.drawable.acrylic_top)
+        } else {
+            b.toolbar.setBackgroundColor(getColor(R.color.header))
+            b.tabs.setBackgroundColor(getColor(R.color.header))
+        }
+        b.miniPlayer.refreshTransparent()
     }
 
     private fun load() {

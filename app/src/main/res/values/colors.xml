@@ -17,4 +17,11 @@
     <color name="icon">#FF111111</color>
     <color name="ripple">#1A000000</color>
     <color name="selection_bg">#1F0078D7</color>
+    <color name="acrylic_top_start">#CC7FB2D9</color>
+    <color name="acrylic_top_center">#B34A86B8</color>
+    <color name="acrylic_top_end">#CC1B5E96</color>
+    <color name="acrylic_mini_start">#B34A86B8</color>
+    <color name="acrylic_mini_center">#991B5E96</color>
+    <color name="acrylic_mini_end">#CC144A75</color>
+    <color name="acrylic_highlight">#66FFFFFF</color>
 </resources>

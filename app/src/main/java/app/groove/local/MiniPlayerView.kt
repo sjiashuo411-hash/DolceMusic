@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.util.AttributeSet
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.widget.FrameLayout
 import androidx.media3.common.Player
@@ -21,6 +22,41 @@ class MiniPlayerView(ctx: Context, attrs: AttributeSet?) : FrameLayout(ctx, attr
         b.miniProgress.max = 1000
         b.root.setOnClickListener { context.startActivity(Intent(context, NowPlayingActivity::class.java)) }
         b.miniPlay.setOnClickListener { player?.let { if (it.isPlaying) it.pause() else it.play() } }
+        setupSwipe()
+    }
+
+    /** 透明模式:播放栏亚克力背景 */
+    fun refreshTransparent() {
+        if (Prefs.isTransparent(context)) b.root.setBackgroundResource(R.drawable.acrylic_mini)
+        else b.root.setBackgroundColor(context.getColor(R.color.mini_player))
+    }
+
+    /**
+     * 透明模式下,歌名区域左滑上一首、右滑下一首。
+     * 只挂在中间歌名区域,封面和播放按键不受影响;轻点照常进播放页。
+     */
+    private fun setupSwipe() {
+        var downX = 0f
+        var downY = 0f
+        b.miniTextArea.setOnTouchListener { _, e ->
+            if (!Prefs.isTransparent(context)) return@setOnTouchListener false
+            when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> { downX = e.x; downY = e.y; true }
+                MotionEvent.ACTION_UP -> {
+                    val dx = e.x - downX
+                    val dy = e.y - downY
+                    val threshold = 48 * resources.displayMetrics.density
+                    when {
+                        dx < -threshold && kotlin.math.abs(dx) > kotlin.math.abs(dy) -> player?.seekToPrevious()
+                        dx > threshold && kotlin.math.abs(dx) > kotlin.math.abs(dy) -> player?.seekToNext()
+                        kotlin.math.abs(dx) < 12 * resources.displayMetrics.density ->
+                            context.startActivity(Intent(context, NowPlayingActivity::class.java))
+                    }
+                    true
+                }
+                else -> true
+            }
+        }
     }
 
     override fun onAttachedToWindow() {
@@ -30,6 +66,7 @@ class MiniPlayerView(ctx: Context, attrs: AttributeSet?) : FrameLayout(ctx, attr
             player = c; c.addListener(listener); refresh()
         }
         post(tick)
+        refreshTransparent()
     }
 
     override fun onDetachedFromWindow() {

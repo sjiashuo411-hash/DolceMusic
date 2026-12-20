@@ -132,4 +132,6 @@
     <string name="bg_always_desc">When on, the player always shows the selected background, even if the song has cover art</string>
     <string name="bg_blur">Blur background</string>
     <string name="bg_blur_desc">When on, the player background is blurred and darkened from the cover colors, and lyrics are highlighted in the cover accent color</string>
+    <string name="transparent_mode">Transparent mode</string>
+    <string name="transparent_mode_desc">Gradient acrylic top bar and player bar; swipe left on the song title area for previous, right for next</string>
 </resources>

@@ -3,7 +3,7 @@
     android:background="@color/mini_player" android:clickable="true" android:focusable="true">
     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical">
         <ImageView android:id="@+id/miniArt" android:layout_width="64dp" android:layout_height="64dp" android:scaleType="centerCrop" />
-        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical">
+        <LinearLayout android:id="@+id/miniTextArea" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical" android:gravity="center_vertical">
             <TextView android:id="@+id/miniTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="15sp"
                 android:fontFamily="@font/roboto_medium" android:textColor="#FFFFFF" android:singleLine="true" android:ellipsize="end" />
             <TextView android:id="@+id/miniArtist" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp"

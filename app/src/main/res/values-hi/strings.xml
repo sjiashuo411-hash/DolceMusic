@@ -132,4 +132,6 @@
     <string name="bg_always_desc">चालू होने पर गाने का कवर होने पर भी प्लेयर में चुनी हुई पृष्ठभूमि ही दिखेगी</string>
     <string name="bg_blur">पृष्ठभूमि धुंधली करें</string>
     <string name="bg_blur_desc">चालू होने पर प्लेयर पृष्ठभूमि कवर रंगों से धुंधली और गहरी होगी, और बोल कवर के मुख्य रंग में उभरेंगे</string>
+    <string name="transparent_mode">पारदर्शी मोड</string>
+    <string name="transparent_mode_desc">ऊपर की पट्टी और प्लेयर पट्टी ग्रेडिएंट ऐक्रेलिक बन जाती है; गाने के नाम वाले हिस्से पर बाएँ स्वाइप पिछला, दाएँ स्वाइप अगला गाना</string>
 </resources>
