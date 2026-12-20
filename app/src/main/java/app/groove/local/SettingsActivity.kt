@@ -87,9 +87,7 @@ class SettingsActivity : AppCompatActivity() {
         b.switchBgBlur.isChecked = Prefs.isBgBlur(this)
         b.switchBgBlur.setOnCheckedChangeListener { _, on -> Prefs.setBgBlur(this, on) }
         b.rowBgBlur.setOnClickListener { b.switchBgBlur.toggle() }
-        b.switchTransparent.isChecked = Prefs.isTransparent(this)
-        b.switchTransparent.setOnCheckedChangeListener { _, on -> Prefs.setTransparent(this, on) }
-        b.rowTransparent.setOnClickListener { b.switchTransparent.toggle() }
+        b.rowScan.setOnClickListener { startActivity(Intent(this, ScanActivity::class.java)) }
         b.rowDonate.setOnClickListener { startActivity(Intent(this, DonateActivity::class.java)) }
         b.rowFeedback.setOnClickListener { startActivity(Intent(this, FeedbackActivity::class.java)) }
         b.rowAbout.setOnClickListener { startActivity(Intent(this, AboutActivity::class.java)) }

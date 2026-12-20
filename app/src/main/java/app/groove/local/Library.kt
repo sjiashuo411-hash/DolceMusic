@@ -23,16 +23,22 @@ object Library {
         val proj = if (Build.VERSION.SDK_INT >= 29) arrayOf(
             MediaStore.Audio.Media._ID, MediaStore.Audio.Media.TITLE, MediaStore.Audio.Media.ARTIST,
             MediaStore.Audio.Media.ALBUM, MediaStore.Audio.Media.ALBUM_ID, MediaStore.Audio.Media.TRACK,
-            MediaStore.Audio.Media.DISPLAY_NAME, MediaStore.Audio.Media.DATA, MediaStore.Audio.Media.RELATIVE_PATH
+            MediaStore.Audio.Media.DISPLAY_NAME, MediaStore.Audio.Media.DATA, MediaStore.Audio.Media.RELATIVE_PATH,
+            MediaStore.Audio.Media.DURATION, MediaStore.Audio.Media.SIZE
         ) else arrayOf(
             MediaStore.Audio.Media._ID, MediaStore.Audio.Media.TITLE, MediaStore.Audio.Media.ARTIST,
             MediaStore.Audio.Media.ALBUM, MediaStore.Audio.Media.ALBUM_ID, MediaStore.Audio.Media.TRACK,
-            MediaStore.Audio.Media.DISPLAY_NAME, MediaStore.Audio.Media.DATA
+            MediaStore.Audio.Media.DISPLAY_NAME, MediaStore.Audio.Media.DATA,
+            MediaStore.Audio.Media.DURATION, MediaStore.Audio.Media.SIZE
         )
         val list = ArrayList<Song>()
         val res = Prefs.localizedContext(ctx)
         val unknownArtist = res.getString(R.string.unknown_artist)
         val unknownAlbum = res.getString(R.string.unknown_album)
+        val filterShort = Prefs.filterShort(ctx)
+        val filterSmall = Prefs.filterSmall(ctx)
+        val excluded = Prefs.excludedFolders(ctx)
+        val custom = Prefs.customFolders(ctx)
         ctx.contentResolver.query(coll, proj, "${MediaStore.Audio.Media.IS_MUSIC} != 0", null, "${MediaStore.Audio.Media.TITLE} COLLATE NOCASE ASC")?.use { c ->
             while (c.moveToNext()) {
                 val id = c.getLong(0)
@@ -45,6 +51,14 @@ object Library {
                             "/" + rel.trim('/') + "/" + fileName
                     }
                 }
+                val durIdx = if (Build.VERSION.SDK_INT >= 29) 9 else 8
+                val duration = c.getLong(durIdx)
+                val size = c.getLong(durIdx + 1)
+                if (filterShort && duration in 1 until 60_000) continue
+                if (filterSmall && size in 1 until 100 * 1024) continue
+                val folder = path?.substringBeforeLast('/', "") ?: ""
+                if (excluded.any { folder == it || folder.startsWith("$it/") }) continue
+                if (custom.isNotEmpty() && custom.none { folder == it || folder.startsWith("$it/") }) continue
                 list.add(Song(id, c.getString(1) ?: "", c.getString(2)?.takeIf { it != "<unknown>" } ?: unknownArtist,
                     c.getString(3) ?: unknownAlbum, c.getLong(4), c.getInt(5) % 1000, ContentUris.withAppendedId(coll, id),
                     fileName, path))

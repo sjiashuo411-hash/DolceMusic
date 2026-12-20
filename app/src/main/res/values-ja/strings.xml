@@ -132,6 +132,23 @@
     <string name="bg_always_desc">オンにすると曲にカバーがあってもプレーヤーには選択した背景が常に表示されます</string>
     <string name="bg_blur">背景をぼかす</string>
     <string name="bg_blur_desc">オンにするとプレーヤー背景がカバーの色でぼかされて暗くなり、歌詞はカバーのアクセント色で強調されます</string>
-    <string name="transparent_mode">透明モード</string>
-    <string name="transparent_mode_desc">トップバーと再生バーがグラデーションアクリルに。曲名エリアを左スワイプで前の曲、右スワイプで次の曲</string>
+    <string name="empty_nothing">まだ空です</string>
+    <string name="add_music">音楽を追加</string>
+    <string name="scan_music">音楽をスキャン</string>
+    <string name="scan_settings">スキャン設定</string>
+    <string name="scan_desc">スマホ内の曲をワンタップでスキャン</string>
+    <string name="scan_now">今すぐスキャン</string>
+    <string name="scanning">スキャン中…</string>
+    <string name="scan_done_count">%1$d 曲を追加しました</string>
+    <string name="scan_filter">フィルター (次回スキャンから有効)</string>
+    <string name="scan_filter_short">60秒未満の曲を除外</string>
+    <string name="scan_filter_small">100KB未満のファイルを除外</string>
+    <string name="scan_excluded">スキャンしないフォルダー</string>
+    <string name="scan_custom">カスタムスキャン</string>
+    <string name="scan_custom_folder">カスタムスキャンフォルダー</string>
+    <string name="scan_none">なし</string>
+    <string name="scan_all_folders">すべてのフォルダー</string>
+    <string name="scan_add_folder">+ フォルダーを追加</string>
+    <string name="scan_remove_folder">削除 %1$s</string>
+    <string name="scan_folder_hint">上の行をタップしてフォルダーを追加・削除できます。カスタムフォルダーが空なら全体をスキャンし、追加するとそのフォルダーだけをスキャンします。</string>
 </resources>

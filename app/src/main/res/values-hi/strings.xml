@@ -132,6 +132,23 @@
     <string name="bg_always_desc">चालू होने पर गाने का कवर होने पर भी प्लेयर में चुनी हुई पृष्ठभूमि ही दिखेगी</string>
     <string name="bg_blur">पृष्ठभूमि धुंधली करें</string>
     <string name="bg_blur_desc">चालू होने पर प्लेयर पृष्ठभूमि कवर रंगों से धुंधली और गहरी होगी, और बोल कवर के मुख्य रंग में उभरेंगे</string>
-    <string name="transparent_mode">पारदर्शी मोड</string>
-    <string name="transparent_mode_desc">ऊपर की पट्टी और प्लेयर पट्टी ग्रेडिएंट ऐक्रेलिक बन जाती है; गाने के नाम वाले हिस्से पर बाएँ स्वाइप पिछला, दाएँ स्वाइप अगला गाना</string>
+    <string name="empty_nothing">अभी खाली है</string>
+    <string name="add_music">संगीत जोड़ें</string>
+    <string name="scan_music">संगीत स्कैन करें</string>
+    <string name="scan_settings">स्कैन सेटिंग</string>
+    <string name="scan_desc">फोन के गाने एक टैप में स्कैन करें</string>
+    <string name="scan_now">अभी स्कैन करें</string>
+    <string name="scanning">स्कैन हो रहा है…</string>
+    <string name="scan_done_count">%1$d गाने जोड़े गए</string>
+    <string name="scan_filter">फ़िल्टर (अगले स्कैन से लागू)</string>
+    <string name="scan_filter_short">60 सेकंड से छोटे गाने छोड़ें</string>
+    <string name="scan_filter_small">100KB से छोटी फ़ाइलें छोड़ें</string>
+    <string name="scan_excluded">स्कैन न किए जाने वाले फ़ोल्डर</string>
+    <string name="scan_custom">कस्टम स्कैन</string>
+    <string name="scan_custom_folder">कस्टम स्कैन फ़ोल्डर</string>
+    <string name="scan_none">कोई नहीं</string>
+    <string name="scan_all_folders">सभी फ़ोल्डर</string>
+    <string name="scan_add_folder">+ फ़ोल्डर जोड़ें</string>
+    <string name="scan_remove_folder">हटाएँ %1$s</string>
+    <string name="scan_folder_hint">ऊपर की पंक्तियों पर टैप करके फ़ोल्डर जोड़ें या हटाएँ। कस्टम फ़ोल्डर खाली हो तो सब स्कैन होगा; जोड़ने पर केवल वही फ़ोल्डर स्कैन होंगे।</string>
 </resources>

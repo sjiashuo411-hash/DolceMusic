@@ -16,5 +16,15 @@
                 android:layout_marginTop="16dp" android:text="@string/grant" android:backgroundTint="@color/theme" android:textColor="#FFFFFF" />
         </LinearLayout>
     </FrameLayout>
+    <FrameLayout android:id="@+id/emptyGroup" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:visibility="gone">
+        <ImageView android:id="@+id/emptyBg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/empty_nothing"
+                android:textColor="#FFFFFF" android:textSize="22sp" android:fontFamily="@font/roboto_light" />
+            <Button android:id="@+id/addMusicButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp"
+                android:paddingHorizontal="36dp" android:paddingVertical="12dp" android:text="@string/add_music" android:textSize="18sp"
+                android:textColor="#FFFFFF" android:backgroundTint="#8BC34A" />
+        </LinearLayout>
+    </FrameLayout>
     <app.groove.local.MiniPlayerView android:id="@+id/miniPlayer" android:layout_width="match_parent" android:layout_height="wrap_content" />
 </LinearLayout>

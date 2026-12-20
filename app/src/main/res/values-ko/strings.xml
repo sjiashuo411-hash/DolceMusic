@@ -132,6 +132,23 @@
     <string name="bg_always_desc">켜면 곡에 커버가 있어도 플레이어에 선택한 배경이 항상 표시됩니다</string>
     <string name="bg_blur">배경 흐리게</string>
     <string name="bg_blur_desc">켜면 플레이어 배경이 커버 색상으로 흐려지고 어두워지며, 가사는 커버 강조 색상으로 표시됩니다</string>
-    <string name="transparent_mode">투명 모드</string>
-    <string name="transparent_mode_desc">상단 바와 재생 바가 그라데이션 아크릴로 바뀝니다. 곡 제목 영역에서 왼쪽으로 밀면 이전 곡, 오른쪽으로 밀면 다음 곡</string>
+    <string name="empty_nothing">아직 비어 있어요</string>
+    <string name="add_music">음악 추가</string>
+    <string name="scan_music">음악 스캔</string>
+    <string name="scan_settings">스캔 설정</string>
+    <string name="scan_desc">휴대폰 속 곡을 한 번에 스캔</string>
+    <string name="scan_now">지금 스캔</string>
+    <string name="scanning">스캔 중…</string>
+    <string name="scan_done_count">%1$d곡 추가됨</string>
+    <string name="scan_filter">필터 (다음 스캔부터 적용)</string>
+    <string name="scan_filter_short">60초 미만 곡 제외</string>
+    <string name="scan_filter_small">100KB 미만 파일 제외</string>
+    <string name="scan_excluded">스캔하지 않을 폴더</string>
+    <string name="scan_custom">사용자 지정 스캔</string>
+    <string name="scan_custom_folder">사용자 지정 스캔 폴더</string>
+    <string name="scan_none">없음</string>
+    <string name="scan_all_folders">모든 폴더</string>
+    <string name="scan_add_folder">+ 폴더 추가</string>
+    <string name="scan_remove_folder">제거 %1$s</string>
+    <string name="scan_folder_hint">위 행을 눌러 폴더를 추가하거나 제거하세요. 사용자 지정 폴더가 비어 있으면 전체를 스캔하고, 추가하면 그 폴더만 스캔합니다.</string>
 </resources>

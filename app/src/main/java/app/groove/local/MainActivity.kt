@@ -36,30 +36,32 @@ class MainActivity : AppCompatActivity() {
             true
         }
         b.grantButton.setOnClickListener { askAudio.launch(audioPerm) }
+        b.addMusicButton.setOnClickListener { startActivity(android.content.Intent(this, ScanActivity::class.java)) }
+        Prefs.markScanDoneIfExistingUser(this)
         if (checkSelfPermission(audioPerm) == PackageManager.PERMISSION_GRANTED) load() else askAudio.launch(audioPerm)
     }
 
     override fun onResume() {
         super.onResume()
         // 在其它页面删了歌回来后刷新列表
-        if (::b.isInitialized && loadedVersion >= 0 && Library.version != loadedVersion) recreate()
-        if (::b.isInitialized) applyTransparent()
-    }
-
-    /** 透明模式:顶部栏渐变亚克力,播放栏透明亚克力 */
-    private fun applyTransparent() {
-        if (Prefs.isTransparent(this)) {
-            b.toolbar.setBackgroundResource(R.drawable.acrylic_top)
-            b.tabs.setBackgroundResource(R.drawable.acrylic_top)
-        } else {
-            b.toolbar.setBackgroundColor(getColor(R.color.header))
-            b.tabs.setBackgroundColor(getColor(R.color.header))
-        }
-        b.miniPlayer.refreshTransparent()
+        if (::b.isInitialized && b.emptyGroup.visibility == View.VISIBLE && Prefs.isScanDone(this) &&
+            checkSelfPermission(audioPerm) == PackageManager.PERMISSION_GRANTED) load()
+        else if (::b.isInitialized && loadedVersion >= 0 && Library.version != loadedVersion) recreate()
     }
 
     private fun load() {
         b.permissionGroup.visibility = View.GONE
+        // 首次启动:授权后不直接扫描,先显示空空如也,点添加音乐去扫描
+        if (!Prefs.isScanDone(this)) {
+            b.emptyGroup.visibility = View.VISIBLE
+            b.toolbar.visibility = View.GONE
+            b.tabs.visibility = View.GONE
+            runCatching { b.emptyBg.setImageDrawable(Backgrounds.drawable(this)) }
+            return
+        }
+        b.emptyGroup.visibility = View.GONE
+        b.toolbar.visibility = View.VISIBLE
+        b.tabs.visibility = View.VISIBLE
         Thread {
             Library.load(applicationContext)
             runOnUiThread {

@@ -19,6 +19,8 @@
         <activity android:name=".SearchActivity" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".EqualizerActivity" />
         <activity android:name=".SettingsActivity" />
+        <activity android:name=".ScanActivity" />
+        <activity android:name=".ScanSettingsActivity" />
         <activity android:name=".AboutActivity" />
         <activity android:name=".DonateActivity" />
         <activity android:name=".FeedbackActivity" android:windowSoftInputMode="adjustResize" />

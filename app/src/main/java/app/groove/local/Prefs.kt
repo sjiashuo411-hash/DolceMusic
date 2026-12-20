@@ -30,8 +30,24 @@ object Prefs {
     /** 高级:背景图模糊(打开后播放背景按封面/背景图颜色模糊压暗,歌词用封面主色突出) */
     fun isBgBlur(c: Context) = sp(c).getBoolean("bg_blur", false)
     fun setBgBlur(c: Context, v: Boolean) { sp(c).edit().putBoolean("bg_blur", v).apply() }
-    fun isTransparent(c: Context) = sp(c).getBoolean("transparent_mode", false)
-    fun setTransparent(c: Context, v: Boolean) { sp(c).edit().putBoolean("transparent_mode", v).apply() }
+    /** 扫描:首次启动授权后不直接扫描,点「添加音乐」一键扫描后才录入 */
+    fun isScanDone(c: Context) = sp(c).getBoolean("scan_done", false)
+    fun setScanDone(c: Context, v: Boolean) { sp(c).edit().putBoolean("scan_done", v).apply() }
+    /** 老用户升级:已有使用痕迹就视为已扫描,不打扰 */
+    fun markScanDoneIfExistingUser(c: Context) {
+        val s = sp(c)
+        if (!s.getBoolean("scan_done", false) &&
+            (s.contains("night") || s.contains("favorites") || s.contains("playlists_json") || s.contains("plugin_lyrics")))
+            s.edit().putBoolean("scan_done", true).apply()
+    }
+    fun filterShort(c: Context) = sp(c).getBoolean("scan_filter_short", true)
+    fun setFilterShort(c: Context, v: Boolean) { sp(c).edit().putBoolean("scan_filter_short", v).apply() }
+    fun filterSmall(c: Context) = sp(c).getBoolean("scan_filter_small", true)
+    fun setFilterSmall(c: Context, v: Boolean) { sp(c).edit().putBoolean("scan_filter_small", v).apply() }
+    fun excludedFolders(c: Context): Set<String> = sp(c).getStringSet("scan_excluded_folders", emptySet()) ?: emptySet()
+    fun setExcludedFolders(c: Context, v: Set<String>) { sp(c).edit().putStringSet("scan_excluded_folders", v).apply() }
+    fun customFolders(c: Context): Set<String> = sp(c).getStringSet("scan_custom_folders", emptySet()) ?: emptySet()
+    fun setCustomFolders(c: Context, v: Set<String>) { sp(c).edit().putStringSet("scan_custom_folders", v).apply() }
 
     /** 高级:歌词(默认关闭;打开后自动读取与歌曲同名的 .lrc 文件) */
     fun isLyrics(c: Context) = sp(c).getBoolean("plugin_lyrics", false)
