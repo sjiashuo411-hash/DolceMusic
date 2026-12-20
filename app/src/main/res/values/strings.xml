@@ -153,4 +153,5 @@
     <string name="scan_folder_hint">点上面两行可以添加或移除文件夹。自定义扫描文件夹为空时扫描全部;添加后只扫描选中的文件夹。改完回扫描页点一键扫描生效。</string>
     <string name="close">关闭</string>
     <string name="scp_website">SCP网址</string>
+    <string name="eve_video">Eve.aic视频</string>
 </resources>

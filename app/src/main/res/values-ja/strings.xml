@@ -153,4 +153,5 @@
     <string name="scan_folder_hint">上の行をタップしてフォルダーを追加・削除できます。カスタムフォルダーが空なら全体をスキャンし、追加するとそのフォルダーだけをスキャンします。</string>
     <string name="close">閉じる</string>
     <string name="scp_website">SCPサイト</string>
+    <string name="eve_video">Eve.aic動画</string>
 </resources>

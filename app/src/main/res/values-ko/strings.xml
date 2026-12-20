@@ -153,4 +153,5 @@
     <string name="scan_folder_hint">위 행을 눌러 폴더를 추가하거나 제거하세요. 사용자 지정 폴더가 비어 있으면 전체를 스캔하고, 추가하면 그 폴더만 스캔합니다.</string>
     <string name="close">닫기</string>
     <string name="scp_website">SCP 웹사이트</string>
+    <string name="eve_video">Eve.aic 동영상</string>
 </resources>

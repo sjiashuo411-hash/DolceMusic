@@ -108,6 +108,12 @@ class BackgroundActivity : AppCompatActivity() {
                                     android.net.Uri.parse("https://scp-wiki-cn.wikidot.com/a-semi-comprehensive-list-of-foundation-bots")))
                             }
                         }
+                        .setNeutralButton(R.string.eve_video) { _, _ ->
+                            runCatching {
+                                startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,
+                                    android.net.Uri.parse("https://m.bilibili.com/video/BV1qFNoz7EKD")))
+                            }
+                        }
                         .setNegativeButton(R.string.close, null)
                         .show()
                     return@setOnLongClickListener true
