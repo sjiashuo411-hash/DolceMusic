@@ -28,7 +28,7 @@
         <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/light_bars</item>
         <item name="android:fontFamily">?attr/grooveFontRegular</item>
     </style>
-    <!-- 红粉青蛾:粉底 #F5C2CB,底部音乐栏用图2按钮的玫粉 #E456A0,字体换 Mochi Mono(标题粗体,其他细体) -->
+    <!-- 红粉青蛾:粉底 #F5C2CB,底部音乐栏用图2按钮的玫粉 #E456A0,字体用插件下载的 Mochi Mono(标题粗体,其他细体),没下载插件时没有这个主题选项 -->
     <style name="Theme.Groove.Pink" parent="Theme.Groove">
         <item name="grooveBg">#F5C2CB</item>
         <item name="grooveHeader">#F5C2CB</item>
@@ -41,10 +41,10 @@
         <item name="grooveRipple">#1AE456A0</item>
         <item name="grooveSelectionBg">#33E456A0</item>
         <item name="grooveScanButton">#E456A0</item>
-        <item name="grooveFontLight">@font/mochi_regular</item>
-        <item name="grooveFontRegular">@font/mochi_regular</item>
-        <item name="grooveFontMedium">@font/mochi_bold</item>
-        <item name="grooveFontTitle">@font/mochi_bold</item>
+        <item name="grooveFontLight">@font/roboto_light</item>
+        <item name="grooveFontRegular">@font/roboto_regular</item>
+        <item name="grooveFontMedium">@font/roboto_medium</item>
+        <item name="grooveFontTitle">@font/roboto_medium</item>
     </style>
     <style name="TabText" parent="TextAppearance.Design.Tab">
         <item name="android:fontFamily">?attr/grooveFontMedium</item>

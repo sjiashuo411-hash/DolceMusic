@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="?attr/grooveBg">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="64dp"
+        android:background="?attr/grooveHeader" app:title="@string/plugins" app:navigationIcon="@drawable/ic_back" app:navigationIconTint="?attr/grooveIcon"
+        app:titleTextColor="?attr/grooveTextPrimary" app:titleTextAppearance="@style/ToolbarTitle" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:paddingHorizontal="20dp" android:paddingTop="36dp" android:paddingBottom="32dp">
+            <ImageView android:layout_width="44dp" android:layout_height="44dp" android:layout_gravity="center_horizontal"
+                android:src="@drawable/ic_plugin" android:tint="?attr/grooveAccent" android:contentDescription="@null" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+                android:gravity="center" android:text="@string/plugin_welcome" android:textSize="26sp"
+                android:textColor="?attr/grooveTextPrimary" android:tag="font_bold" android:fontFamily="?attr/grooveFontTitle" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                android:gravity="center" android:text="@string/plugin_welcome_desc" android:textSize="15sp"
+                android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="40dp"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" android:background="?attr/grooveTextSecondary" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="16dp"
+                    android:text="@string/plugin_available" android:textSize="14sp"
+                    android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" />
+                <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" android:background="?attr/grooveTextSecondary" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp"
+                android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp"
+                android:background="@drawable/plugin_card_bg">
+                <ImageView android:layout_width="72dp" android:layout_height="72dp"
+                    android:src="@drawable/plugin_pink_preview" android:scaleType="centerCrop" android:contentDescription="@null" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="16dp" android:orientation="vertical">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="@string/theme_pink" android:textSize="18sp"
+                        android:textColor="?attr/grooveTextPrimary" android:tag="font_bold" android:fontFamily="?attr/grooveFontMedium" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                        android:text="@string/plugin_pink_desc" android:textSize="13sp"
+                        android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" />
+                    <TextView android:id="@+id/pluginStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                        android:textSize="12sp" android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" />
+                </LinearLayout>
+                <Button android:id="@+id/downloadButton" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp" android:minWidth="88dp" android:text="@string/download" android:textSize="14sp"
+                    android:textColor="#FFFFFF" android:backgroundTint="?attr/grooveAccent" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

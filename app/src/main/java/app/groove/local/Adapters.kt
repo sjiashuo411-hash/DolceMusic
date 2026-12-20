@@ -73,6 +73,7 @@ class SongAdapter(
     override fun onCreateViewHolder(p: ViewGroup, t: Int) = VH(ItemSongBinding.inflate(LayoutInflater.from(p.context), p, false))
     override fun getItemCount() = items.size
     override fun onBindViewHolder(h: VH, i: Int) {
+        Fonts.apply(h.itemView)
         val s = items[i]
         val ctx = h.itemView.context
         h.b.title.text = s.title
@@ -137,6 +138,7 @@ class PlaylistAdapter(
     override fun onCreateViewHolder(p: ViewGroup, t: Int) = VH(ItemPlaylistBinding.inflate(LayoutInflater.from(p.context), p, false))
     override fun getItemCount() = items.size
     override fun onBindViewHolder(h: VH, i: Int) {
+        Fonts.apply(h.itemView)
         val p = items[i]
         val ctx = h.itemView.context
         val songs = Playlists.songsOf(ctx, p)
@@ -161,6 +163,7 @@ class AlbumAdapter(private val items: List<AlbumItem>, private val onClick: (Alb
     override fun onCreateViewHolder(p: ViewGroup, t: Int) = VH(ItemAlbumBinding.inflate(LayoutInflater.from(p.context), p, false))
     override fun getItemCount() = items.size
     override fun onBindViewHolder(h: VH, i: Int) {
+        Fonts.apply(h.itemView)
         val a = items[i]
         h.b.title.text = a.name; h.b.sub.text = a.artist
         ArtLoader.load(h.b.art, a.songs[0], 400)
@@ -178,6 +181,7 @@ class ArtistAdapter(private val items: List<ArtistItem>, private val onClick: (A
     }
     override fun getItemCount() = items.size
     override fun onBindViewHolder(h: VH, i: Int) {
+        Fonts.apply(h.itemView)
         val a = items[i]
         h.b.title.text = a.name
         h.b.sub.text = h.itemView.context.getString(R.string.song_count, a.songs.size)

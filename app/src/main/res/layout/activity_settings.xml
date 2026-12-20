@@ -7,7 +7,7 @@
     <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
 
-            <TextView style="@style/SectionTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+            <TextView style="@style/SectionTitle" android:tag="font_bold" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:paddingHorizontal="16dp" android:paddingTop="20dp" android:paddingBottom="8dp" android:text="@string/section_general" />
             <LinearLayout android:id="@+id/rowLanguage" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
                 android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
@@ -27,7 +27,7 @@
                     android:textSize="13sp" android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" />
             </LinearLayout>
 
-            <TextView style="@style/SectionTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+            <TextView style="@style/SectionTitle" android:tag="font_bold" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:paddingHorizontal="16dp" android:paddingTop="20dp" android:paddingBottom="8dp" android:text="@string/section_appearance" />
             <LinearLayout android:id="@+id/rowTheme" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
                 android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
@@ -40,7 +40,7 @@
                     android:textSize="14sp" android:textColor="?attr/grooveTextSecondary" />
             </LinearLayout>
 
-            <TextView style="@style/SectionTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+            <TextView style="@style/SectionTitle" android:tag="font_bold" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:paddingHorizontal="16dp" android:paddingTop="20dp" android:paddingBottom="8dp" android:text="@string/section_plugins" />
             <LinearLayout android:id="@+id/rowSnow" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
                 android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
@@ -90,7 +90,16 @@
             </LinearLayout>
 
 
-            <TextView style="@style/SectionTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+            <TextView style="@style/SectionTitle" android:tag="font_bold" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingHorizontal="16dp" android:paddingTop="20dp" android:paddingBottom="8dp" android:text="@string/plugins" />
+            <LinearLayout android:id="@+id/rowPlugins" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
+                android:orientation="vertical" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/plugins" android:textSize="16sp" android:textColor="?attr/grooveTextPrimary" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/plugins_desc"
+                    android:textSize="13sp" android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" />
+            </LinearLayout>
+
+            <TextView style="@style/SectionTitle" android:tag="font_bold" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:paddingHorizontal="16dp" android:paddingTop="20dp" android:paddingBottom="8dp" android:text="@string/section_more" />
             <LinearLayout android:id="@+id/rowDonate" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
                 android:orientation="vertical" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">

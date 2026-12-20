@@ -102,14 +102,14 @@ object PlaylistUi {
                         if (added > 0) c.getString(R.string.added_to_playlist, p.name)
                         else c.getString(R.string.already_in_playlist, p.name),
                         Toast.LENGTH_SHORT
-                    ).show()
+                    ).show().also { Fonts.applyDialog(it) }
                     onDone()
                 } else {
                     showCreateDialog(c, songIds, onDone)
                 }
             }
             .setNegativeButton(R.string.cancel, null)
-            .show()
+            .show().also { Fonts.applyDialog(it) }
     }
 
     fun showCreateDialog(c: Context, songIds: List<Long> = emptyList(), onDone: () -> Unit = {}) {
@@ -138,7 +138,7 @@ object PlaylistUi {
                 onDone()
             }
             .setNegativeButton(R.string.cancel, null)
-            .show()
+            .show().also { Fonts.applyDialog(it) }
     }
 
     fun showRenameDialog(c: Context, p: Playlist, onDone: () -> Unit = {}) {
@@ -161,6 +161,6 @@ object PlaylistUi {
                 onDone()
             }
             .setNegativeButton(R.string.cancel, null)
-            .show()
+            .show().also { Fonts.applyDialog(it) }
     }
 }

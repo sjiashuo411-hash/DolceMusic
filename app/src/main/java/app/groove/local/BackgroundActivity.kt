@@ -71,6 +71,7 @@ class BackgroundActivity : BaseActivity() {
         override fun getItemCount() = items.size
 
         override fun onBindViewHolder(h: H, pos: Int) {
+        Fonts.apply(h.itemView)
             val item = items[pos]
             val cell = (resources.displayMetrics.widthPixels - dp(8)) / 4
             h.v.root.layoutParams.height = ((cell - dp(8)) * 1.6f).toInt()
@@ -114,7 +115,7 @@ class BackgroundActivity : BaseActivity() {
                             }
                         }
                         .setNegativeButton(R.string.close, null)
-                        .show()
+                        .show().also { Fonts.applyDialog(it) }
                     return@setOnLongClickListener true
                 }
                 val f = item.file ?: return@setOnLongClickListener false
@@ -125,7 +126,7 @@ class BackgroundActivity : BaseActivity() {
                         if (wasSelected) Backgrounds.select(this@BackgroundActivity, "builtin:0")
                         reload()
                     }
-                    .setNegativeButton(R.string.cancel, null).show()
+                    .setNegativeButton(R.string.cancel, null).show().also { Fonts.applyDialog(it) }
                 true
             }
         }

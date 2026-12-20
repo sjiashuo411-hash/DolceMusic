@@ -37,33 +37,39 @@ class SettingsActivity : BaseActivity() {
                         GrooveWidgetProvider.updateAll(this)
                     }
                 }
-                .show()
+                .show().also { Fonts.applyDialog(it) }
         }
 
-        // 外观:主题选择(白色回忆/夜黑风高/跟随系统/红粉青蛾,默认夜黑风高)
-        val themeTags = listOf("white", "dark", "system", "pink")
-        val themeNames = listOf(
-            getString(R.string.theme_white), getString(R.string.theme_dark),
-            getString(R.string.theme_system), getString(R.string.theme_pink)
-        )
+        // 外观:主题选择(白色回忆/夜黑风高/跟随系统,默认夜黑风高;红粉青蛾下载插件后才出现)
+        fun themeTags() = if (Plugins.isPinkInstalled(this))
+            listOf("white", "dark", "system", "pink") else listOf("white", "dark", "system")
+        fun themeNames() = themeTags().map {
+            getString(when (it) {
+                "white" -> R.string.theme_white
+                "dark" -> R.string.theme_dark
+                "system" -> R.string.theme_system
+                else -> R.string.theme_pink
+            })
+        }
         fun refreshTheme() {
-            val i = themeTags.indexOf(Prefs.theme(this)).coerceAtLeast(0)
-            b.themeValue.text = themeNames[i]
+            val i = themeTags().indexOf(Prefs.effectiveTheme(this)).coerceAtLeast(0)
+            b.themeValue.text = themeNames()[i]
         }
         refreshTheme()
         b.rowTheme.setOnClickListener {
-            val checked = themeTags.indexOf(Prefs.theme(this)).coerceAtLeast(0)
+            val themeTags = themeTags(); val themeNames = themeNames()
+            val checked = themeTags.indexOf(Prefs.effectiveTheme(this)).coerceAtLeast(0)
             MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.theme_select)
                 .setSingleChoiceItems(themeNames.toTypedArray(), checked) { dialog, which ->
                     dialog.dismiss()
-                    if (themeTags[which] != Prefs.theme(this)) {
+                    if (themeTags[which] != Prefs.effectiveTheme(this)) {
                         Prefs.setTheme(this, themeTags[which])
                         GrooveWidgetProvider.updateAll(this)  // 小组件配色跟随主题
                         recreate()  // 红粉青蛾要套粉色主题,白/黑/跟随系统也要重建才生效
                     }
                 }
-                .show()
+                .show().also { Fonts.applyDialog(it) }
         }
         // 高级:下雪效果 / 换背景
         b.switchSnow.isChecked = Prefs.isSnow(this)
@@ -92,7 +98,7 @@ class SettingsActivity : BaseActivity() {
                         }
                     }
                     .setNegativeButton(R.string.cancel, null)
-                    .show()
+                    .show().also { Fonts.applyDialog(it) }
             }
         }
         b.rowLyrics.setOnClickListener { b.switchLyrics.toggle() }
@@ -106,8 +112,21 @@ class SettingsActivity : BaseActivity() {
         b.switchBgBlur.setOnCheckedChangeListener { _, on -> Prefs.setBgBlur(this, on) }
         b.rowBgBlur.setOnClickListener { b.switchBgBlur.toggle() }
         b.rowScan.setOnClickListener { startActivity(Intent(this, ScanActivity::class.java)) }
+        b.rowPlugins.setOnClickListener { startActivity(Intent(this, PluginActivity::class.java)) }
         b.rowDonate.setOnClickListener { startActivity(Intent(this, DonateActivity::class.java)) }
         b.rowFeedback.setOnClickListener { startActivity(Intent(this, FeedbackActivity::class.java)) }
         b.rowAbout.setOnClickListener { startActivity(Intent(this, AboutActivity::class.java)) }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // 从插件页下载回来后,主题选择里要立刻出现红粉青蛾
+        val v = findViewById<android.widget.TextView>(R.id.themeValue)
+        v?.text = getString(when (Prefs.effectiveTheme(this)) {
+            "white" -> R.string.theme_white
+            "system" -> R.string.theme_system
+            "pink" -> R.string.theme_pink
+            else -> R.string.theme_dark
+        })
     }
 }

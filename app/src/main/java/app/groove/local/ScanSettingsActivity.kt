@@ -61,7 +61,7 @@ class ScanSettingsActivity : BaseActivity() {
                     refreshSummaries()
                 }
             }
-            .show()
+            .show().also { Fonts.applyDialog(it) }
     }
 
     /** SAF 文件夹 Uri 转真实路径(主存储) */

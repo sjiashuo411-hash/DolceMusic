@@ -66,7 +66,7 @@ class EqualizerActivity : BaseActivity() {
             val n = e.numberOfPresets.toInt()
             val names = Array(n) { displayPresetName(e.getPresetName(it.toShort())) }
             MaterialAlertDialogBuilder(this).setTitle(R.string.eq_choose_preset)
-                .setItems(names) { _, i -> EqEngine.usePreset(i); refreshBands(); updatePreset() }.show()
+                .setItems(names) { _, i -> EqEngine.usePreset(i); refreshBands(); updatePreset() }.show().also { Fonts.applyDialog(it) }
         }
         b.btnReset.setOnClickListener { EqEngine.reset(); refreshBands(); updatePreset() }
         updatePreset(); updateEnabled()

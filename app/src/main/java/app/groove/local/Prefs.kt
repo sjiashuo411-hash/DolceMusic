@@ -25,10 +25,14 @@ object Prefs {
         return if (s.contains("night") && !s.getBoolean("night", true)) "white" else "dark"
     }
     fun setTheme(c: Context, v: String) { sp(c).edit().putString("theme", v).apply(); applyTheme(c) }
-    fun isPink(c: Context) = theme(c) == "pink"
+
+    /** 实际生效的主题:红粉青蛾是插件,没下载解压就没有该选项,选过也先按夜黑风高显示 */
+    fun effectiveTheme(c: Context): String =
+        if (theme(c) == "pink" && !Plugins.isPinkInstalled(c)) "dark" else theme(c)
+    fun isPink(c: Context) = effectiveTheme(c) == "pink"
 
     /** 当前实际是不是深色(小组件配色、反馈信息用):跟随系统时看系统夜间状态 */
-    fun isNight(c: Context): Boolean = when (theme(c)) {
+    fun isNight(c: Context): Boolean = when (effectiveTheme(c)) {
         "dark" -> true
         "system" -> (c.resources.configuration.uiMode and
             android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
@@ -128,7 +132,7 @@ object Prefs {
     }
 
     fun applyTheme(c: Context) = AppCompatDelegate.setDefaultNightMode(
-        when (theme(c)) {
+        when (effectiveTheme(c)) {
             "dark" -> AppCompatDelegate.MODE_NIGHT_YES
             "system" -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
             else -> AppCompatDelegate.MODE_NIGHT_NO   // 白色回忆 / 红粉青蛾

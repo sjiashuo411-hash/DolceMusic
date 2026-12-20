@@ -101,7 +101,7 @@ object SongDeleter {
                 }
             }
             .setNegativeButton(R.string.cancel, null)
-            .show()
+            .show().also { Fonts.applyDialog(it) }
     }
 
     /** 系统删除确认后:清掉播放列表/收藏里的残留,重新加载音乐库 */

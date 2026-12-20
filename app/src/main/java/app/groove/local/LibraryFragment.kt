@@ -123,9 +123,9 @@ class LibraryFragment : Fragment() {
                             onChanged()
                         }
                         .setNegativeButton(R.string.cancel, null)
-                        .show()
+                        .show().also { Fonts.applyDialog(it) }
                 }
             }
-            .show()
+            .show().also { Fonts.applyDialog(it) }
     }
 }

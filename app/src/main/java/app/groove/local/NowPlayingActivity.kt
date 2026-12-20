@@ -374,12 +374,11 @@ class NowPlayingActivity : BaseActivity() {
         return Color.argb(ch(24), ch(16), ch(8), ch(0))
     }
 
-    /** 红粉青蛾主题歌词用 Mochi Mono(当前行粗体,其他细体);其他主题用原字体 */
+    /** 红粉青蛾主题歌词用插件下载的 Mochi Mono(当前行粗体,其他细体);其他主题用原字体 */
     private fun lyricTypeface(bold: Boolean): Typeface =
         if (Prefs.isPink(this)) {
-            androidx.core.content.res.ResourcesCompat.getFont(
-                this, if (bold) R.font.mochi_bold else R.font.mochi_regular
-            ) ?: if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+            (if (bold) Fonts.bold(this) else Fonts.regular(this))
+                ?: if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
         } else if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()

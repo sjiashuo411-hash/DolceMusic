@@ -50,7 +50,7 @@ object SleepTimer {
         val title = if (active) a.getString(R.string.sleep_timer) + " · " + a.getString(R.string.sleep_remaining, remainingMinutes())
                     else a.getString(R.string.sleep_timer)
         val b = MaterialAlertDialogBuilder(a).setTitle(title)
-        b.setItems(labels.toTypedArray()) { _, i -> actions[i]() }.show()
+        b.setItems(labels.toTypedArray()) { _, i -> actions[i]() }.show().also { Fonts.applyDialog(it) }
     }
 
     private fun custom(a: Activity) {
@@ -62,6 +62,6 @@ object SleepTimer {
                 val m = input.text.toString().toIntOrNull()
                 if (m != null && m in 1..720) start(a, m) else Toast.makeText(a, R.string.sleep_invalid, Toast.LENGTH_SHORT).show()
             }
-            .setNegativeButton(R.string.cancel, null).show()
+            .setNegativeButton(R.string.cancel, null).show().also { Fonts.applyDialog(it) }
     }
 }
