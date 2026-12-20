@@ -46,7 +46,7 @@ class PluginActivity : BaseActivity() {
                         this,
                         if (ok) R.string.plugin_installed_toast else R.string.download_failed,
                         Toast.LENGTH_LONG
-                    ).show().also { Fonts.applyDialog(it) }
+                    ).show()
                     refresh()
                 })
         }

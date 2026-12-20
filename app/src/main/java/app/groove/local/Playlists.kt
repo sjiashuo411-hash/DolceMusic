@@ -102,7 +102,7 @@ object PlaylistUi {
                         if (added > 0) c.getString(R.string.added_to_playlist, p.name)
                         else c.getString(R.string.already_in_playlist, p.name),
                         Toast.LENGTH_SHORT
-                    ).show().also { Fonts.applyDialog(it) }
+                    ).show()
                     onDone()
                 } else {
                     showCreateDialog(c, songIds, onDone)

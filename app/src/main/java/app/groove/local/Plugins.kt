@@ -128,7 +128,7 @@ object Fonts {
                 while (parent is View) {
                     val n = parent.javaClass.name
                     if (n.contains("TabView") || n.contains("Toolbar")) { parentBold = true; break }
-                    parent = parent.parent
+                    parent = (parent as View).parent
                 }
                 v.tag == "font_bold" || parentBold ||
                     (tf != null && (tf.style and Typeface.BOLD) != 0) || tf == medium
