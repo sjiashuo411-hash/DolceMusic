@@ -53,6 +53,15 @@
     <string name="bg_default_desc">노래에 커버가 없을 때 재생 화면에 표시됩니다. 커버가 있으면 커버 이미지가 표시됩니다</string>
     <string name="plugin_lyrics">가사</string>
     <string name="plugin_lyrics_desc">켜면 곡과 같은 이름의 .lrc 파일을 자동으로 읽고, 없으면 음악 파일에 내장된 가사를 읽어 플레이어에 표시합니다</string>
+    <string name="visualizer">오디오 비주얼라이저</string>
+    <string name="visualizer_desc">재생 화면에서 오른쪽으로 밀면 비주얼라이저와 가사, 왼쪽으로 밀면 가사로 돌아갑니다. 마이크 권한이 필요 없습니다</string>
+    <string name="visualizer_style">비주얼라이저 스타일</string>
+    <string name="visualizer_style_bar">막대</string>
+    <string name="visualizer_style_line">선</string>
+    <string name="visualizer_style_circle">원형</string>
+    <string name="visualizer_style_circle_bar">원형 막대</string>
+    <string name="visualizer_style_line_bar">선 막대</string>
+    <string name="visualizer_style_square_bar">사각 막대</string>
     <string name="lyrics_none">가사 없음</string>
     <string name="lyrics_permission_title">파일 접근 권한 필요</string>
     <string name="lyrics_permission_desc">가사 파일이 노래와 같은 폴더에 있을 때는 모든 파일 접근 권한이 필요합니다. 「권한 허용」을 눌러 스위치를 켠 뒤 돌아오세요.</string>

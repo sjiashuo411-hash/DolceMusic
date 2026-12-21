@@ -11,7 +11,7 @@
                 android:textSize="18sp" android:tag="font_bold" android:fontFamily="?attr/grooveFontTitle" />
         </LinearLayout>
         <!-- 中间占位区:歌词关掉时也占着空间,控制键始终在底部,不会往上移 -->
-        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <FrameLayout android:id="@+id/pagerArea" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
             <!-- 歌词区:高级设置里打开歌词开关后显示,左对齐,当前行放大;关闭时隐藏 -->
             <ScrollView android:id="@+id/lyricsScroll" android:layout_width="match_parent" android:layout_height="match_parent"
                 android:clipToPadding="false" android:fadeScrollbars="true" android:paddingHorizontal="24dp"
@@ -19,6 +19,35 @@
                 <LinearLayout android:id="@+id/lyricsList" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:orientation="vertical" />
             </ScrollView>
+            <!-- 可视化页:高级设置打开音频可视化后,右滑切换到这里(样式按钮/可视化/歌词),左滑返回歌词页 -->
+            <LinearLayout android:id="@+id/visualizerPane" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:orientation="vertical" android:paddingHorizontal="24dp" android:visibility="gone">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end">
+                    <TextView android:id="@+id/styleButton" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:paddingHorizontal="16dp" android:paddingVertical="8dp" android:background="@drawable/bg_visualizer_style"
+                        android:textColor="#FFFFFF" android:textSize="14sp" android:tag="font_bold" android:fontFamily="?attr/grooveFontTitle" />
+                </LinearLayout>
+                <app.groove.local.AudioVisualizerView android:id="@+id/visualizerView" android:layout_width="match_parent"
+                    android:layout_height="0dp" android:layout_weight="1" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+                    android:gravity="center_horizontal" android:paddingBottom="18dp">
+                    <TextView android:id="@+id/miniPrev" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:gravity="center" android:singleLine="true" android:ellipsize="end"
+                        android:textColor="@color/white_40" android:textSize="13sp" android:fontFamily="?attr/grooveFontRegular" />
+                    <TextView android:id="@+id/miniCurrent" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp" android:gravity="center" android:maxLines="2" android:ellipsize="end"
+                        android:textColor="#FFFFFF" android:textSize="19sp" android:tag="font_bold" android:fontFamily="?attr/grooveFontTitle" />
+                    <TextView android:id="@+id/miniNext" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp" android:gravity="center" android:singleLine="true" android:ellipsize="end"
+                        android:textColor="@color/white_40" android:textSize="13sp" android:fontFamily="?attr/grooveFontRegular" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/pageDots" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="8dp" android:orientation="horizontal"
+                android:visibility="gone">
+                <View android:id="@+id/dotLyrics" android:layout_width="7dp" android:layout_height="7dp" android:background="@drawable/bg_dot" />
+                <View android:id="@+id/dotVisualizer" android:layout_width="7dp" android:layout_height="7dp" android:layout_marginStart="8dp" android:background="@drawable/bg_dot" />
+            </LinearLayout>
         </FrameLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="24dp" android:paddingBottom="24dp">
             <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="28sp" android:tag="font_bold" android:fontFamily="?attr/grooveFontTitle"

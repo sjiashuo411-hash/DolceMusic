@@ -70,6 +70,16 @@ object Prefs {
     fun customFolders(c: Context): Set<String> = sp(c).getStringSet("scan_custom_folders", emptySet()) ?: emptySet()
     fun setCustomFolders(c: Context, v: Set<String>) { sp(c).edit().putStringSet("scan_custom_folders", v).apply() }
 
+    /** 高级:音频可视化(默认关闭;打开后播放界面右滑切换到可视化加歌词,左滑返回) */
+    fun isVisualizer(c: Context) = sp(c).getBoolean("plugin_visualizer", false)
+    fun setVisualizer(c: Context, v: Boolean) {
+        sp(c).edit().putBoolean("plugin_visualizer", v).apply()
+        VisualizerTap.enabled = v
+    }
+    /** 可视化样式:0 条形 / 1 线形 / 2 圆形 / 3 圆条 / 4 线条 / 5 方条 */
+    fun visualizerStyle(c: Context) = sp(c).getInt("visualizer_style", 0).coerceIn(0, 5)
+    fun setVisualizerStyle(c: Context, v: Int) { sp(c).edit().putInt("visualizer_style", v.coerceIn(0, 5)).apply() }
+
     /** 高级:歌词(默认关闭;打开后自动读取与歌曲同名的 .lrc 文件) */
     fun isLyrics(c: Context) = sp(c).getBoolean("plugin_lyrics", false)
     fun setLyrics(c: Context, v: Boolean) { sp(c).edit().putBoolean("plugin_lyrics", v).apply() }

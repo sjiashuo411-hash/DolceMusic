@@ -62,6 +62,16 @@
                 <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchLyrics" android:layout_width="wrap_content" android:layout_height="wrap_content" />
             </LinearLayout>
 
+            <LinearLayout android:id="@+id/rowVisualizer" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
+                android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/visualizer" android:textSize="16sp" android:textColor="?attr/grooveTextPrimary" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/visualizer_desc"
+                        android:textSize="13sp" android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" />
+                </LinearLayout>
+                <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchVisualizer" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+
             <LinearLayout android:id="@+id/rowBg" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
                 android:orientation="vertical" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/bg_title" android:textSize="16sp" android:textColor="?attr/grooveTextPrimary" />

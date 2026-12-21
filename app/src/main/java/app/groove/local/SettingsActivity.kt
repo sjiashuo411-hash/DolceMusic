@@ -102,6 +102,10 @@ class SettingsActivity : BaseActivity() {
             }
         }
         b.rowLyrics.setOnClickListener { b.switchLyrics.toggle() }
+        // 高级:音频可视化(播放界面右滑切换到可视化加歌词;分析播放器自身音频,不需要麦克风权限)
+        b.switchVisualizer.isChecked = Prefs.isVisualizer(this)
+        b.switchVisualizer.setOnCheckedChangeListener { _, on -> Prefs.setVisualizer(this, on) }
+        b.rowVisualizer.setOnClickListener { b.switchVisualizer.toggle() }
         b.rowBg.setOnClickListener { startActivity(Intent(this, BackgroundActivity::class.java)) }
         // 高级:始终显示背景图(打开后不显示歌曲封面背景)
         b.switchBgAlways.isChecked = Prefs.isBgAlways(this)

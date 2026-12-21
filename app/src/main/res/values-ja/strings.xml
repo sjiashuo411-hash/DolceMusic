@@ -53,6 +53,15 @@
     <string name="bg_default_desc">曲にカバーがないときに再生画面に表示されます。カバーがある曲はカバー画像が表示されます</string>
     <string name="plugin_lyrics">歌詞</string>
     <string name="plugin_lyrics_desc">オンにすると曲と同名の .lrc ファイルを自動で読み、なければ音楽ファイルに埋め込まれた歌詞を読み取ってプレーヤーに表示します</string>
+    <string name="visualizer">オーディオビジュアライザー</string>
+    <string name="visualizer_desc">再生画面を右にスワイプでビジュアライザーと歌詞、左スワイプで歌詞に戻ります。マイク権限は不要です</string>
+    <string name="visualizer_style">ビジュアライザーのスタイル</string>
+    <string name="visualizer_style_bar">バー</string>
+    <string name="visualizer_style_line">ライン</string>
+    <string name="visualizer_style_circle">サークル</string>
+    <string name="visualizer_style_circle_bar">サークルバー</string>
+    <string name="visualizer_style_line_bar">ラインバー</string>
+    <string name="visualizer_style_square_bar">スクエアバー</string>
     <string name="lyrics_none">歌詞がありません</string>
     <string name="lyrics_permission_title">ファイルアクセスが必要です</string>
     <string name="lyrics_permission_desc">歌詞ファイルが曲と同じフォルダにある場合、読み込むにはすべてのファイルへのアクセス許可が必要です。「許可する」をタップしてスイッチをオンにし、戻ってください。</string>

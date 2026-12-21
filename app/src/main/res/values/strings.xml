@@ -53,6 +53,15 @@
     <string name="bg_default_desc">歌曲没有封面时,播放界面显示所选背景;有封面时显示封面图</string>
     <string name="plugin_lyrics">歌词</string>
     <string name="plugin_lyrics_desc">开启后自动读取与歌曲同名的 .lrc 歌词文件,没有时读取音乐文件内嵌的歌词,在播放界面显示</string>
+    <string name="visualizer">音频可视化</string>
+    <string name="visualizer_desc">开启后播放界面右滑切换到可视化加歌词，左滑返回歌词；不需要麦克风权限</string>
+    <string name="visualizer_style">可视化样式</string>
+    <string name="visualizer_style_bar">条形</string>
+    <string name="visualizer_style_line">线形</string>
+    <string name="visualizer_style_circle">圆形</string>
+    <string name="visualizer_style_circle_bar">圆条</string>
+    <string name="visualizer_style_line_bar">线条</string>
+    <string name="visualizer_style_square_bar">方条</string>
     <string name="lyrics_none">暂无歌词</string>
     <string name="lyrics_permission_title">需要文件访问权限</string>
     <string name="lyrics_permission_desc">歌词文件和歌曲放在同一文件夹时,需要允许访问所有文件才能读到。点「去授权」后打开开关,再返回即可。</string>

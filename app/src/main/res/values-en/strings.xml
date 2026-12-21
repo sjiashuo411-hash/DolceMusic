@@ -53,6 +53,15 @@
     <string name="bg_default_desc">Shown on the player when a song has no cover; songs with a cover show their cover art</string>
     <string name="plugin_lyrics">Lyrics</string>
     <string name="plugin_lyrics_desc">When on, automatically reads the .lrc file with the same name as the song, or lyrics embedded in the music file, and shows them on the player</string>
+    <string name="visualizer">Audio visualizer</string>
+    <string name="visualizer_desc">Swipe right on the player for visualizer with lyrics, swipe left to return. No microphone permission needed</string>
+    <string name="visualizer_style">Visualizer style</string>
+    <string name="visualizer_style_bar">Bar</string>
+    <string name="visualizer_style_line">Line</string>
+    <string name="visualizer_style_circle">Circle</string>
+    <string name="visualizer_style_circle_bar">Circle bar</string>
+    <string name="visualizer_style_line_bar">Line bar</string>
+    <string name="visualizer_style_square_bar">Square bar</string>
     <string name="lyrics_none">No lyrics</string>
     <string name="lyrics_permission_title">File access needed</string>
     <string name="lyrics_permission_desc">When the lyrics file sits in the same folder as the song, all-files access is needed to read it. Tap Grant, turn the switch on, then come back.</string>

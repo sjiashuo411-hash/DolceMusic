@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.View
 import android.widget.ImageButton
 import android.widget.SeekBar
@@ -16,6 +17,7 @@ import androidx.core.view.WindowCompat
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import app.groove.local.databinding.ActivityNowPlayingBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.util.concurrent.Executors
 
 class NowPlayingActivity : BaseActivity() {
@@ -48,6 +50,15 @@ class NowPlayingActivity : BaseActivity() {
     private var lastRepeat: Int? = null
     private var lastDuration: Long = -1L
     private var lastPosSecond: Long = -1L
+
+    // 音频可视化页:高级设置打开后,中间区域右滑切到可视化加歌词,左滑返回歌词页
+    private var visualizerEnabled = false
+    private var showingVisualizer = false
+    private var visualizerPageInit = false
+    private var swipeDownX = 0f
+    private var swipeDownY = 0f
+    private var swipeInPager = false
+    private var swipeHandled = false
 
     override fun onCreate(s: Bundle?) {
         super.onCreate(s)
@@ -82,12 +93,27 @@ class NowPlayingActivity : BaseActivity() {
             userScrolledLyricsAt = System.currentTimeMillis()
             false
         }
+        // 可视化页右上角:样式更换(条形/线形/圆形/圆条/线条/方条)
+        b.styleButton.setOnClickListener {
+            val names = visualizerStyleNames()
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.visualizer_style)
+                .setSingleChoiceItems(names.toTypedArray(), Prefs.visualizerStyle(this)) { dialog, which ->
+                    dialog.dismiss()
+                    Prefs.setVisualizerStyle(this, which)
+                    b.visualizerView.style = which
+                    b.styleButton.text = names[which] + " \u25BE"
+                }
+                .show().also { Fonts.applyDialog(it) }
+        }
+        refreshVisualizerPane()
     }
 
     override fun onResume() {
         super.onResume()
         // 下雪插件:开关打开才显示,关闭则不生效
         b.snow.visibility = if (Prefs.isSnow(this)) View.VISIBLE else View.GONE
+        refreshVisualizerPane()
         // 从设置回来时歌词开关可能变了,刷新一次
         if (player?.currentMediaItem != null) update()
     }
@@ -117,6 +143,111 @@ class NowPlayingActivity : BaseActivity() {
         super.onDestroy()
     }
 
+    private fun visualizerStyleNames() = listOf(
+        getString(R.string.visualizer_style_bar), getString(R.string.visualizer_style_line),
+        getString(R.string.visualizer_style_circle), getString(R.string.visualizer_style_circle_bar),
+        getString(R.string.visualizer_style_line_bar), getString(R.string.visualizer_style_square_bar)
+    )
+
+    /** 按高级设置开关刷新可视化页:关着就只有歌词页,开着多一页可左右滑切换 */
+    private fun refreshVisualizerPane() {
+        visualizerEnabled = Prefs.isVisualizer(this)
+        VisualizerTap.enabled = visualizerEnabled
+        b.visualizerView.style = Prefs.visualizerStyle(this)
+        b.visualizerView.barColor =
+            if (lyricAccent == Color.WHITE) Prefs.themeColor(this, R.attr.grooveAccent) else lyricAccent
+        b.styleButton.text = visualizerStyleNames()[Prefs.visualizerStyle(this)] + " \u25BE"
+        b.pageDots.visibility = if (visualizerEnabled) View.VISIBLE else View.GONE
+        if (!visualizerEnabled) {
+            showingVisualizer = false
+            visualizerPageInit = false
+            b.visualizerPane.visibility = View.GONE
+            if (Prefs.isLyrics(this) && lyricsForId != null) b.lyricsScroll.visibility = View.VISIBLE
+            return
+        }
+        if (!visualizerPageInit) {
+            visualizerPageInit = true
+            // 歌词开着默认停在歌词页右滑过去;歌词关着直接显示可视化页
+            showingVisualizer = !Prefs.isLyrics(this)
+        }
+        applyPane(animate = false)
+        updateMiniLyrics()
+    }
+
+    private fun applyPane(animate: Boolean) {
+        b.dotLyrics.alpha = if (showingVisualizer) 0.35f else 1f
+        b.dotVisualizer.alpha = if (showingVisualizer) 1f else 0.35f
+        val incoming: View = if (showingVisualizer) b.visualizerPane else b.lyricsScroll
+        val outgoing: View = if (showingVisualizer) b.lyricsScroll else b.visualizerPane
+        if (!animate) {
+            incoming.translationX = 0f; incoming.alpha = 1f; incoming.visibility = View.VISIBLE
+            outgoing.visibility = View.GONE
+            if (!showingVisualizer && !Prefs.isLyrics(this)) b.lyricsScroll.visibility = View.GONE
+            return
+        }
+        // 右滑进可视化:新页从左边滑入;左滑回歌词:新页从右边滑入
+        val fromX = if (showingVisualizer) -dp(72).toFloat() else dp(72).toFloat()
+        incoming.visibility = View.VISIBLE
+        incoming.translationX = fromX; incoming.alpha = 0f
+        incoming.animate().translationX(0f).alpha(1f).setDuration(260)
+            .setInterpolator(DecelerateInterpolator()).start()
+        outgoing.animate().translationX(-fromX).alpha(0f).setDuration(260)
+            .setInterpolator(DecelerateInterpolator())
+            .withEndAction {
+                outgoing.visibility = View.GONE
+                outgoing.translationX = 0f; outgoing.alpha = 1f
+            }.start()
+        if (showingVisualizer) b.visualizerView.invalidate()
+    }
+
+    /** 中间区域横滑切换页面:右滑到可视化加歌词,左滑回歌词;竖滑歌词不受影响 */
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (visualizerEnabled) {
+            when (ev.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    swipeDownX = ev.rawX; swipeDownY = ev.rawY; swipeHandled = false
+                    val loc = IntArray(2)
+                    b.pagerArea.getLocationOnScreen(loc)
+                    swipeInPager = ev.rawY >= loc[1] && ev.rawY <= loc[1] + b.pagerArea.height
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    if (swipeInPager && !swipeHandled) {
+                        val dx = ev.rawX - swipeDownX
+                        val dy = ev.rawY - swipeDownY
+                        if (kotlin.math.abs(dx) > dp(56) && kotlin.math.abs(dx) > kotlin.math.abs(dy) * 1.4f) {
+                            swipeHandled = true
+                            userScrolledLyricsAt = System.currentTimeMillis()
+                            if (dx > 0 && !showingVisualizer) {
+                                showingVisualizer = true; applyPane(animate = true); updateMiniLyrics()
+                            } else if (dx < 0 && showingVisualizer) {
+                                showingVisualizer = false; applyPane(animate = true)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return super.dispatchTouchEvent(ev)
+    }
+
+    /** 可视化页下方的歌词:上一行/当前行/下一行,没歌词时显示歌名 */
+    private fun updateMiniLyrics() {
+        if (lyricLines.isEmpty()) {
+            b.miniPrev.text = ""
+            b.miniCurrent.text = b.title.text
+            b.miniNext.text = b.artist.text
+            return
+        }
+        val i = currentLyricIndex
+        b.miniPrev.text = if (i > 0) lyricLines[i - 1].text else ""
+        b.miniCurrent.text = when {
+            i in lyricLines.indices -> lyricLines[i].text
+            i < 0 -> lyricLines.first().text
+            else -> lyricLines.last().text
+        }
+        b.miniNext.text = if (i + 1 in lyricLines.indices) lyricLines[i + 1].text else ""
+    }
+
     private fun update() {
         val p = player ?: return
         val item = p.currentMediaItem ?: run { finish(); return }
@@ -126,6 +257,7 @@ class NowPlayingActivity : BaseActivity() {
             b.title.text = item.mediaMetadata.title
             b.artist.text = item.mediaMetadata.artist
             lastPosSecond = -1L
+            if (showingVisualizer) updateMiniLyrics()
         }
         // 背景:默认歌曲有封面显示封面、没有显示所选背景;
         // 打开「始终显示背景图」后,无论有没有封面都显示所选背景图;
@@ -218,6 +350,9 @@ class NowPlayingActivity : BaseActivity() {
         )
         b.seek.progressTintList = tint
         b.seek.thumbTintList = tint
+        b.visualizerView.barColor =
+            if (accent == Color.WHITE) Prefs.themeColor(this, R.attr.grooveAccent) else accent
+        b.miniCurrent.setTextColor(accent)
         if (currentLyricIndex in lyricViews.indices) {
             animateLyric(lyricViews[currentLyricIndex], 20f, accent)
         }
@@ -250,7 +385,7 @@ class NowPlayingActivity : BaseActivity() {
         lyricsForId = item.mediaId
         lyricLines = emptyList(); lyricViews = emptyList(); currentLyricIndex = -2
         b.lyricsList.removeAllViews()
-        b.lyricsScroll.visibility = View.VISIBLE
+        if (!showingVisualizer) b.lyricsScroll.visibility = View.VISIBLE
         val app = applicationContext
         val extras = item.mediaMetadata.extras
         val fileName = extras?.getString("fileName")
@@ -287,6 +422,7 @@ class NowPlayingActivity : BaseActivity() {
             lyricTextView(line.text, dim = false).also { b.lyricsList.addView(it) }
         }
         b.lyricsScroll.post { b.lyricsScroll.scrollTo(0, 0) }
+        updateMiniLyrics()
     }
 
     private fun lyricTextView(text: String, dim: Boolean): TextView {
@@ -312,6 +448,7 @@ class NowPlayingActivity : BaseActivity() {
         if (index == currentLyricIndex) return
         val prev = currentLyricIndex
         currentLyricIndex = index
+        if (showingVisualizer) updateMiniLyrics()
         if (prev in lyricViews.indices) {
             lyricViews[prev].typeface = lyricTypeface(bold = false)
             animateLyric(lyricViews[prev], 15f, getColor(R.color.white_60))
