@@ -18,7 +18,7 @@ class PluginActivity : BaseActivity() {
         b.downloadButton.setOnClickListener {
             if (downloading) return@setOnClickListener
             if (Plugins.isPinkInstalled(this)) {
-                // 已下载:点按钮可删除插件,删掉后主题选择里就没有红粉青蛾了
+                // 已安装:点按钮可删除插件,删掉后主题选择里就没有红粉青蛾了
                 MaterialAlertDialogBuilder(this)
                     .setTitle(R.string.plugin_delete_title)
                     .setMessage(R.string.plugin_delete_desc)
@@ -37,10 +37,10 @@ class PluginActivity : BaseActivity() {
             downloading = true
             b.downloadButton.isEnabled = false
             b.downloadButton.text = getString(R.string.downloading, 0)
-            Plugins.downloadPink(this,
+            Plugins.installPink(this,
                 onProgress = { p -> if (!isDestroyed) b.downloadButton.text = getString(R.string.downloading, p) },
                 onDone = { ok ->
-                    if (isDestroyed) return@downloadPink
+                    if (isDestroyed) return@installPink
                     downloading = false
                     b.downloadButton.isEnabled = true
                     Toast.makeText(
