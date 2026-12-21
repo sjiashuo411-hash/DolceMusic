@@ -93,7 +93,7 @@ class NowPlayingActivity : BaseActivity() {
             userScrolledLyricsAt = System.currentTimeMillis()
             false
         }
-        // 可视化页右上角:样式更换(条形/线形/圆形/圆条/线条/方条)
+        // 可视化页右上角:样式更换(参考 NextGenVisualizer 的八种样式)
         b.styleButton.setOnClickListener {
             val names = visualizerStyleNames()
             MaterialAlertDialogBuilder(this)
@@ -145,8 +145,9 @@ class NowPlayingActivity : BaseActivity() {
 
     private fun visualizerStyleNames() = listOf(
         getString(R.string.visualizer_style_bar), getString(R.string.visualizer_style_line),
-        getString(R.string.visualizer_style_circle), getString(R.string.visualizer_style_circle_bar),
-        getString(R.string.visualizer_style_line_bar), getString(R.string.visualizer_style_square_bar)
+        getString(R.string.visualizer_style_wave), getString(R.string.visualizer_style_wave_rgb),
+        getString(R.string.visualizer_style_circle), getString(R.string.visualizer_style_circle_wave),
+        getString(R.string.visualizer_style_circle_wave_rgb), getString(R.string.visualizer_style_waveform)
     )
 
     /** 按高级设置开关刷新可视化页:关着就只有歌词页,开着多一页可左右滑切换 */
@@ -185,17 +186,20 @@ class NowPlayingActivity : BaseActivity() {
             if (!showingVisualizer && !Prefs.isLyrics(this)) b.lyricsScroll.visibility = View.GONE
             return
         }
-        // 右滑进可视化:新页从左边滑入;左滑回歌词:新页从右边滑入
-        val fromX = if (showingVisualizer) -dp(72).toFloat() else dp(72).toFloat()
+        // 整页滑动:右滑进可视化(新页从左边整页滑入),左滑回歌词(新页从右边整页滑入)
+        val pageWidth = b.pagerArea.width.toFloat().takeIf { it > 0 } ?: dp(360).toFloat()
+        val fromX = if (showingVisualizer) -pageWidth else pageWidth
+        incoming.animate().cancel(); outgoing.animate().cancel()
         incoming.visibility = View.VISIBLE
-        incoming.translationX = fromX; incoming.alpha = 0f
-        incoming.animate().translationX(0f).alpha(1f).setDuration(260)
+        incoming.translationX = fromX; incoming.alpha = 1f
+        outgoing.translationX = 0f; outgoing.alpha = 1f
+        incoming.animate().translationX(0f).setDuration(300)
             .setInterpolator(DecelerateInterpolator()).start()
-        outgoing.animate().translationX(-fromX).alpha(0f).setDuration(260)
+        outgoing.animate().translationX(-fromX).setDuration(300)
             .setInterpolator(DecelerateInterpolator())
             .withEndAction {
                 outgoing.visibility = View.GONE
-                outgoing.translationX = 0f; outgoing.alpha = 1f
+                outgoing.translationX = 0f
             }.start()
         if (showingVisualizer) b.visualizerView.invalidate()
     }

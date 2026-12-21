@@ -45,8 +45,8 @@
             <LinearLayout android:id="@+id/pageDots" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="8dp" android:orientation="horizontal"
                 android:visibility="gone">
-                <View android:id="@+id/dotLyrics" android:layout_width="7dp" android:layout_height="7dp" android:background="@drawable/bg_dot" />
-                <View android:id="@+id/dotVisualizer" android:layout_width="7dp" android:layout_height="7dp" android:layout_marginStart="8dp" android:background="@drawable/bg_dot" />
+                <View android:id="@+id/dotVisualizer" android:layout_width="7dp" android:layout_height="7dp" android:background="@drawable/bg_dot" />
+                <View android:id="@+id/dotLyrics" android:layout_width="7dp" android:layout_height="7dp" android:layout_marginStart="8dp" android:background="@drawable/bg_dot" />
             </LinearLayout>
         </FrameLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="24dp" android:paddingBottom="24dp">

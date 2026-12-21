@@ -76,9 +76,9 @@ object Prefs {
         sp(c).edit().putBoolean("plugin_visualizer", v).apply()
         VisualizerTap.enabled = v
     }
-    /** 可视化样式:0 条形 / 1 线形 / 2 圆形 / 3 圆条 / 4 线条 / 5 方条 */
-    fun visualizerStyle(c: Context) = sp(c).getInt("visualizer_style", 0).coerceIn(0, 5)
-    fun setVisualizerStyle(c: Context, v: Int) { sp(c).edit().putInt("visualizer_style", v.coerceIn(0, 5)).apply() }
+    /** 可视化样式(参考 NextGenVisualizer):0 FftBar / 1 FftLine / 2 FftWave / 3 FftWaveRgb / 4 FftCircle / 5 FftCircleWave / 6 FftCircleWaveRgb / 7 Waveform */
+    fun visualizerStyle(c: Context) = sp(c).getInt("visualizer_style", 0).coerceIn(0, 7)
+    fun setVisualizerStyle(c: Context, v: Int) { sp(c).edit().putInt("visualizer_style", v.coerceIn(0, 7)).apply() }
 
     /** 高级:歌词(默认关闭;打开后自动读取与歌曲同名的 .lrc 文件) */
     fun isLyrics(c: Context) = sp(c).getBoolean("plugin_lyrics", false)
