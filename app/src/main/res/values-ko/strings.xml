@@ -77,8 +77,8 @@
     <string name="plugins">플러그인</string>
     <string name="plugins_desc">테마 등 확장 기능, 내장이라 네트워크 불필요</string>
     <string name="plugin_welcome">Dolce Music 플러그인에 오신 것을 환영합니다</string>
-    <string name="plugin_welcome_desc">탐색 중인 기능을 설치해 체험할 수 있습니다.</string>
-    <string name="plugin_available">사용 가능한 기능</string>
+    <string name="plugin_welcome_desc">새 기능, 새 스킨 체험 입구</string>
+    <string name="plugin_available">아직 사용 가능한 플러그인이 없습니다, 아래 스킨을 추천합니다</string>
     <string name="plugin_pink_desc">핑크 테마와 Mochi Mono 글꼴, 제목은 굵게 나머지는 가늘게</string>
     <string name="download">다운로드</string>
     <string name="downloading">설치 중 %d%%</string>

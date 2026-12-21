@@ -77,8 +77,8 @@
     <string name="plugins">Plugins</string>
     <string name="plugins_desc">Themes and extras, built in, no network needed</string>
     <string name="plugin_welcome">Welcome to Dolce Music Plugins</string>
-    <string name="plugin_welcome_desc">Features we are exploring, ready for you to try.</string>
-    <string name="plugin_available">Available</string>
+    <string name="plugin_welcome_desc">New features and skins to try</string>
+    <string name="plugin_available">No plugins available yet, recommended skins below</string>
     <string name="plugin_pink_desc">Pink theme with the Mochi Mono font, bold titles and regular text</string>
     <string name="download">Download</string>
     <string name="downloading">Installing %d%%</string>
