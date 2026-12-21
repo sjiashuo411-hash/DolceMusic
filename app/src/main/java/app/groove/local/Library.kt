@@ -12,12 +12,18 @@ data class ArtistItem(val name: String, val songs: List<Song>)
 
 object Library {
     /** 每次 load 后 +1,界面靠它判断要不要刷新 */
-    var version = 0; private set
-    var songs: List<Song> = emptyList(); private set
-    var albums: List<AlbumItem> = emptyList(); private set
-    var artists: List<ArtistItem> = emptyList(); private set
+    @Volatile var version = 0; private set
+    @Volatile var songs: List<Song> = emptyList(); private set
+    @Volatile var albums: List<AlbumItem> = emptyList(); private set
+    @Volatile var artists: List<ArtistItem> = emptyList(); private set
 
-    fun load(ctx: Context) {
+    /**
+     * 从 MediaStore 重新读取歌曲。查询失败(长时间后台后媒体库服务未就绪、
+     * 权限被收回等)时保留旧数据并返回 false,不能把已有歌曲清空成空列表,
+     * 否则界面会显示"歌曲全部消失",只能删后台重开。成功返回 true。
+     */
+    @Synchronized
+    fun load(ctx: Context): Boolean {
         val coll = if (Build.VERSION.SDK_INT >= 29) MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL) else MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
         // 文件名和路径用来找同名的 .lrc 歌词和同文件夹封面
         val proj = if (Build.VERSION.SDK_INT >= 29) arrayOf(
@@ -39,7 +45,13 @@ object Library {
         val filterSmall = Prefs.filterSmall(ctx)
         val excluded = Prefs.excludedFolders(ctx)
         val custom = Prefs.customFolders(ctx)
-        ctx.contentResolver.query(coll, proj, "${MediaStore.Audio.Media.IS_MUSIC} != 0", null, "${MediaStore.Audio.Media.TITLE} COLLATE NOCASE ASC")?.use { c ->
+        val cursor = try {
+            ctx.contentResolver.query(coll, proj, "${MediaStore.Audio.Media.IS_MUSIC} != 0", null, "${MediaStore.Audio.Media.TITLE} COLLATE NOCASE ASC")
+        } catch (e: Exception) {
+            return false
+        } ?: return false
+        try {
+        cursor.use { c ->
             while (c.moveToNext()) {
                 val id = c.getLong(0)
                 val fileName = c.getString(6) ?: ""
@@ -64,12 +76,16 @@ object Library {
                     fileName, path))
             }
         }
+        } catch (e: Exception) {
+            return false
+        }
         // 收藏(星星)的歌默认排在前面,其余保持歌名顺序
         val favs = Prefs.favorites(ctx)
         songs = list.sortedByDescending { it.id in favs }
         albums = list.groupBy { it.albumId }.map { (id, l) -> AlbumItem(id, l[0].album, l[0].artist, l.sortedBy { it.track }) }.sortedBy { it.name.lowercase() }
         artists = list.groupBy { it.artist }.map { ArtistItem(it.key, it.value) }.sortedBy { it.name.lowercase() }
         version++
+        return true
     }
 
     /** 星星收藏变化后重新排序:收藏在前,其余按歌名 */

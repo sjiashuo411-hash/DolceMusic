@@ -14,9 +14,11 @@ import com.google.android.material.tabs.TabLayoutMediator
 class MainActivity : BaseActivity() {
     private lateinit var b: ActivityMainBinding
     private var loadedVersion = -1
+    private var loading = false
+    private var askedNotif = false
     private val audioPerm = if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_AUDIO else Manifest.permission.READ_EXTERNAL_STORAGE
     private val askAudio = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
-        if (ok) load() else b.permissionGroup.visibility = View.VISIBLE
+        if (ok) load() else if (::b.isInitialized) b.permissionGroup.visibility = View.VISIBLE
     }
     private val askNotif = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
@@ -36,19 +38,51 @@ class MainActivity : BaseActivity() {
         }
         b.grantButton.setOnClickListener { askAudio.launch(audioPerm) }
         b.addMusicButton.setOnClickListener { startActivity(android.content.Intent(this, ScanActivity::class.java)) }
+        // 标签页只建一次,并且在读歌曲之前就建好。以前是后台读完歌曲才给
+        // ViewPager 设适配器:长时间后台后进程/界面被系统回收再恢复时,
+        // 恢复出来的页面和迟到的适配器对不上,歌曲页就变空白,
+        // 只能删后台重开。现在页面先建好,歌曲读完后刷新页面内容。
+        b.pager.adapter = object : FragmentStateAdapter(this) {
+            override fun getItemCount() = 4
+            override fun createFragment(p: Int): Fragment = LibraryFragment.newInstance(p)
+        }
+        val titles = intArrayOf(R.string.tab_songs, R.string.tab_playlists, R.string.tab_albums, R.string.tab_artists)
+        TabLayoutMediator(b.tabs, b.pager) { t, p -> t.setText(titles[p]) }.attach()
         if (checkSelfPermission(audioPerm) == PackageManager.PERMISSION_GRANTED) load() else askAudio.launch(audioPerm)
     }
 
     override fun onResume() {
         super.onResume()
-        // 在其它页面删了歌回来后刷新列表
-        if (::b.isInitialized && checkSelfPermission(audioPerm) == PackageManager.PERMISSION_GRANTED) {
-            if (!Prefs.isScanDone(this)) {
-                // 没扫描过:无论去哪回来都停在空界面,必须点扫描
-                if (b.emptyGroup.visibility != View.VISIBLE) load()
-            } else if (b.emptyGroup.visibility == View.VISIBLE) load()
-            else if (loadedVersion >= 0 && Library.version != loadedVersion) recreate()
+        if (!::b.isInitialized) return
+        if (checkSelfPermission(audioPerm) != PackageManager.PERMISSION_GRANTED) {
+            // 权限被收回时显示授权提示,不要留一个空白歌曲页
+            b.emptyGroup.visibility = View.GONE
+            b.contentFrame.visibility = View.VISIBLE
+            b.permissionGroup.visibility = View.VISIBLE
+            return
         }
+        if (!Prefs.isScanDone(this)) {
+            // 没扫描过:无论去哪回来都停在空界面,必须点扫描
+            b.permissionGroup.visibility = View.GONE
+            b.emptyGroup.visibility = View.VISIBLE
+            b.contentFrame.visibility = View.GONE
+            return
+        }
+        b.permissionGroup.visibility = View.GONE
+        b.emptyGroup.visibility = View.GONE
+        b.contentFrame.visibility = View.VISIBLE
+        when {
+            // 长时间后台回来发现歌曲没了(进程被回收/媒体库当时没读到):
+            // 自动重新读取,不用删后台重开
+            Library.songs.isEmpty() -> load()
+            // 在其它页面删了歌/重新扫描回来:只刷新页面,不重建整个界面
+            loadedVersion >= 0 && Library.version != loadedVersion -> refreshPages()
+        }
+    }
+
+    private fun refreshPages() {
+        loadedVersion = Library.version
+        supportFragmentManager.fragments.forEach { (it as? LibraryFragment)?.refreshLibrary() }
     }
 
     private fun load() {
@@ -61,21 +95,28 @@ class MainActivity : BaseActivity() {
         }
         b.emptyGroup.visibility = View.GONE
         b.contentFrame.visibility = View.VISIBLE
+        if (loading) return
+        loading = true
         Thread {
-            Library.load(applicationContext)
+            // 长时间后台后刚恢复时媒体库可能还没就绪:读失败或读到空的就
+            // 稍等重试几次,而不是直接把空列表显示出来
+            var attempt = 0
+            while (true) {
+                val ok = Library.load(applicationContext)
+                if ((ok && Library.songs.isNotEmpty()) || attempt >= 2) break
+                attempt++
+                try { Thread.sleep(700) } catch (e: InterruptedException) { break }
+            }
             runOnUiThread {
-                if (isDestroyed) return@runOnUiThread
-                b.pager.adapter = object : FragmentStateAdapter(this) {
-                    override fun getItemCount() = 4
-                    override fun createFragment(p: Int): Fragment = LibraryFragment.newInstance(p)
-                }
-                val titles = intArrayOf(R.string.tab_songs, R.string.tab_playlists, R.string.tab_albums, R.string.tab_artists)
-                TabLayoutMediator(b.tabs, b.pager) { t, p -> t.setText(titles[p]) }.attach()
-                loadedVersion = Library.version
+                loading = false
+                if (isDestroyed || isFinishing) return@runOnUiThread
+                refreshPages()
                 // 恢复上次没播完的音乐到底部播放条(暂停状态,不自动播放)
                 PlayerConnection.restoreLast(this)
-                if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+                if (!askedNotif && Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                    askedNotif = true
                     askNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
             }
         }.start()
     }

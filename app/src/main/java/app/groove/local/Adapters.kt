@@ -158,8 +158,9 @@ class PlaylistAdapter(
     }
 }
 
-class AlbumAdapter(private val items: List<AlbumItem>, private val onClick: (AlbumItem) -> Unit) : RecyclerView.Adapter<AlbumAdapter.VH>() {
+class AlbumAdapter(private var items: List<AlbumItem>, private val onClick: (AlbumItem) -> Unit) : RecyclerView.Adapter<AlbumAdapter.VH>() {
     class VH(val b: ItemAlbumBinding) : RecyclerView.ViewHolder(b.root)
+    fun updateItems(newItems: List<AlbumItem>) { items = newItems; notifyDataSetChanged() }
     override fun onCreateViewHolder(p: ViewGroup, t: Int) = VH(ItemAlbumBinding.inflate(LayoutInflater.from(p.context), p, false))
     override fun getItemCount() = items.size
     override fun onBindViewHolder(h: VH, i: Int) {
@@ -171,8 +172,9 @@ class AlbumAdapter(private val items: List<AlbumItem>, private val onClick: (Alb
     }
 }
 
-class ArtistAdapter(private val items: List<ArtistItem>, private val onClick: (ArtistItem) -> Unit) : RecyclerView.Adapter<ArtistAdapter.VH>() {
+class ArtistAdapter(private var items: List<ArtistItem>, private val onClick: (ArtistItem) -> Unit) : RecyclerView.Adapter<ArtistAdapter.VH>() {
     class VH(val b: ItemArtistBinding) : RecyclerView.ViewHolder(b.root)
+    fun updateItems(newItems: List<ArtistItem>) { items = newItems; notifyDataSetChanged() }
     override fun onCreateViewHolder(p: ViewGroup, t: Int): VH {
         val h = VH(ItemArtistBinding.inflate(LayoutInflater.from(p.context), p, false))
         h.b.art.outlineProvider = object : ViewOutlineProvider() { override fun getOutline(v: View, o: Outline) = o.setOval(0, 0, v.width, v.height) }

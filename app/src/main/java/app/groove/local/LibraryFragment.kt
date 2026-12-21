@@ -20,12 +20,16 @@ class LibraryFragment : Fragment() {
     companion object { fun newInstance(mode: Int) = LibraryFragment().apply { arguments = bundleOf("mode" to mode) } }
 
     private var playlistAdapter: PlaylistAdapter? = null
+    private var songAdapter: SongAdapter? = null
+    private var albumAdapter: AlbumAdapter? = null
+    private var artistAdapter: ArtistAdapter? = null
+    private var shownVersion = -1
     private var pendingDelete: List<Song> = emptyList()
 
     private val deleteLauncher = registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
         if (result.resultCode == Activity.RESULT_OK && pendingDelete.isNotEmpty()) {
             SongDeleter.afterSystemDelete(requireContext(), pendingDelete) {
-                if (isAdded) requireActivity().recreate()
+                if (isAdded) refreshLibrary()
             }
         }
         pendingDelete = emptyList()
@@ -41,6 +45,7 @@ class LibraryFragment : Fragment() {
                     Library.songs,
                     onFavoriteToggled = { _, _ -> a.resortFavorites(ctx) }
                 ) { idx -> PlayerConnection.play(ctx, a.items, idx) }
+                songAdapter = a
                 b.list.layoutManager = LinearLayoutManager(ctx)
                 b.list.adapter = a
                 b.empty.visibility = if (Library.songs.isEmpty()) View.VISIBLE else View.GONE
@@ -49,7 +54,7 @@ class LibraryFragment : Fragment() {
                     pendingDelete = songs
                     SongDeleter.confirmAndDelete(requireActivity(), songs, deleteLauncher) { deleted ->
                         SongDeleter.afterSystemDelete(ctx, deleted) {
-                            if (isAdded) requireActivity().recreate()
+                            if (isAdded) refreshLibrary()
                         }
                     }
                 }
@@ -78,25 +83,52 @@ class LibraryFragment : Fragment() {
             2 -> {
                 val dp = resources.displayMetrics.run { widthPixels / density }
                 b.list.layoutManager = GridLayoutManager(ctx, maxOf(2, (dp / 180).toInt()))
-                b.list.adapter = AlbumAdapter(Library.albums) { SongListActivity.open(ctx, "album", it.id.toString(), it.name) }
+                val a = AlbumAdapter(Library.albums) { SongListActivity.open(ctx, "album", it.id.toString(), it.name) }
+                albumAdapter = a
+                b.list.adapter = a
+                b.empty.visibility = if (Library.albums.isEmpty()) View.VISIBLE else View.GONE
             }
             else -> {
                 b.list.layoutManager = LinearLayoutManager(ctx)
-                b.list.adapter = ArtistAdapter(Library.artists) { SongListActivity.open(ctx, "artist", it.name, it.name) }
+                val a = ArtistAdapter(Library.artists) { SongListActivity.open(ctx, "artist", it.name, it.name) }
+                artistAdapter = a
+                b.list.adapter = a
+                b.empty.visibility = if (Library.artists.isEmpty()) View.VISIBLE else View.GONE
             }
         }
+        shownVersion = Library.version
         return b.root
     }
 
     override fun onResume() {
         super.onResume()
-        // 从歌曲页添加/删除播放列表回来时刷新
-        if (requireArguments().getInt("mode") == 1) {
-            view?.let { root ->
-                val b = FragmentLibraryBinding.bind(root)
-                refreshPlaylists(b)
+        refreshLibrary()
+    }
+
+    /**
+     * 音乐库重新加载后刷新本页。长时间后台后进程/界面被系统回收再恢复时,
+     * 本页可能是在歌曲加载完之前建好的(拿到空列表),靠这里补上,
+     * 不用删后台重开。数据没变时不刷新,避免打断滚动和多选。
+     */
+    fun refreshLibrary() {
+        val root = view ?: return
+        val b = FragmentLibraryBinding.bind(root)
+        when (requireArguments().getInt("mode")) {
+            0 -> if (shownVersion != Library.version) {
+                songAdapter?.updateItems(Library.songs)
+                b.empty.visibility = if (Library.songs.isEmpty()) View.VISIBLE else View.GONE
+            }
+            1 -> refreshPlaylists(b)
+            2 -> if (shownVersion != Library.version) {
+                albumAdapter?.updateItems(Library.albums)
+                b.empty.visibility = if (Library.albums.isEmpty()) View.VISIBLE else View.GONE
+            }
+            else -> if (shownVersion != Library.version) {
+                artistAdapter?.updateItems(Library.artists)
+                b.empty.visibility = if (Library.artists.isEmpty()) View.VISIBLE else View.GONE
             }
         }
+        shownVersion = Library.version
     }
 
     private fun refreshPlaylists(b: FragmentLibraryBinding) {
