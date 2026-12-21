@@ -8,8 +8,7 @@ import android.graphics.Path
 import android.util.AttributeSet
 import android.view.View
 import androidx.media3.common.C
-import androidx.media3.common.audio.AudioProcessor
-import androidx.media3.common.audio.AudioProcessor.AudioFormat
+import androidx.media3.exoplayer.audio.TeeAudioProcessor
 import java.nio.ByteBuffer
 import kotlin.math.PI
 import kotlin.math.abs
@@ -39,11 +38,11 @@ object VisualizerTap {
     @Volatile var updatedAt = 0L
 }
 
-/** 挂在 ExoPlayer 音频链上的透传处理器:声音原样通过,只顺手分析一份 */
-class VisualizerProcessor : AudioProcessor {
-    private var format: AudioFormat? = null
-    private var output: ByteBuffer = AudioProcessor.EMPTY_BUFFER
-    private var inputEnded = false
+/** 挂在 ExoPlayer 音频链上的旁路分析器:声音原样播放,只顺手分析一份 PCM */
+class VisualizerAnalyzer : TeeAudioProcessor.AudioBufferSink {
+    private var sampleRate = 44100
+    private var channelCount = 2
+    private var encoding = C.ENCODING_PCM_16BIT
 
     private val ring = FloatArray(FFT_SIZE)
     private var ringPos = 0
@@ -54,47 +53,21 @@ class VisualizerProcessor : AudioProcessor {
     private val re = FloatArray(FFT_SIZE)
     private val im = FloatArray(FFT_SIZE)
 
-    override fun configure(inputAudioFormat: AudioFormat): AudioFormat {
-        format = inputAudioFormat
-        return inputAudioFormat
-    }
-
-    override fun queueInput(inputBuffer: ByteBuffer) {
-        if (!inputBuffer.hasRemaining()) return
-        if (VisualizerTap.enabled) {
-            try { analyze(inputBuffer.duplicate()) } catch (e: Exception) { /* 分析失败绝不能影响播放 */ }
-        }
-        val out = ByteBuffer.allocateDirect(inputBuffer.remaining()).order(inputBuffer.order())
-        out.put(inputBuffer)
-        out.flip()
-        output = out
-    }
-
-    override fun queueEndOfStream() { inputEnded = true }
-
-    override fun getOutput(): ByteBuffer {
-        val out = output
-        output = AudioProcessor.EMPTY_BUFFER
-        return out
-    }
-
-    override fun isEnded(): Boolean = inputEnded && output === AudioProcessor.EMPTY_BUFFER
-
-    override fun flush() {
-        output = AudioProcessor.EMPTY_BUFFER
-        inputEnded = false
+    override fun flush(sampleRateHz: Int, channelCount: Int, encoding: Int) {
+        this.sampleRate = sampleRateHz
+        this.channelCount = channelCount
+        this.encoding = encoding
         ring.fill(0f); ringPos = 0; sinceFft = 0
     }
 
-    override fun reset() {
-        flush()
-        format = null
+    override fun handleBuffer(buffer: ByteBuffer) {
+        if (!VisualizerTap.enabled) return
+        try { analyze(buffer.duplicate()) } catch (e: Exception) { /* 分析失败绝不能影响播放 */ }
     }
 
     private fun analyze(buf: ByteBuffer) {
-        val f = format ?: return
-        val channels = max(1, f.channelCount)
-        when (f.encoding) {
+        val channels = max(1, channelCount)
+        when (encoding) {
             C.ENCODING_PCM_16BIT -> {
                 val frameBytes = channels * 2
                 while (buf.remaining() >= frameBytes) {
@@ -141,15 +114,15 @@ class VisualizerProcessor : AudioProcessor {
             im[i] = 0f
         }
         fft(re, im)
-        val sampleRate = (format?.sampleRate ?: 44100).toFloat()
+        val sr = sampleRate.toFloat()
         val bands = FloatArray(64)
         val minFreq = 40.0
-        val maxFreq = min(16000.0, sampleRate / 2.0)
+        val maxFreq = min(16000.0, sr / 2.0)
         for (b in 0 until 64) {
             val f0 = minFreq * Math.pow(maxFreq / minFreq, b / 64.0)
             val f1 = minFreq * Math.pow(maxFreq / minFreq, (b + 1) / 64.0)
-            val k0 = max(1, (f0 * FFT_SIZE / sampleRate).toInt())
-            val k1 = max(k0 + 1, (f1 * FFT_SIZE / sampleRate).toInt())
+            val k0 = max(1, (f0 * FFT_SIZE / sr).toInt())
+            val k1 = max(k0 + 1, (f1 * FFT_SIZE / sr).toInt())
             var mag = 0f
             for (k in k0 until min(k1, FFT_SIZE / 2)) {
                 val m = sqrt(re[k] * re[k] + im[k] * im[k])
