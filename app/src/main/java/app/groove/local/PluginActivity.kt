@@ -38,8 +38,9 @@ class PluginActivity : BaseActivity() {
             b.downloadButton.isEnabled = false
             b.downloadButton.text = getString(R.string.downloading, 0)
             Plugins.downloadPink(this,
-                onProgress = { p -> b.downloadButton.text = getString(R.string.downloading, p) },
+                onProgress = { p -> if (!isDestroyed) b.downloadButton.text = getString(R.string.downloading, p) },
                 onDone = { ok ->
+                    if (isDestroyed) return@downloadPink
                     downloading = false
                     b.downloadButton.isEnabled = true
                     Toast.makeText(

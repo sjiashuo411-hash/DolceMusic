@@ -36,47 +36,81 @@ object Plugins {
         Fonts.clearCache()
     }
 
+    /**
+     * 下载地址:国内直连 raw.githubusercontent.com 经常连不上或卡在 0%,
+     * 所以先走 jsDelivr 的 GitHub 镜像(几个节点轮流试),最后才试 raw 原地址。
+     * 每个地址连接/读取都有超时,一个不行自动换下一个,不会一直卡住不动。
+     */
+    private val PINK_ZIP_URLS = listOf(
+        "https://cdn.jsdelivr.net/gh/sjiashuo411-hash/GrooveLocal@main/plugins/GrooveLocal-theme-pink-plugin.zip",
+        "https://fastly.jsdelivr.net/gh/sjiashuo411-hash/GrooveLocal@main/plugins/GrooveLocal-theme-pink-plugin.zip",
+        "https://gcore.jsdelivr.net/gh/sjiashuo411-hash/GrooveLocal@main/plugins/GrooveLocal-theme-pink-plugin.zip",
+        PINK_ZIP_URL
+    )
+    private const val PINK_ZIP_SIZE = 4_229_612L  // 插件包大小,服务器没给总长时估算进度用
+
     /** 后台下载并解压;onProgress 回调 0-100,onDone 回调是否成功(都在主线程) */
     fun downloadPink(c: Context, onProgress: (Int) -> Unit, onDone: (Boolean) -> Unit) {
         val app = c.applicationContext
         val main = Handler(Looper.getMainLooper())
         Thread {
             var ok = false
-            try {
-                val conn = URL(PINK_ZIP_URL).openConnection() as HttpURLConnection
-                conn.connectTimeout = 15_000; conn.readTimeout = 30_000
-                conn.setRequestProperty("User-Agent", "GrooveLocal")
-                if (conn.responseCode != 200) throw Exception("HTTP " + conn.responseCode)
-                val total = conn.contentLength.toLong()
-                val tmp = File(app.cacheDir, "pink_theme.zip")
-                conn.inputStream.use { input ->
-                    tmp.outputStream().use { out ->
-                        val buf = ByteArray(64 * 1024); var done = 0L; var n: Int
-                        while (input.read(buf).also { n = it } > 0) {
-                            out.write(buf, 0, n); done += n
-                            if (total > 0) main.post { onProgress((done * 100 / total).toInt()) }
+            val tmp = File(app.cacheDir, "pink_theme.zip")
+            for (url in PINK_ZIP_URLS) {
+                try {
+                    main.post { onProgress(0) }
+                    val conn = URL(url).openConnection() as HttpURLConnection
+                    conn.connectTimeout = 8_000; conn.readTimeout = 20_000
+                    conn.instanceFollowRedirects = true
+                    conn.setRequestProperty("User-Agent", "GrooveLocal")
+                    if (conn.responseCode != 200) { conn.disconnect(); continue }
+                    val total = conn.contentLength.toLong().takeIf { it > 0 } ?: PINK_ZIP_SIZE
+                    conn.inputStream.use { input ->
+                        tmp.outputStream().use { out ->
+                            val buf = ByteArray(64 * 1024); var done = 0L; var n: Int
+                            while (input.read(buf).also { n = it } > 0) {
+                                out.write(buf, 0, n); done += n
+                                val pct = (done * 100 / total).toInt().coerceIn(0, 99)
+                                main.post { onProgress(pct) }
+                            }
                         }
                     }
-                }
-                val dir = pinkDir(app)
-                dir.deleteRecursively(); dir.mkdirs()
-                ZipInputStream(tmp.inputStream()).use { zip ->
-                    var entry = zip.nextEntry
-                    while (entry != null) {
-                        val name = File(entry.name).name  // 只取文件名,防路径穿越
-                        if (!entry.isDirectory && name.isNotEmpty()) {
-                            File(dir, name).outputStream().use { zip.copyTo(it) }
+                    conn.disconnect()
+                    if (tmp.length() < 1_000_000) continue  // 下到的不是完整插件包,换下一个地址
+                    // 先解压到临时目录校验,没问题再换成正式目录,解压失败不留残缺文件
+                    val staging = File(app.filesDir, "plugins/pink_theme_tmp")
+                    staging.deleteRecursively(); staging.mkdirs()
+                    ZipInputStream(tmp.inputStream()).use { zip ->
+                        var entry = zip.nextEntry
+                        while (entry != null) {
+                            val name = File(entry.name).name  // 只取文件名,防路径穿越
+                            if (!entry.isDirectory && name.isNotEmpty()) {
+                                File(staging, name).outputStream().use { zip.copyTo(it) }
+                            }
+                            entry = zip.nextEntry
                         }
-                        entry = zip.nextEntry
                     }
+                    val valid = File(staging, "theme.json").exists() &&
+                        File(staging, "mochi_regular.otf").length() > 100_000 &&
+                        File(staging, "mochi_bold.otf").length() > 100_000
+                    if (!valid) { staging.deleteRecursively(); continue }
+                    val dir = pinkDir(app)
+                    dir.deleteRecursively()
+                    if (!staging.renameTo(dir)) {
+                        staging.copyRecursively(dir, overwrite = true)
+                        staging.deleteRecursively()
+                    }
+                    ok = isPinkInstalled(app)
+                    if (ok) break
+                } catch (e: Exception) {
+                    // 这个地址不行,自动换下一个
                 }
-                tmp.delete()
-                ok = isPinkInstalled(app)
-                if (!ok) dir.deleteRecursively()
-            } catch (e: Exception) {
-                ok = false
             }
-            if (ok) Fonts.clearCache()
+            tmp.delete()
+            if (ok) {
+                Fonts.clearCache()
+                main.post { onProgress(100) }
+            }
             main.post { onDone(ok) }
         }.start()
     }
