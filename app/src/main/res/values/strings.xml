@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">GrooveLocal</string>
+    <string name="app_name">Dolce Music</string>
     <string name="home_title">我的音乐</string>
     <string name="tab_songs">歌曲</string>
     <string name="tab_albums">专辑</string>
@@ -76,7 +76,7 @@
     <string name="theme_pink">红粉青蛾</string>
     <string name="plugins">插件</string>
     <string name="plugins_desc">主题等扩展功能，内置解压，不需要联网</string>
-    <string name="plugin_welcome">欢迎使用 GrooveLocal 插件</string>
+    <string name="plugin_welcome">欢迎使用 Dolce Music 插件</string>
     <string name="plugin_welcome_desc">这里有正在探索的功能，点击即可安装体验。</string>
     <string name="plugin_available">可使用的功能</string>
     <string name="plugin_pink_desc">粉色主题 + Mochi Mono 字体，标题粗体、其他细体</string>
@@ -92,7 +92,7 @@
     <string name="about_player">关于播放器</string>
     <string name="about_player_desc">版本与说明</string>
     <string name="version_fmt">版本 %s</string>
-    <string name="about_desc">GrooveLocal 是沿用 Groove Music 外观的本地音乐播放器。\n只读取设备上的音乐,不联网,无需登录。</string>
+    <string name="about_desc">Dolce Music 是沿用 Groove Music 外观的本地音乐播放器。\n只读取设备上的音乐,不联网,无需登录。</string>
     <string name="about_social">社交</string>
     <string name="social_douyin">抖音</string>
     <string name="social_douyin_desc">在抖音关注我</string>
@@ -100,7 +100,7 @@
     <string name="social_bilibili_desc">在 B 站关注我</string>
     <string name="social_github">GitHub</string>
     <string name="social_github_desc">查看源代码</string>
-    <string name="widget_desc">GrooveLocal 播放小组件</string>
+    <string name="widget_desc">Dolce Music 播放小组件</string>
     <string name="widget_no_song">暂无播放</string>
 
     <string name="unknown_artist">未知艺术家</string>
@@ -144,7 +144,7 @@
     <string name="donate_qr_missing">收款码图片还没有添加</string>
     <string name="donate_scan_tip">长按或截图后,用对应应用扫一扫选取图片也可以</string>
     <string name="donate_save_qr">保存收款码到相册</string>
-    <string name="donate_saved">已保存到相册 Pictures/GrooveLocal</string>
+    <string name="donate_saved">已保存到相册 Pictures/Dolce Music</string>
     <string name="donate_save_failed">保存失败</string>
     <string name="feedback">反馈 Bug</string>
     <string name="feedback_row_desc">通过电子邮件发送给作者</string>
@@ -155,7 +155,7 @@
     <string name="feedback_copy">复制反馈内容</string>
     <string name="feedback_copied">已复制,可以粘贴到任意邮件或聊天里发送</string>
     <string name="feedback_no_email_app">没有找到邮件应用,可以点下面复制后手动发送</string>
-    <string name="feedback_subject">GrooveLocal 反馈 Bug</string>
+    <string name="feedback_subject">Dolce Music 反馈 Bug</string>
     <string name="feedback_body_desc">问题描述:</string>
     <string name="feedback_body_empty">(未填写)</string>
     <string name="bg_always">始终显示背景图</string>

@@ -1,11 +1,11 @@
-# GrooveLocal
+# Dolce Music
 
 [![Build APK](https://github.com/sjiashuo411-hash/GrooveLocal/actions/workflows/build.yml/badge.svg)](https://github.com/sjiashuo411-hash/GrooveLocal/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**GrooveLocal** 是一款 Android 本地音乐播放器,外观沿用 Groove Music 的配色、字体与图标风格。它只读取设备上的音乐,不联网、无需登录,打开即听。
+**Dolce Music** 是一款 Android 本地音乐播放器,外观沿用 Groove Music 的配色、字体与图标风格。它只读取设备上的音乐,不联网、无需登录,打开即听。
 
-> GrooveLocal is a local music player for Android with a Groove Music inspired look. It only reads music stored on your device — no internet, no sign-in.
+> Dolce Music is a local music player for Android with a Groove Music inspired look. It only reads music stored on your device — no internet, no sign-in.
 
 ## 功能
 
@@ -53,7 +53,7 @@
 
 ## English
 
-GrooveLocal is an Android local music player (Kotlin, package `app.groove.local`) inspired by the look of Groove Music.
+Dolce Music is an Android local music player (Kotlin, package `app.groove.local`) inspired by the look of Groove Music.
 
 Features include: Songs / Playlists / Albums / Artists tabs with starred favorites pinned to the front; long-press multi-select to add songs to playlists or delete them; search by title, artist, or album; playback restore after relaunch; lyrics from same-name `.lrc` files or embedded lyrics (ID3 USLT/SYLT, FLAC/OGG LYRICS tag, M4A ©lyr) with highlighted auto-scrolling; equalizer with presets; sleep timer; a 2×2 home-screen widget; theme selection (White Memories / Dark Night / Follow system / Pink Moth, dark by default), custom player backgrounds, always-background and blurred-background (cover-color blur with accent-colored lyrics) options, and a snow effect; five languages (Chinese, English, Korean, Japanese, Hindi) following the system language by default; and in-app donation (WeChat Pay / Alipay) and bug feedback by email.
 

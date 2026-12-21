@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">GrooveLocal</string>
+    <string name="app_name">Dolce Music</string>
     <string name="home_title">私の音楽</string>
     <string name="tab_songs">曲</string>
     <string name="tab_albums">アルバム</string>
@@ -76,7 +76,7 @@
     <string name="theme_pink">红粉青蛾</string>
     <string name="plugins">プラグイン</string>
     <string name="plugins_desc">テーマなどの拡張機能、内蔵でネットワーク不要</string>
-    <string name="plugin_welcome">GrooveLocal プラグインへようこそ</string>
+    <string name="plugin_welcome">Dolce Music プラグインへようこそ</string>
     <string name="plugin_welcome_desc">探索中の機能をインストールして体験できます。</string>
     <string name="plugin_available">利用できる機能</string>
     <string name="plugin_pink_desc">ピンクテーマと Mochi Mono フォント、タイトルは太字、その他は細字</string>
@@ -100,7 +100,7 @@
     <string name="social_bilibili_desc">Bilibili でフォロー</string>
     <string name="social_github">GitHub</string>
     <string name="social_github_desc">ソースコードを見る</string>
-    <string name="widget_desc">GrooveLocal 再生ウィジェット</string>
+    <string name="widget_desc">Dolce Music 再生ウィジェット</string>
     <string name="widget_no_song">再生中の曲はありません</string>
 
     <string name="unknown_artist">不明なアーティスト</string>
@@ -144,7 +144,7 @@
     <string name="donate_qr_missing">支払いQRコード画像はまだ追加されていません</string>
     <string name="donate_scan_tip">スクリーンショットを撮ってアプリで画像をスキャンすることもできます</string>
     <string name="donate_save_qr">QRコードをギャラリーに保存</string>
-    <string name="donate_saved">Pictures/GrooveLocalに保存しました</string>
+    <string name="donate_saved">Pictures/Dolce Musicに保存しました</string>
     <string name="donate_save_failed">保存に失敗しました</string>
     <string name="feedback">バグ報告</string>
     <string name="feedback_row_desc">メールで作者に送信</string>
@@ -155,7 +155,7 @@
     <string name="feedback_copy">報告内容をコピー</string>
     <string name="feedback_copied">コピーしました。任意のメールやチャットに貼り付けて送信してください</string>
     <string name="feedback_no_email_app">メールアプリが見つかりません。下の内容をコピーして手動で送信してください</string>
-    <string name="feedback_subject">GrooveLocal バグ報告</string>
+    <string name="feedback_subject">Dolce Music バグ報告</string>
     <string name="feedback_body_desc">問題の説明:</string>
     <string name="feedback_body_empty">(未入力)</string>
     <string name="bg_always">常に背景を表示</string>
