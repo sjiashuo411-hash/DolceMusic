@@ -1,33 +1,34 @@
 # Dolce Music
 
-[![Build APK](https://github.com/sjiashuo411-hash/GrooveLocal/actions/workflows/build.yml/badge.svg)](https://github.com/sjiashuo411-hash/GrooveLocal/actions/workflows/build.yml)
+[![Build APK](https://github.com/sjiashuo411-hash/DolceMusic/actions/workflows/build.yml/badge.svg)](https://github.com/sjiashuo411-hash/DolceMusic/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Dolce Music** 是一款 Android 本地音乐播放器,外观沿用 Groove Music 的配色、字体与图标风格。它只读取设备上的音乐,不联网、无需登录,打开即听。
+**Dolce Music** 是一款 Android 本地音乐播放器,外观沿用 Groove Music 的配色、字体与图标风格。它只读取设备上的音乐,不联网、无需登录。
 
 > Dolce Music is a local music player for Android with a Groove Music inspired look. It only reads music stored on your device — no internet, no sign-in.
 
 ## 功能
 
+- **扫描音乐**:首次使用先扫描才有歌曲,不会自动读取;扫描设置可过滤过短歌曲和过小文件、排除指定文件夹或只扫描指定文件夹(设置 → 通用 → 扫描歌曲可重新扫描)
 - **音乐库**:歌曲 / 播放列表 / 专辑 / 艺术家四个标签,按歌名排序,收藏的歌曲自动排在前面
 - **播放列表**:新建、重命名、删除播放列表;长按歌曲进入多选,可批量添加到播放列表或删除
 - **收藏**:每首歌右侧的星星一键收藏 / 取消收藏
 - **搜索**:右上角菜单里按歌名、艺术家、专辑搜索
-- **播放恢复**:退出再启动时,底部播放条停在上次没播完的歌曲和进度
+- **播放恢复**:退出再启动时,底部播放条停在上次没播完的歌曲和进度;底部播放条中间歌名区域左滑上一首、右滑下一首
 - **歌词**:设置 → 高级打开歌词开关后,自动读取与歌曲同名的 `.lrc` 文件,没有时读取音乐文件内嵌的歌词(MP3 的 ID3、FLAC/OGG 的 LYRICS 标签、M4A 的 ©lyr),当前行放大高亮并自动滚动
-- **音频可视化**:设置 → 高级打开后,播放界面右滑切换到可视化加歌词、左滑返回歌词,右上角可切换泡泡/爆发/波浪/条形/圆线/Hifi 六种样式(样式参考 [gauravk95/audio-visualizer-android](https://github.com/gauravk95/audio-visualizer-android),Apache-2.0;实现为自写,直接分析播放器解码的音频,不需要麦克风权限)
+- **音频可视化**:设置 → 高级打开后,播放界面右滑切换到可视化加歌词、左滑返回歌词,右上角可切换泡泡/爆发/波浪/条形/圆线/Hifi 六种样式(样式参考 [gauravk95/audio-visualizer-android](https://github.com/gauravk95/audio-visualizer-android),Apache-2.0;实现为自写,直接分析播放器解码的音频,不需要麦克风权限;记住上次停留的页面,暂停恢复播放立刻跟着动)
 - **均衡器**:启用开关、系统预设、各频段手动调节,设置自动保存
 - **定时关闭**:15/30/45/60/90 分钟或自定义,到点暂停播放
-- **桌面小组件**:2×2 小组件显示当前歌曲封面、歌名和艺术家,可播放/暂停、上一首,标志随主题黑白切换
+- **桌面小组件**:2×2 小组件显示当前歌曲封面、歌名和艺术家,可播放/暂停、上一首,标志为蓝色音符图标
 - **外观**:主题选择(白色回忆 / 夜黑风高 / 跟随系统 / 红粉青蛾,默认夜黑风高;红粉青蛾为粉色主题并使用 Mochi Mono 字体,压缩包内置在应用里,在设置 → 插件里本地解压安装后才出现,不需要联网)、播放界面背景可选、封面背景、始终显示背景图、背景图模糊(按封面颜色模糊压暗,歌词用封面主色突出)、下雪效果
 - **多语言**:中文 / English / 한국어 / 日本語 / हिन्दी,可跟随系统语言;首页标题随语言显示(我的音乐 / My Music / 내 음악 / 私の音楽 / मेरा संगीत)
 - **捐赠与反馈**:设置 → 更多里可通过微信支付 / 支付宝捐赠,或一键把设备信息和问题描述通过邮件反馈给作者
 
 ## 下载与安装
 
-到 [Releases](https://github.com/sjiashuo411-hash/GrooveLocal/releases/latest) 页面下载最新版 APK 安装即可。
+到 [Releases](https://github.com/sjiashuo411-hash/DolceMusic/releases/latest) 页面下载最新版 APK 安装即可。
 
-首次启动会请求音乐读取权限;Android 13+ 还会请求通知权限,用于后台播放控制。歌词读取同文件夹的 `.lrc` 需要「所有文件访问」权限,打开歌词开关时会引导授权。
+首次启动会请求音乐读取权限,授权后点「扫描音乐」扫描一次才有歌曲;Android 13+ 还会请求通知权限,用于后台播放控制。歌词读取同文件夹的 `.lrc` 需要「所有文件访问」权限,打开歌词开关时会引导授权。
 
 系统要求:Android 6.0(API 23)及以上。
 
@@ -39,7 +40,7 @@
 ./gradlew assembleDebug
 ```
 
-也可以把代码推到 GitHub,由 GitHub Actions 自动构建,产物名为 `GrooveLocal-debug-apk`。
+也可以把代码推到 GitHub,由 GitHub Actions 自动构建,产物名为 `DolceMusic-debug-apk`。
 
 ## 反馈
 
@@ -55,8 +56,8 @@
 
 Dolce Music is an Android local music player (Kotlin, package `app.groove.local`) inspired by the look of Groove Music.
 
-Features include: Songs / Playlists / Albums / Artists tabs with starred favorites pinned to the front; long-press multi-select to add songs to playlists or delete them; search by title, artist, or album; playback restore after relaunch; lyrics from same-name `.lrc` files or embedded lyrics (ID3 USLT/SYLT, FLAC/OGG LYRICS tag, M4A ©lyr) with highlighted auto-scrolling; equalizer with presets; sleep timer; a 2×2 home-screen widget; theme selection (White Memories / Dark Night / Follow system / Pink Moth, dark by default), custom player backgrounds, always-background and blurred-background (cover-color blur with accent-colored lyrics) options, and a snow effect; five languages (Chinese, English, Korean, Japanese, Hindi) following the system language by default; and in-app donation (WeChat Pay / Alipay) and bug feedback by email.
+Features include: scan-first library (songs appear only after you scan, with filters for short songs, small files, excluded folders, or included folders only); Songs / Playlists / Albums / Artists tabs with starred favorites pinned to the front; long-press multi-select to add songs to playlists or delete them; search by title, artist, or album; playback restore after relaunch with swipe-to-skip on the mini player title; lyrics from same-name `.lrc` files or embedded lyrics (ID3 USLT/SYLT, FLAC/OGG LYRICS tag, M4A ©lyr) with highlighted auto-scrolling; audio visualization (swipe right in the player for visualization plus lyrics, swipe left back to lyrics; Blob/Blast/Wave/Bar/CircleLine/Hifi styles, no microphone permission); equalizer with presets; sleep timer; a 2×2 home-screen widget; theme selection (White Memories / Dark Night / Follow system / Pink Moth, dark by default), custom player backgrounds, always-background and blurred-background (cover-color blur with accent-colored lyrics) options, and a snow effect; five languages (Chinese, English, Korean, Japanese, Hindi) following the system language by default; and in-app donation (WeChat Pay / Alipay) and bug feedback by email.
 
-Build with Android Studio or `./gradlew assembleDebug`, or download the APK from the latest [Release](https://github.com/sjiashuo411-hash/GrooveLocal/releases/latest). Requires Android 6.0 (API 23) or later.
+Build with Android Studio or `./gradlew assembleDebug`, or download the APK from the latest [Release](https://github.com/sjiashuo411-hash/DolceMusic/releases/latest). Requires Android 6.0 (API 23) or later.
 
 Licensed under the [MIT License](LICENSE). Third-party assets (Groove Music derived visuals, Roboto, payment logos/QR codes, libraries) remain under their owners' rights; see the third-party notices in [LICENSE](LICENSE).

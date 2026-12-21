@@ -21,7 +21,7 @@ class AboutActivity : BaseActivity() {
             open("https://space.bilibili.com/1137412460")
         }
         b.rowGithub.setOnClickListener {
-            open("https://github.com/sjiashuo411-hash/GrooveLocal")
+            open("https://github.com/sjiashuo411-hash/DolceMusic")
         }
     }
 
