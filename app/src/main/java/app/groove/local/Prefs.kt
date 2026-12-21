@@ -76,9 +76,9 @@ object Prefs {
         sp(c).edit().putBoolean("plugin_visualizer", v).apply()
         VisualizerTap.enabled = v
     }
-    /** 可视化样式(参考 NextGenVisualizer):0 FftBar / 1 FftLine / 2 FftWave / 3 FftWaveRgb / 4 FftCircle / 5 FftCircleWave / 6 FftCircleWaveRgb / 7 Waveform */
-    fun visualizerStyle(c: Context) = sp(c).getInt("visualizer_style", 0).coerceIn(0, 7)
-    fun setVisualizerStyle(c: Context, v: Int) { sp(c).edit().putInt("visualizer_style", v.coerceIn(0, 7)).apply() }
+    /** 可视化样式(参考 gauravk95/audio-visualizer-android):0 Blob / 1 Blast / 2 Wave / 3 Bar / 4 CircleLine / 5 Hifi */
+    fun visualizerStyle(c: Context) = sp(c).getInt("visualizer_style", 0).coerceIn(0, 5)
+    fun setVisualizerStyle(c: Context, v: Int) { sp(c).edit().putInt("visualizer_style", v.coerceIn(0, 5)).apply() }
     /** 播放界面上次停在哪一页:true 可视化页 / false 歌词页,退出再进恢复到这一页 */
     fun isVisualizerPage(c: Context, default: Boolean): Boolean =
         if (sp(c).contains("visualizer_page")) sp(c).getBoolean("visualizer_page", default) else default

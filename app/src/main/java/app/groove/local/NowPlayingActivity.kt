@@ -93,7 +93,7 @@ class NowPlayingActivity : BaseActivity() {
             userScrolledLyricsAt = System.currentTimeMillis()
             false
         }
-        // 可视化页右上角:样式更换(参考 NextGenVisualizer 的八种样式)
+        // 可视化页右上角:样式更换(参考 gauravk95/audio-visualizer-android 的六种样式)
         b.styleButton.setOnClickListener {
             val names = visualizerStyleNames()
             MaterialAlertDialogBuilder(this)
@@ -144,10 +144,9 @@ class NowPlayingActivity : BaseActivity() {
     }
 
     private fun visualizerStyleNames() = listOf(
-        getString(R.string.visualizer_style_bar), getString(R.string.visualizer_style_line),
-        getString(R.string.visualizer_style_wave), getString(R.string.visualizer_style_wave_rgb),
-        getString(R.string.visualizer_style_circle), getString(R.string.visualizer_style_circle_wave),
-        getString(R.string.visualizer_style_circle_wave_rgb), getString(R.string.visualizer_style_waveform)
+        getString(R.string.visualizer_style_blob), getString(R.string.visualizer_style_blast),
+        getString(R.string.visualizer_style_wave), getString(R.string.visualizer_style_bar),
+        getString(R.string.visualizer_style_circle_line), getString(R.string.visualizer_style_hifi)
     )
 
     /** 按高级设置开关刷新可视化页:关着就只有歌词页,开着多一页可左右滑切换 */

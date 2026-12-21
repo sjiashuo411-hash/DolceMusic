@@ -24,8 +24,8 @@ import kotlin.math.sqrt
 /**
  * 音频可视化数据:直接从播放器解码出的 PCM 里算频谱和波形,
  * 不用系统 Visualizer 接口,所以不需要麦克风权限,也不会录到环境声音。
- * 样式参考 jeffshee/NextGenVisualizer(Apache-2.0)的 FftBar/FftLine/FftWave/
- * FftWaveRgb/FftCircle/FftCircleWave/FftCircleWaveRgb/Waveform,
+ * 样式参考 gauravk95/audio-visualizer-android(Apache-2.0)的
+ * Blob/Blast/Wave/Bar/CircleLine/Hifi,
  * 这里是自己实现的绘制和 FFT,没有引入那个库。
  */
 object VisualizerTap {
@@ -178,15 +178,13 @@ class VisualizerAnalyzer : TeeAudioProcessor.AudioBufferSink {
 }
 
 /**
- * 可视化绘制:八种样式,参考 jeffshee/NextGenVisualizer(Apache-2.0):
- * FftBar 频谱柱 / FftLine 频谱线 / FftWave 频谱波浪 / FftWaveRgb RGB波浪 /
- * FftCircle 频谱圆环 / FftCircleWave 圆环波浪 / FftCircleWaveRgb RGB圆环 / Waveform 波形。
- * 曲线用样条平滑,圆环样式缓慢旋转并随低频节拍缩放。
+ * 可视化绘制:六种样式,参考 gauravk95/audio-visualizer-android(Apache-2.0):
+ * Blob 泡泡 / Blast 爆发 / Wave 波浪 / Bar 条形 / CircleLine 圆线 / Hifi 圆环波浪。
  * 数据来自 VisualizerTap,暂停或没数据时慢慢落回平线。
  */
 class AudioVisualizerView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     var style: Int = 0
-        set(value) { field = value.coerceIn(0, 7); invalidate() }
+        set(value) { field = value.coerceIn(0, 5); invalidate() }
 
     var barColor: Int = Color.WHITE
         set(value) { field = value; gradient = null; invalidate() }
@@ -218,14 +216,12 @@ class AudioVisualizerView(context: Context, attrs: AttributeSet?) : View(context
         }
         if (width == 0 || height == 0) return
         when (style) {
-            1 -> drawFftLine(canvas)
-            2 -> drawFftWave(canvas, rgb = false)
-            3 -> drawFftWave(canvas, rgb = true)
-            4 -> drawFftCircle(canvas)
-            5 -> drawFftCircleWave(canvas, rgb = false)
-            6 -> drawFftCircleWave(canvas, rgb = true)
-            7 -> drawWaveform(canvas)
-            else -> drawFftBar(canvas)
+            1 -> drawBlast(canvas)
+            2 -> drawWave(canvas)
+            3 -> drawBar(canvas)
+            4 -> drawCircleLine(canvas)
+            5 -> drawHifi(canvas)
+            else -> drawBlob(canvas)
         }
         // 播放中 60fps 刷新;暂停落回平线后也不能完全停下,否则恢复播放时没人叫醒它,
         // 要等歌词换行触发重绘才动。可见时保持低频轮询,数据一恢复立刻跟上
@@ -246,7 +242,7 @@ class AudioVisualizerView(context: Context, attrs: AttributeSet?) : View(context
         return peaks[i] * (1f - frac) + peaks[i + 1] * frac
     }
 
-    /** 低频节拍强度 0..1,圆环样式缩放用 */
+    /** 低频节拍强度 0..1 */
     private fun beat(): Float {
         var sum = 0f
         for (i in 0 until 6) sum += shown[i]
@@ -273,7 +269,7 @@ class AudioVisualizerView(context: Context, attrs: AttributeSet?) : View(context
         return Color.argb(255, ch(16), ch(8), ch(0))
     }
 
-    /** 样条平滑路径(Catmull-Rom 转贝塞尔),NextGenVisualizer 的曲线感 */
+    /** 样条平滑路径(Catmull-Rom 转贝塞尔) */
     private fun splinePath(xs: FloatArray, ys: FloatArray, close: Boolean = false): Path {
         path.reset()
         val n = xs.size
@@ -292,7 +288,106 @@ class AudioVisualizerView(context: Context, attrs: AttributeSet?) : View(context
         return path
     }
 
-    private fun drawFftBar(canvas: Canvas) {
+    /** Blob:中心一团泡泡,半径随频谱平滑起伏,适合慢歌 */
+    private fun drawBlob(canvas: Canvas) {
+        val cx = width / 2f; val cy = height / 2f
+        val base = min(width, height) * (0.26f + beat() * 0.05f)
+        val count = 48
+        val xs = FloatArray(count + 1)
+        val ys = FloatArray(count + 1)
+        for (i in 0..count) {
+            val idx = i % count
+            val angle = 2.0 * PI * idx / count - PI / 2
+            // 相邻频段平均,让泡泡边缘圆润不扎手
+            val v = (bandAt(idx / (count - 1f)) +
+                bandAt(((idx + 1) % count) / (count - 1f))) / 2f
+            val r = base + v * min(width, height) * 0.20f
+            xs[i] = cx + (cos(angle) * r).toFloat()
+            ys[i] = cy + (sin(angle) * r).toFloat()
+        }
+        paint.style = Paint.Style.FILL
+        paint.shader = verticalGradient()
+        paint.alpha = 150
+        canvas.drawPath(splinePath(xs, ys, close = true), paint)
+        paint.shader = null
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = dp(2.5f)
+        paint.color = lighten(barColor)
+        paint.alpha = 240
+        canvas.drawPath(splinePath(xs, ys, close = true), paint)
+        paint.style = Paint.Style.FILL
+        paint.color = Color.WHITE
+        paint.alpha = 200
+        canvas.drawCircle(cx, cy, dp(3f) + beat() * dp(4f), paint)
+    }
+
+    /** Blast:从中心向外随机爆发的射线,随节拍炸开,适合快歌 */
+    private fun drawBlast(canvas: Canvas) {
+        val cx = width / 2f; val cy = height / 2f
+        val maxR = min(width, height) * 0.48f
+        val count = 90
+        // 每 90ms 换一批随机数,爆发感强又不至于每帧乱闪
+        val tick = System.currentTimeMillis() / 90L
+        paint.style = Paint.Style.STROKE
+        paint.color = barColor
+        for (i in 0 until count) {
+            val rnd = pseudoRandom(i * 131L + tick * 17L)
+            val rnd2 = pseudoRandom(i * 57L + tick * 29L + 7L)
+            val angle = 2.0 * PI * i / count + (rnd - 0.5) * 0.12
+            val v = bandAt(i / (count - 1f))
+            val inner = maxR * 0.12f * rnd2
+            val outer = inner + (0.15f + v * 0.85f) * maxR * (0.45f + rnd * 0.55f)
+            paint.strokeWidth = dp(1.5f) + v * dp(3f)
+            paint.alpha = (90 + v * 165).toInt().coerceIn(0, 255)
+            canvas.drawLine(
+                cx + (cos(angle) * inner).toFloat(), cy + (sin(angle) * inner).toFloat(),
+                cx + (cos(angle) * outer).toFloat(), cy + (sin(angle) * outer).toFloat(), paint
+            )
+            if (rnd > 0.82f) {
+                paint.style = Paint.Style.FILL
+                canvas.drawCircle(
+                    cx + (cos(angle) * outer).toFloat(), cy + (sin(angle) * outer).toFloat(),
+                    dp(2f) + v * dp(3f), paint
+                )
+                paint.style = Paint.Style.STROKE
+            }
+        }
+        paint.style = Paint.Style.FILL
+        paint.color = lighten(barColor)
+        paint.alpha = 220
+        canvas.drawCircle(cx, cy, dp(4f) + beat() * dp(10f), paint)
+    }
+
+    private fun pseudoRandom(seed: Long): Float {
+        var x = seed * -7046029254386353131L
+        x = x xor (x ushr 33)
+        x *= -49064778989728563L
+        x = x xor (x ushr 29)
+        return ((x ushr 11) and 0xFFFFF).toFloat() / 0xFFFFF.toFloat()
+    }
+
+    /** Wave:底部填充的波浪,频谱样条曲线 */
+    private fun drawWave(canvas: Canvas) {
+        val count = 48
+        val xs = FloatArray(count) { width * it / (count - 1f) }
+        val ys = FloatArray(count) { height - max(dp(2f), bandAt(it / (count - 1f)) * height * 0.92f) }
+        paint.style = Paint.Style.FILL
+        paint.shader = verticalGradient()
+        paint.alpha = 130
+        val fill = Path(splinePath(xs, ys))
+        fill.lineTo(width.toFloat(), height.toFloat())
+        fill.lineTo(0f, height.toFloat())
+        fill.close()
+        canvas.drawPath(fill, paint)
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = dp(2.5f)
+        paint.alpha = 245
+        canvas.drawPath(splinePath(xs, ys), paint)
+        paint.shader = null
+    }
+
+    /** Bar:经典底部条形频谱 */
+    private fun drawBar(canvas: Canvas) {
         val count = 40
         val slot = width.toFloat() / count
         paint.style = Paint.Style.STROKE
@@ -314,85 +409,17 @@ class AudioVisualizerView(context: Context, attrs: AttributeSet?) : View(context
         paint.shader = null
     }
 
-    private fun drawFftLine(canvas: Canvas) {
-        val count = 48
-        val xs = FloatArray(count) { width * it / (count - 1f) }
-        val ys = FloatArray(count) { height - max(dp(2f), bandAt(it / (count - 1f)) * height * 0.92f) }
-        // 填充
-        paint.style = Paint.Style.FILL
-        paint.shader = verticalGradient()
-        paint.alpha = 70
-        val fill = Path(splinePath(xs, ys))
-        fill.lineTo(width.toFloat(), height.toFloat())
-        fill.lineTo(0f, height.toFloat())
-        fill.close()
-        canvas.drawPath(fill, paint)
-        // 曲线
-        paint.style = Paint.Style.STROKE
-        paint.strokeWidth = dp(2.5f)
-        paint.alpha = 240
-        canvas.drawPath(splinePath(xs, ys), paint)
-        paint.shader = null
-    }
-
-    private fun drawFftWave(canvas: Canvas, rgb: Boolean) {
-        val count = 48
-        val mid = height / 2f
-        val xs = FloatArray(count) { width * it / (count - 1f) }
-        fun wavePath(sign: Float, dy: Float): Path {
-            val ys = FloatArray(count) { mid + sign * bandAt(it / (count - 1f)) * height * 0.44f + dy }
-            return Path(splinePath(xs, ys))
-        }
-        paint.style = Paint.Style.FILL
-        if (rgb) {
-            // RGB 三色错位叠加,NextGenVisualizer 的 FftWaveRgb 效果
-            val colors = intArrayOf(Color.rgb(255, 60, 60), Color.rgb(60, 255, 120), Color.rgb(70, 140, 255))
-            for (c in 0 until 3) {
-                paint.color = colors[c]
-                paint.alpha = 90
-                val offset = (c - 1) * dp(5f)
-                for (sign in floatArrayOf(-1f, 1f)) {
-                    val fill = wavePath(sign, offset)
-                    fill.lineTo(width.toFloat(), mid + offset)
-                    fill.lineTo(0f, mid + offset)
-                    fill.close()
-                    canvas.drawPath(fill, paint)
-                }
-            }
-        } else {
-            paint.shader = verticalGradient()
-            paint.alpha = 110
-            for (sign in floatArrayOf(-1f, 1f)) {
-                val fill = wavePath(sign, 0f)
-                fill.lineTo(width.toFloat(), mid)
-                fill.lineTo(0f, mid)
-                fill.close()
-                canvas.drawPath(fill, paint)
-            }
-            paint.shader = null
-            paint.style = Paint.Style.STROKE
-            paint.strokeWidth = dp(2f)
-            paint.color = lighten(barColor)
-            paint.alpha = 220
-            canvas.drawPath(wavePath(-1f, 0f), paint)
-            canvas.drawPath(wavePath(1f, 0f), paint)
-        }
-    }
-
-    private fun rotation(): Double =
-        (System.currentTimeMillis() % 24000L) / 24000.0 * 2.0 * PI  // 约 2.5 转/分
-
-    private fun drawFftCircle(canvas: Canvas) {
+    /** CircleLine:圆形条形频谱 */
+    private fun drawCircleLine(canvas: Canvas) {
         val cx = width / 2f; val cy = height / 2f
         val base = min(width, height) * (0.27f + beat() * 0.03f)
         val count = 72
-        val rot = rotation()
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = max(dp(2f), (2.0 * PI * base / count * 0.5).toFloat())
         paint.color = barColor
         for (i in 0 until count) {
             val v = bandAt(i / (count - 1f))
-            val angle = 2.0 * PI * i / count - PI / 2 + rot
+            val angle = 2.0 * PI * i / count - PI / 2
             val r1 = base + max(dp(3f), v * min(width, height) * 0.32f)
             paint.alpha = 235
             canvas.drawLine(
@@ -406,66 +433,33 @@ class AudioVisualizerView(context: Context, attrs: AttributeSet?) : View(context
         canvas.drawCircle(cx, cy, base - dp(6f), paint)
     }
 
-    private fun drawFftCircleWave(canvas: Canvas, rgb: Boolean) {
+    /** Hifi:圆形波浪环,填充加描边 */
+    private fun drawHifi(canvas: Canvas) {
         val cx = width / 2f; val cy = height / 2f
         val base = min(width, height) * (0.30f + beat() * 0.03f)
         val count = 64
-        val rot = rotation()
-        fun circlePath(scale: Float): Path {
-            val xs = FloatArray(count + 1)
-            val ys = FloatArray(count + 1)
-            for (i in 0..count) {
-                val idx = i % count
-                val angle = 2.0 * PI * idx / count - PI / 2 + rot
-                val r = base + bandAt(idx / (count - 1f)) * min(width, height) * 0.26f * scale
-                xs[i] = cx + (cos(angle) * r).toFloat()
-                ys[i] = cy + (sin(angle) * r).toFloat()
-            }
-            return Path(splinePath(xs, ys, close = true))
+        val xs = FloatArray(count + 1)
+        val ys = FloatArray(count + 1)
+        for (i in 0..count) {
+            val idx = i % count
+            val angle = 2.0 * PI * idx / count - PI / 2
+            val r = base + bandAt(idx / (count - 1f)) * min(width, height) * 0.26f
+            xs[i] = cx + (cos(angle) * r).toFloat()
+            ys[i] = cy + (sin(angle) * r).toFloat()
         }
-        if (rgb) {
-            val colors = intArrayOf(Color.rgb(255, 60, 60), Color.rgb(60, 255, 120), Color.rgb(70, 140, 255))
-            paint.style = Paint.Style.STROKE
-            paint.strokeWidth = dp(2.5f)
-            for (c in 0 until 3) {
-                paint.color = colors[c]
-                paint.alpha = 170
-                canvas.save()
-                canvas.translate((c - 1) * dp(4f), (c - 1) * dp(4f))
-                canvas.drawPath(circlePath(1f), paint)
-                canvas.restore()
-            }
-        } else {
-            paint.style = Paint.Style.FILL
-            paint.color = barColor
-            paint.alpha = 70
-            canvas.drawPath(circlePath(1f), paint)
-            paint.style = Paint.Style.STROKE
-            paint.strokeWidth = dp(2.5f)
-            paint.color = lighten(barColor)
-            paint.alpha = 240
-            canvas.drawPath(circlePath(1f), paint)
-        }
+        paint.style = Paint.Style.FILL
+        paint.color = barColor
+        paint.alpha = 70
+        canvas.drawPath(splinePath(xs, ys, close = true), paint)
         paint.style = Paint.Style.STROKE
+        paint.strokeWidth = dp(2.5f)
+        paint.color = lighten(barColor)
+        paint.alpha = 240
+        canvas.drawPath(splinePath(xs, ys, close = true), paint)
         paint.strokeWidth = dp(1.5f)
         paint.color = Color.WHITE
         paint.alpha = 60
         canvas.drawCircle(cx, cy, base - dp(8f), paint)
-    }
-
-    private fun drawWaveform(canvas: Canvas) {
-        val mid = height / 2f
-        val xs = FloatArray(128) { width * it / 127f }
-        paint.style = Paint.Style.STROKE
-        paint.strokeWidth = dp(2.5f)
-        paint.color = barColor
-        paint.alpha = 90
-        val ysMirror = FloatArray(128) { mid + shownWave[it] * height * 0.42f }
-        canvas.drawPath(splinePath(xs, ysMirror), paint)
-        paint.alpha = 240
-        paint.color = lighten(barColor)
-        val ys = FloatArray(128) { mid - shownWave[it] * height * 0.42f }
-        canvas.drawPath(splinePath(xs, ys), paint)
     }
 
     private fun dp(v: Float) = v * resources.displayMetrics.density
