@@ -168,8 +168,9 @@ class NowPlayingActivity : BaseActivity() {
         }
         if (!visualizerPageInit) {
             visualizerPageInit = true
-            // 歌词开着默认停在歌词页右滑过去;歌词关着直接显示可视化页
-            showingVisualizer = !Prefs.isLyrics(this)
+            // 恢复上次停留的页面:滑到可视化页退出再进,还是可视化页,不再跳回默认歌词页。
+            // 从没滑过时:歌词开着默认歌词页,歌词关着默认可视化页
+            showingVisualizer = Prefs.isVisualizerPage(this, default = !Prefs.isLyrics(this))
         }
         applyPane(animate = false)
         updateMiniLyrics()
@@ -222,9 +223,13 @@ class NowPlayingActivity : BaseActivity() {
                             swipeHandled = true
                             userScrolledLyricsAt = System.currentTimeMillis()
                             if (dx > 0 && !showingVisualizer) {
-                                showingVisualizer = true; applyPane(animate = true); updateMiniLyrics()
+                                showingVisualizer = true
+                                Prefs.setVisualizerPage(this, true)
+                                applyPane(animate = true); updateMiniLyrics()
                             } else if (dx < 0 && showingVisualizer) {
-                                showingVisualizer = false; applyPane(animate = true)
+                                showingVisualizer = false
+                                Prefs.setVisualizerPage(this, false)
+                                applyPane(animate = true)
                             }
                         }
                     }
@@ -364,6 +369,9 @@ class NowPlayingActivity : BaseActivity() {
 
     private fun progress() {
         val p = player ?: return
+        // 暂停后再播放时唤醒可视化:它暂停落回平线后会停下刷新循环,
+        // 不唤醒就要等下一行歌词触发重绘才动。进度每 0.2 秒走一次,这里顺手叫醒它
+        if (showingVisualizer) b.visualizerView.invalidate()
         if (dragging) return
         val pos = p.currentPosition
         b.seek.progress = pos.toInt()

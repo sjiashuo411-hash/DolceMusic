@@ -227,7 +227,9 @@ class AudioVisualizerView(context: Context, attrs: AttributeSet?) : View(context
             7 -> drawWaveform(canvas)
             else -> drawFftBar(canvas)
         }
-        if (active || fresh) postInvalidateDelayed(16)
+        // 播放中 60fps 刷新;暂停落回平线后也不能完全停下,否则恢复播放时没人叫醒它,
+        // 要等歌词换行触发重绘才动。可见时保持低频轮询,数据一恢复立刻跟上
+        if (active || fresh) postInvalidateDelayed(16) else postInvalidateDelayed(200)
     }
 
     private fun bandAt(fraction: Float): Float {

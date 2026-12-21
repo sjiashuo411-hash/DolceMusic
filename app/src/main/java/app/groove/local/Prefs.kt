@@ -79,6 +79,10 @@ object Prefs {
     /** 可视化样式(参考 NextGenVisualizer):0 FftBar / 1 FftLine / 2 FftWave / 3 FftWaveRgb / 4 FftCircle / 5 FftCircleWave / 6 FftCircleWaveRgb / 7 Waveform */
     fun visualizerStyle(c: Context) = sp(c).getInt("visualizer_style", 0).coerceIn(0, 7)
     fun setVisualizerStyle(c: Context, v: Int) { sp(c).edit().putInt("visualizer_style", v.coerceIn(0, 7)).apply() }
+    /** 播放界面上次停在哪一页:true 可视化页 / false 歌词页,退出再进恢复到这一页 */
+    fun isVisualizerPage(c: Context, default: Boolean): Boolean =
+        if (sp(c).contains("visualizer_page")) sp(c).getBoolean("visualizer_page", default) else default
+    fun setVisualizerPage(c: Context, v: Boolean) { sp(c).edit().putBoolean("visualizer_page", v).apply() }
 
     /** 高级:歌词(默认关闭;打开后自动读取与歌曲同名的 .lrc 文件) */
     fun isLyrics(c: Context) = sp(c).getBoolean("plugin_lyrics", false)
