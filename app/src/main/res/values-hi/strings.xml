@@ -146,6 +146,14 @@
     <string name="donate_save_qr">QR कोड गैलरी में सहेजें</string>
     <string name="donate_saved">Pictures/Dolce Music में सहेजा गया</string>
     <string name="donate_save_failed">सहेजना विफल रहा</string>
+    <string name="bug_feedback">बग रिपोर्ट</string>
+    <string name="bug_feedback_desc">ईमेल से भेजें, डिवाइस मॉडल, सिस्टम और ऐप संस्करण अपने आप जुड़ जाएगा</string>
+    <string name="bug_feedback_subject">Dolce Music %s बग रिपोर्ट</string>
+    <string name="bug_feedback_prompt">कृपया यहाँ समस्या बताएँ (क्या हुआ और कैसे दोहराएँ):</string>
+    <string name="bug_feedback_device_info">डिवाइस जानकारी (अपने आप भरी गई, कृपया न हटाएँ)</string>
+    <string name="bug_feedback_no_mail">कोई ईमेल ऐप नहीं मिला</string>
+    <string name="bug_feedback_copy_email">ईमेल पता कॉपी करें</string>
+    <string name="bug_feedback_email_copied">ईमेल पता कॉपी हो गया</string>
     <string name="bg_always">हमेशा पृष्ठभूमि दिखाएँ</string>
     <string name="bg_always_desc">चालू होने पर गाने का कवर होने पर भी प्लेयर में चुनी हुई पृष्ठभूमि ही दिखेगी</string>
     <string name="bg_blur">पृष्ठभूमि धुंधली करें</string>

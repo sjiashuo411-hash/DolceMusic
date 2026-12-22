@@ -11,7 +11,7 @@ class AboutActivity : BaseActivity() {
         super.onCreate(s)
         val b = ActivityAboutBinding.inflate(layoutInflater); setContentView(b.root)
         b.toolbar.setNavigationOnClickListener { finish() }
-        val v = try { packageManager.getPackageInfo(packageName, 0).versionName } catch (e: Exception) { null } ?: "1.0"
+        val v = try { packageManager.getPackageInfo(packageName, 0).versionName } catch (e: Exception) { null } ?: "1.1"
         b.version.text = getString(R.string.version_fmt, v)
 
         b.rowDouyin.setOnClickListener {

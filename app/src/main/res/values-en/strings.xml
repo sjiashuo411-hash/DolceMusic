@@ -146,6 +146,14 @@
     <string name="donate_save_qr">Save QR code to gallery</string>
     <string name="donate_saved">Saved to Pictures/Dolce Music</string>
     <string name="donate_save_failed">Save failed</string>
+    <string name="bug_feedback">Bug feedback</string>
+    <string name="bug_feedback_desc">Send by email, with device model, system and app version attached</string>
+    <string name="bug_feedback_subject">Dolce Music %s bug report</string>
+    <string name="bug_feedback_prompt">Please describe the problem here (what happened and how to reproduce it):</string>
+    <string name="bug_feedback_device_info">Device info (filled in automatically, please keep)</string>
+    <string name="bug_feedback_no_mail">No email app found</string>
+    <string name="bug_feedback_copy_email">Copy email address</string>
+    <string name="bug_feedback_email_copied">Email address copied</string>
     <string name="bg_always">Always show background</string>
     <string name="bg_always_desc">When on, the player always shows the selected background, even if the song has cover art</string>
     <string name="bg_blur">Blur background</string>

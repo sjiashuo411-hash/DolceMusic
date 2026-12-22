@@ -1,7 +1,11 @@
 package com.sjiashuo.dolcemusic
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.widget.Toast
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
@@ -118,7 +122,47 @@ class SettingsActivity : BaseActivity() {
         b.rowScan.setOnClickListener { startActivity(Intent(this, ScanActivity::class.java)) }
         b.rowPlugins.setOnClickListener { startActivity(Intent(this, PluginActivity::class.java)) }
         b.rowDonate.setOnClickListener { startActivity(Intent(this, DonateActivity::class.java)) }
+        b.rowBugFeedback.setOnClickListener { sendBugFeedback() }
         b.rowAbout.setOnClickListener { startActivity(Intent(this, AboutActivity::class.java)) }
+    }
+
+    /** BUG 反馈:打开邮件应用,收件人/主题/机型与软件信息都预先填好,用户写完问题点发送即可 */
+    @Suppress("DEPRECATION")
+    private fun sendBugFeedback() {
+        val email = "sjiashuo411@163.com"
+        val info = try { packageManager.getPackageInfo(packageName, 0) } catch (e: Exception) { null }
+        val versionName = info?.versionName ?: "1.1"
+        val versionCode = info?.let { if (Build.VERSION.SDK_INT >= 28) it.longVersionCode else it.versionCode.toLong() }
+        val body = buildString {
+            append(getString(R.string.bug_feedback_prompt))
+            append("\n\n\n---\n")
+            append(getString(R.string.bug_feedback_device_info))
+            append("\n机型 Model: ${Build.MANUFACTURER} ${Build.MODEL}")
+            append("\n设备 Device: ${Build.DEVICE} (${Build.PRODUCT})")
+            append("\n系统 System: Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
+            append("\n系统版本 Build: ${Build.DISPLAY}")
+            append("\n软件 App: Dolce Music $versionName ($versionCode)")
+            append("\n包名 Package: $packageName")
+        }
+        val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$email")).apply {
+            putExtra(Intent.EXTRA_SUBJECT, getString(R.string.bug_feedback_subject, versionName))
+            putExtra(Intent.EXTRA_TEXT, body)
+        }
+        try {
+            startActivity(intent)
+        } catch (e: Exception) {
+            // 没有邮件应用时把邮箱亮出来,可一键复制,自己用别的邮箱发
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.bug_feedback_no_mail)
+                .setMessage(email)
+                .setPositiveButton(R.string.bug_feedback_copy_email) { _, _ ->
+                    val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                    cm.setPrimaryClip(ClipData.newPlainText("email", email))
+                    Toast.makeText(this, R.string.bug_feedback_email_copied, Toast.LENGTH_SHORT).show()
+                }
+                .setNegativeButton(R.string.cancel, null)
+                .show().also { Fonts.applyDialog(it) }
+        }
     }
 
     override fun onResume() {

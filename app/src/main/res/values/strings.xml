@@ -146,6 +146,14 @@
     <string name="donate_save_qr">保存收款码到相册</string>
     <string name="donate_saved">已保存到相册 Pictures/Dolce Music</string>
     <string name="donate_save_failed">保存失败</string>
+    <string name="bug_feedback">BUG 反馈</string>
+    <string name="bug_feedback_desc">通过邮件发送，自动附上机型、系统和软件版本</string>
+    <string name="bug_feedback_subject">Dolce Music %s BUG 反馈</string>
+    <string name="bug_feedback_prompt">请在这里描述你遇到的问题（发生了什么、怎么复现）：</string>
+    <string name="bug_feedback_device_info">设备信息（自动填写，请勿删除）</string>
+    <string name="bug_feedback_no_mail">没有找到邮件应用</string>
+    <string name="bug_feedback_copy_email">复制邮箱</string>
+    <string name="bug_feedback_email_copied">邮箱已复制</string>
     <string name="bg_always">始终显示背景图</string>
     <string name="bg_always_desc">打开后无论歌曲有没有封面,播放界面都显示所选背景图</string>
     <string name="bg_blur">背景图模糊</string>

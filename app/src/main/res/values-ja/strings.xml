@@ -146,6 +146,14 @@
     <string name="donate_save_qr">QRコードをギャラリーに保存</string>
     <string name="donate_saved">Pictures/Dolce Musicに保存しました</string>
     <string name="donate_save_failed">保存に失敗しました</string>
+    <string name="bug_feedback">バグ報告</string>
+    <string name="bug_feedback_desc">メールで送信、機種・システム・アプリバージョンを自動添付</string>
+    <string name="bug_feedback_subject">Dolce Music %s バグ報告</string>
+    <string name="bug_feedback_prompt">ここに問題を書いてください（何が起きたか、再現方法）：</string>
+    <string name="bug_feedback_device_info">端末情報（自動入力、削除しないでください）</string>
+    <string name="bug_feedback_no_mail">メールアプリが見つかりません</string>
+    <string name="bug_feedback_copy_email">メールアドレスをコピー</string>
+    <string name="bug_feedback_email_copied">メールアドレスをコピーしました</string>
     <string name="bg_always">常に背景を表示</string>
     <string name="bg_always_desc">オンにすると曲にカバーがあってもプレーヤーには選択した背景が常に表示されます</string>
     <string name="bg_blur">背景をぼかす</string>
