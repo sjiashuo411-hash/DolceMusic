@@ -8,10 +8,10 @@
     <attr name="dolceTextSecondary" format="color" />
     <attr name="dolceIcon" format="color" />
     <attr name="dolceAccent" format="color" />
-    <attr name="dolceMiniPlayer" format="color" />
+    <attr name="dolceMiniPlayer" format="reference" />
     <attr name="dolceRipple" format="color" />
     <attr name="dolceSelectionBg" format="color" />
-    <attr name="dolceScanButton" format="color" />
+    <attr name="dolceScanButton" format="reference" />
     <attr name="dolceFontLight" format="reference" />
     <attr name="dolceFontRegular" format="reference" />
     <attr name="dolceFontMedium" format="reference" />

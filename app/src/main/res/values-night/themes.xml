@@ -1,17 +1,17 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- 夜黑风高(夜间,也是默认主题);跟随系统且系统为夜间时也走这套 -->
+    <!-- 夜黑风高(夜间);蓝黑底色配 logo 的长春花蓝一端,跟随系统且系统为夜间时也走这套 -->
     <style name="Theme.Dolce" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="dolceBg">#101010</item>
-        <item name="dolceHeader">#171717</item>
-        <item name="dolceToolbar">#2B2B2B</item>
+        <item name="dolceBg">#0A0F1E</item>
+        <item name="dolceHeader">#101830</item>
+        <item name="dolceToolbar">#1C2A4D</item>
         <item name="dolceTextPrimary">#FFFFFFFF</item>
         <item name="dolceTextSecondary">#99FFFFFF</item>
         <item name="dolceIcon">#FFFFFFFF</item>
-        <item name="dolceAccent">#0078D7</item>
-        <item name="dolceMiniPlayer">#F2045BA4</item>
+        <item name="dolceAccent">#6395F2</item>
+        <item name="dolceMiniPlayer">@drawable/bg_mini_player_gradient</item>
         <item name="dolceRipple">#1AFFFFFF</item>
-        <item name="dolceSelectionBg">#330078D7</item>
-        <item name="dolceScanButton">#1E88E5</item>
+        <item name="dolceSelectionBg">#336395F2</item>
+        <item name="dolceScanButton">@drawable/btn_scan_gradient</item>
         <item name="dolceFontLight">@font/roboto_light</item>
         <item name="dolceFontRegular">@font/roboto_regular</item>
         <item name="dolceFontMedium">@font/roboto_medium</item>

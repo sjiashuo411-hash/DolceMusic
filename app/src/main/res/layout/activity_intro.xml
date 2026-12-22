@@ -22,13 +22,13 @@
             android:gravity="center_vertical" android:paddingHorizontal="16dp"
             android:background="?attr/dolceMiniPlayer">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="←" android:textSize="22sp" android:textColor="?attr/dolceAccent" />
+                android:text="←" android:textSize="22sp" android:textColor="#FFFFFF" />
             <TextView android:layout_width="0dp" android:layout_weight="1"
                 android:layout_height="wrap_content" android:gravity="center"
                 android:text="@string/intro_page1_bar" android:textSize="16sp"
-                android:textColor="?attr/dolceTextPrimary" />
+                android:textColor="#FFFFFF" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="→" android:textSize="22sp" android:textColor="?attr/dolceAccent" />
+                android:text="→" android:textSize="22sp" android:textColor="#FFFFFF" />
         </LinearLayout>
     </LinearLayout>
 

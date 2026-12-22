@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 扫描音乐按钮:与 logo 同方向的渐变,左下深蓝 -> 中间青蓝 -> 右上长春花蓝(angle 45 = 左下到右上) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="28dp" />
+    <gradient android:angle="45" android:startColor="#174FC4" android:centerColor="#2E8FE8" android:endColor="#8EA4EF" />
+</shape>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 底部播放条:与 logo 同方向的渐变,左下深蓝 -> 中间青蓝 -> 右上长春花蓝(angle 45 = 左下到右上);中间色压深一档保证白字可读 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:angle="45" android:startColor="#F2174FC4" android:centerColor="#F22E8FE8" android:endColor="#F28EA4EF" />
+</shape>

@@ -90,8 +90,8 @@ class DolceWidgetProvider : AppWidgetProvider() {
                     R.id.widgetPill, "setBackgroundResource",
                     when { pink -> R.drawable.widget_button_bg_pink; night -> R.drawable.widget_button_bg; else -> R.drawable.widget_button_bg_light }
                 )
-                views.setTextColor(R.id.widgetTitle, when { pink -> 0xFF33272A.toInt(); night -> 0xFFFFFFFF.toInt(); else -> 0xFF111111.toInt() })
-                views.setTextColor(R.id.widgetArtist, when { pink -> 0x99574143.toInt(); night -> 0x99FFFFFF.toInt(); else -> 0x99000000.toInt() })
+                views.setTextColor(R.id.widgetTitle, when { pink -> 0xFF33272A.toInt(); night -> 0xFFFFFFFF.toInt(); else -> 0xFF0F1B33.toInt() })
+                views.setTextColor(R.id.widgetArtist, when { pink -> 0x99574143.toInt(); night -> 0x99FFFFFF.toInt(); else -> 0x990F1B33.toInt() })
                 views.setImageViewResource(
                     R.id.widgetLogo,
                     if (night) R.drawable.widget_logo_white else R.drawable.widget_logo_black

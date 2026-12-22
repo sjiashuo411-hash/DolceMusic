@@ -16,7 +16,7 @@
                 android:textColor="?attr/dolceTextSecondary" android:textSize="16sp" android:fontFamily="?attr/dolceFontLight" />
             <Button android:id="@+id/grantButton" android:layout_width="180dp" android:layout_height="48dp"
                 android:layout_marginTop="24dp" android:text="@string/grant" android:textSize="16sp" android:textStyle="bold"
-                android:background="@drawable/btn_blue_rounded" android:textColor="#FFFFFF" android:stateListAnimator="@null" />
+                android:background="?attr/dolceScanButton" android:textColor="#FFFFFF" android:stateListAnimator="@null" />
         </LinearLayout>
     </FrameLayout>
     <LinearLayout android:id="@+id/emptyGroup" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
@@ -25,7 +25,7 @@
             android:textColor="?attr/dolceTextPrimary" android:textSize="24sp" android:textStyle="bold" />
         <Button android:id="@+id/addMusicButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="28dp"
             android:paddingHorizontal="32dp" android:paddingVertical="10dp" android:text="@string/scan_music" android:textSize="17sp"
-            android:textStyle="bold" android:textColor="#FFFFFF" android:background="@drawable/btn_blue_rounded" android:stateListAnimator="@null" />
+            android:textStyle="bold" android:textColor="#FFFFFF" android:background="?attr/dolceScanButton" android:stateListAnimator="@null" />
     </LinearLayout>
     <com.sjiashuo.dolcemusic.MiniPlayerView android:id="@+id/miniPlayer" android:layout_width="match_parent" android:layout_height="wrap_content" />
 </LinearLayout>

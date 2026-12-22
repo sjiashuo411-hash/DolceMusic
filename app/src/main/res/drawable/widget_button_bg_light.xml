@@ -2,5 +2,5 @@
 <!-- 小组件白天模式按钮底 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <corners android:radius="20dp" />
-    <solid android:color="#1A000000" />
+    <solid android:color="#1A1A56D6" />
 </shape>

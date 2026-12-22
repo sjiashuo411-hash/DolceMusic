@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg">#101010</color>
-    <color name="header">#171717</color>
-    <color name="toolbar">#2B2B2B</color>
+    <color name="bg">#0A0F1E</color>
+    <color name="header">#101830</color>
+    <color name="toolbar">#1C2A4D</color>
     <color name="text_primary">#FFFFFFFF</color>
     <color name="text_secondary">#99FFFFFF</color>
     <color name="icon">#FFFFFFFF</color>
     <color name="ripple">#1AFFFFFF</color>
-    <color name="selection_bg">#330078D7</color>
+    <color name="selection_bg">#336395F2</color>
 </resources>

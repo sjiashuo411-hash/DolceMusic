@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 红粉青蛾扫描音乐按钮:玫粉纯色圆角 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <corners android:radius="28dp" />
-    <solid android:color="?attr/dolceScanButton" />
+    <solid android:color="#E456A0" />
 </shape>

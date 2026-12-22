@@ -10,7 +10,7 @@
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp"
             android:text="@string/scan_desc" android:textColor="?attr/dolceTextSecondary" android:textSize="15sp" android:fontFamily="?attr/dolceFontLight" />
         <Button android:id="@+id/scanButton" android:layout_width="220dp" android:layout_height="48dp" android:layout_marginTop="28dp"
-            android:text="@string/scan_now" android:textSize="16sp" android:textStyle="bold" android:textColor="#FFFFFF" android:background="@drawable/btn_blue_rounded" android:stateListAnimator="@null" />
+            android:text="@string/scan_now" android:textSize="16sp" android:textStyle="bold" android:textColor="#FFFFFF" android:background="?attr/dolceScanButton" android:stateListAnimator="@null" />
         <TextView android:id="@+id/scanResult" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp"
             android:textColor="?attr/dolceTextSecondary" android:textSize="15sp" android:visibility="gone" />
     </LinearLayout>
