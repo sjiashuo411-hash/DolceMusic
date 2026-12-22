@@ -47,7 +47,7 @@
 
 ## 从源码构建
 
-用 Android Studio(Koala 或更新)打开本目录,等待 Gradle 同步后 Run;或命令行构建:
+用 Android Studio(Koala 或更新)打开本目录(或在欢迎页选 Get from VCS 粘贴仓库地址克隆),等待 Gradle 同步后 Run;也可以用 VS Code 打开本目录编辑代码,在终端里用 Gradle Wrapper 构建(需要 JDK 17 和 Android SDK,VS Code 本身没有 Android 模拟器和布局预览)。命令行构建:
 
 ```bash
 ./gradlew assembleDebug
