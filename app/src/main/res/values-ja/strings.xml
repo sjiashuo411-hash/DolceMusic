@@ -178,8 +178,6 @@
     <string name="scan_remove_folder">削除 %1$s</string>
     <string name="scan_folder_hint">上の行をタップしてフォルダーを追加・削除できます。カスタムフォルダーが空なら全体をスキャンし、追加するとそのフォルダーだけをスキャンします。</string>
     <string name="close">閉じる</string>
-    <string name="scp_website">SCPサイト</string>
-    <string name="eve_video">Eve.aic動画</string>
     <string name="intro_page1_title">左右スワイプで曲を切り替え</string>
     <string name="intro_page1_desc">下部プレーヤーバーの曲名部分をスワイプ:\n左で前の曲、右で次の曲</string>
     <string name="intro_page1_bar">曲名をスワイプ</string>

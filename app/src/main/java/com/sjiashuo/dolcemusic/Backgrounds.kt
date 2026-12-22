@@ -16,8 +16,8 @@ import kotlin.math.max
 
 /** 播放器背景图:内置 3 张 + 用户从相册添加的自定义图片 */
 object Backgrounds {
-    /** 内置背景:Dolce 蓝、Dolce 深蓝、SCP Eve */
-    val builtin = intArrayOf(R.drawable.bg_dolce_blue, R.drawable.bg_dolce_deep, R.drawable.bg_scp_eve)
+    /** 内置背景:Dolce 蓝、Dolce 深蓝、Dolce 娘 */
+    val builtin = intArrayOf(R.drawable.bg_dolce_blue, R.drawable.bg_dolce_deep, R.drawable.bg_dolce_girl)
 
     private var cacheKey: String? = null
     private var cacheBmp: Bitmap? = null

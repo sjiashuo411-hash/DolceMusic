@@ -97,27 +97,6 @@ class BackgroundActivity : BaseActivity() {
             }
             h.v.root.setOnLongClickListener {
                 val item = items[h.bindingAdapterPosition]
-                if (item.key == "builtin:2") {
-                    // 彩蛋:EVEAIC
-                    MaterialAlertDialogBuilder(this@BackgroundActivity)
-                        .setTitle("EVEAIC")
-                        .setMessage("01010011011001010110001101110101011100100110010100100000010000110110111101101110011101000110000101101001011011100010000001010000011100100110111101110100011001010110001101110100")
-                        .setPositiveButton(R.string.scp_website) { _, _ ->
-                            runCatching {
-                                startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,
-                                    android.net.Uri.parse("https://scp-wiki-cn.wikidot.com/a-semi-comprehensive-list-of-foundation-bots")))
-                            }
-                        }
-                        .setNeutralButton(R.string.eve_video) { _, _ ->
-                            runCatching {
-                                startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,
-                                    android.net.Uri.parse("https://m.bilibili.com/video/BV1qFNoz7EKD")))
-                            }
-                        }
-                        .setNegativeButton(R.string.close, null)
-                        .show().also { Fonts.applyDialog(it) }
-                    return@setOnLongClickListener true
-                }
                 val f = item.file ?: return@setOnLongClickListener false
                 MaterialAlertDialogBuilder(this@BackgroundActivity).setTitle(R.string.bg_delete_title)
                     .setPositiveButton(R.string.delete) { _, _ ->

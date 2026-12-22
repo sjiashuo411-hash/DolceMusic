@@ -25,20 +25,21 @@ class SettingsActivity : BaseActivity() {
             getString(R.string.language_system), "中文", "English", "한국어", "日本語", "हिन्दी"
         )
         fun refreshLanguage() {
-            val i = languageTags.indexOf(Prefs.language()).coerceAtLeast(0)
+            val i = languageTags.indexOf(Prefs.language(this)).coerceAtLeast(0)
             b.languageValue.text = languageNames[i]
         }
         refreshLanguage()
         b.rowLanguage.setOnClickListener {
-            val checked = languageTags.indexOf(Prefs.language()).coerceAtLeast(0)
+            val checked = languageTags.indexOf(Prefs.language(this)).coerceAtLeast(0)
             MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.language)
                 .setSingleChoiceItems(languageNames.toTypedArray(), checked) { dialog, which ->
                     dialog.dismiss()
-                    if (languageTags[which] != Prefs.language()) {
+                    if (languageTags[which] != Prefs.language(this)) {
                         // 切换后整个应用(含均衡器)会按所选语言重建
-                        Prefs.setLanguage(languageTags[which])
+                        Prefs.setLanguage(this, languageTags[which])
                         DolceWidgetProvider.updateAll(this)
+                        recreate()
                     }
                 }
                 .show().also { Fonts.applyDialog(it) }

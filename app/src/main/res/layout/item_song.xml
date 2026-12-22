@@ -8,7 +8,7 @@
         <TextView android:id="@+id/sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textSize="13sp"
             android:textColor="?attr/dolceTextSecondary" android:fontFamily="?attr/dolceFontLight" android:singleLine="true" android:ellipsize="end" />
     </LinearLayout>
-    <ImageButton android:id="@+id/star" android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp"
+    <ImageButton android:id="@+id/star" android:layout_width="48dp" android:layout_height="48dp" android:padding="10dp"
         android:background="?attr/selectableItemBackgroundBorderless" android:src="@drawable/ic_star_border" android:contentDescription="@string/favorite" />
     <ImageView android:id="@+id/check" android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp"
         android:src="@drawable/ic_circle_outline" android:visibility="gone" android:contentDescription="@null" />

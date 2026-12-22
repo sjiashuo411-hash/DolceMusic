@@ -178,8 +178,6 @@
     <string name="scan_remove_folder">Remove %1$s</string>
     <string name="scan_folder_hint">Tap the rows above to add or remove folders. Empty custom folders means scan everything; once added, only those folders are scanned. Go back and tap Scan now to apply.</string>
     <string name="close">Close</string>
-    <string name="scp_website">SCP website</string>
-    <string name="eve_video">Eve.aic video</string>
     <string name="intro_page1_title">Swipe to switch songs</string>
     <string name="intro_page1_desc">Swipe on the song title in the bottom player bar:\nswipe left for previous, right for next</string>
     <string name="intro_page1_bar">Swipe title to switch</string>

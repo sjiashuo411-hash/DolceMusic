@@ -1,5 +1,6 @@
 package com.sjiashuo.dolcemusic
 
+import android.content.Context
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -12,6 +13,11 @@ import androidx.appcompat.app.AppCompatActivity
  */
 open class BaseActivity : AppCompatActivity() {
     private var appliedTheme: String? = null
+
+    // 界面语言以设置里选的为准,不只靠系统/AppCompat 的 per-app language
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(Prefs.wrapLocale(newBase))
+    }
     private var fontListenerAdded = false
 
     override fun onCreate(savedInstanceState: Bundle?) {

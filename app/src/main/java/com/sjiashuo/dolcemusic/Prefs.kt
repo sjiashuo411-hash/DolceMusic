@@ -87,10 +87,13 @@ object Prefs {
 
     /**
      * 应用语言:system(跟随手机)/ zh-CN / en / ko / ja / hi。
-     * 用 AppCompat 的 per-app language,切换后界面(含均衡器)自动重建为所选语言,
-     * 并由系统/AppCompat 保存,下次启动仍然生效。
+     * 自己存一份在 SharedPreferences 里作为准绳:有些模拟器/系统上 AppCompat 的
+     * per-app language 只记住了选择、界面却没跟着换(切了中文还是英文),
+     * 所以每个界面创建时都按这里存的语言套一层 Context(BaseActivity.attachBaseContext),
+     * 同时也同步给 AppCompat/系统设置。旧版本只存过 AppCompat 的,第一次读时迁移过来。
      */
-    fun language(): String {
+    fun language(c: Context): String {
+        sp(c).getString("language", null)?.let { return it }
         val locales = AppCompatDelegate.getApplicationLocales()
         if (locales.isEmpty) return "system"
         return when (locales[0]?.language) {
@@ -103,20 +106,25 @@ object Prefs {
         }
     }
 
-    fun setLanguage(tag: String) {
+    fun setLanguage(c: Context, tag: String) {
+        sp(c).edit().putString("language", tag).apply()
         val locales = if (tag == "system") LocaleListCompat.getEmptyLocaleList()
             else LocaleListCompat.forLanguageTags(tag)
         AppCompatDelegate.setApplicationLocales(locales)
     }
 
-    /** 给非 Activity 的地方(小组件、音乐库、提示)用的所选语言 Context */
-    fun localizedContext(c: Context): Context {
-        val tag = language()
+    /** 按所选语言套一层 Context;跟随系统时原样返回 */
+    fun wrapLocale(c: Context): Context {
+        val tag = language(c)
         if (tag == "system") return c
+        val locale = java.util.Locale.forLanguageTag(tag)
         val config = android.content.res.Configuration(c.resources.configuration)
-        config.setLocale(java.util.Locale.forLanguageTag(tag))
+        config.setLocales(android.os.LocaleList(locale))
         return c.createConfigurationContext(config)
     }
+
+    /** 给非 Activity 的地方(小组件、音乐库、提示)用的所选语言 Context */
+    fun localizedContext(c: Context): Context = wrapLocale(c)
 
     /** 收藏(星星)的歌曲 id 集合 */
     fun favorites(c: Context): Set<Long> =

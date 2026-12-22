@@ -9,7 +9,7 @@
             <TextView android:id="@+id/miniArtist" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp"
                 android:fontFamily="?attr/dolceFontLight" android:textColor="@color/white_60" android:singleLine="true" android:ellipsize="end" />
         </LinearLayout>
-        <ImageButton android:id="@+id/miniPlay" android:layout_width="64dp" android:layout_height="64dp" android:padding="20dp" android:scaleType="fitCenter"
+        <ImageButton android:id="@+id/miniPlay" android:layout_width="64dp" android:layout_height="64dp" android:padding="16dp" android:scaleType="fitCenter"
             android:background="?attr/selectableItemBackgroundBorderless" android:src="@drawable/play_light" android:contentDescription="@null" />
     </LinearLayout>
     <ProgressBar android:id="@+id/miniProgress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="2dp"
