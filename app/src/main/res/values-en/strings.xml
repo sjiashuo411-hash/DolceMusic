@@ -178,4 +178,6 @@
     <string name="intro_page2_title">Let us return to pure listening</string>
     <string name="intro_next">Next</string>
     <string name="intro_enter">Enter APP</string>
+    <string name="uninstall_title">Uninstall Dolce Music?</string>
+    <string name="uninstall_content">Your local playlists and playback history will stay on this device. Are you sure you want to leave Dolce Music?</string>
 </resources>

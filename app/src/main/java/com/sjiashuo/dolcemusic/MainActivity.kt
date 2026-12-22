@@ -1,10 +1,12 @@
 package com.sjiashuo.dolcemusic
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.viewpager2.adapter.FragmentStateAdapter
@@ -31,6 +33,7 @@ class MainActivity : BaseActivity() {
             return
         }
         b = ActivityMainBinding.inflate(layoutInflater); setContentView(b.root)
+        showShortcutEasterEgg(intent)
         b.toolbar.inflateMenu(R.menu.main)
         b.toolbar.setOnMenuItemClickListener { item ->
             when (item.itemId) {
@@ -55,6 +58,19 @@ class MainActivity : BaseActivity() {
         val titles = intArrayOf(R.string.tab_songs, R.string.tab_playlists, R.string.tab_albums, R.string.tab_artists)
         TabLayoutMediator(b.tabs, b.pager) { t, p -> t.setText(titles[p]) }.attach()
         if (checkSelfPermission(audioPerm) == PackageManager.PERMISSION_GRANTED) load() else askAudio.launch(audioPerm)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        showShortcutEasterEgg(intent)
+    }
+
+    // 长按图标快捷方式彩蛋:点进来先被吓一跳
+    private fun showShortcutEasterEgg(intent: Intent?) {
+        if (intent?.action == "com.sjiashuo.dolcemusic.action.SHORTCUT_EASTER_EGG") {
+            Toast.makeText(this, R.string.shortcut_easter_egg, Toast.LENGTH_LONG).show()
+        }
     }
 
     override fun onResume() {

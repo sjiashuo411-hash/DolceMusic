@@ -178,4 +178,6 @@
     <string name="intro_page2_title">純粋に音楽を聴くことに戻りましょう</string>
     <string name="intro_next">次へ</string>
     <string name="intro_enter">アプリに入る</string>
+    <string name="uninstall_title">アンインストールしますか？</string>
+    <string name="uninstall_content">ローカルのプレイリストと再生履歴はデバイスに残ります。Dolce Music を離れますか？</string>
 </resources>

@@ -178,4 +178,7 @@
     <string name="intro_page2_title">让我们回归纯粹的听歌吧</string>
     <string name="intro_next">下一步</string>
     <string name="intro_enter">进入 APP</string>
+    <string name="uninstall_title">确定要卸载吗？</string>
+    <string name="uninstall_content">卸载后本地歌单和播放记录将保留在设备中，确定要离开 Dolce Music 吗？</string>
+    <string name="shortcut_easter_egg">不要啊，你只是在挪动图标对吗😨</string>
 </resources>

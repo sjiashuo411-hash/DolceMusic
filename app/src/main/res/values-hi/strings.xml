@@ -178,4 +178,6 @@
     <string name="intro_page2_title">आइए शुद्ध संगीत सुनने की ओर लौटें</string>
     <string name="intro_next">अगला</string>
     <string name="intro_enter">ऐप में जाएँ</string>
+    <string name="uninstall_title">क्या आप अनइंस्टॉल करना चाहते हैं?</string>
+    <string name="uninstall_content">आपकी स्थानीय प्लेलिस्ट और प्लेबैक इतिहास डिवाइस पर रहेगा। क्या आप Dolce Music छोड़ना चाहते हैं?</string>
 </resources>

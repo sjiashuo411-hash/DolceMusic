@@ -9,11 +9,16 @@
     <!-- 读取与歌曲同文件夹的 .lrc 歌词文件(设置里打开歌词开关时引导授权) -->
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
     <application android:name=".DolceApp" android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:theme="@style/Theme.Dolce" android:allowBackup="true" android:localeConfig="@xml/locales_config">
-        <activity android:name=".MainActivity" android:exported="true">
+        <!-- 小米澎湃OS/MIUI 卸载挽留弹窗:侧载安装时卸载会先弹这个标题和内容 -->
+        <meta-data android:name="app_description_title" android:resource="@string/uninstall_title" />
+        <meta-data android:name="app_description_content" android:resource="@string/uninstall_content" />
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- 长按桌面图标的快捷方式彩蛋 -->
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
         <activity android:name=".IntroActivity" />
         <activity android:name=".SongListActivity" />

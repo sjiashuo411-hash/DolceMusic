@@ -178,4 +178,6 @@
     <string name="intro_page2_title">순수하게 음악 듣기로 돌아가요</string>
     <string name="intro_next">다음</string>
     <string name="intro_enter">앱 들어가기</string>
+    <string name="uninstall_title">정말 삭제하시겠습니까?</string>
+    <string name="uninstall_content">로컬 재생 목록과 재생 기록은 기기에 남아 있습니다. Dolce Music을 떠나시겠습니까?</string>
 </resources>
