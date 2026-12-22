@@ -4,8 +4,8 @@
     <ImageView android:id="@+id/art" android:layout_width="52dp" android:layout_height="52dp" android:scaleType="centerCrop" />
     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="16dp" android:orientation="vertical">
         <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp"
-            android:textColor="?attr/grooveTextPrimary" android:singleLine="true" android:ellipsize="end" />
+            android:textColor="?attr/dolceTextPrimary" android:singleLine="true" android:ellipsize="end" />
         <TextView android:id="@+id/sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp"
-            android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" />
+            android:textColor="?attr/dolceTextSecondary" android:fontFamily="?attr/dolceFontLight" />
     </LinearLayout>
 </LinearLayout>

@@ -3,9 +3,9 @@
 [![Build APK](https://github.com/sjiashuo411-hash/DolceMusic/actions/workflows/build.yml/badge.svg)](https://github.com/sjiashuo411-hash/DolceMusic/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Dolce Music** 是一款 Android 本地音乐播放器,外观沿用 Groove Music 的配色、字体与图标风格。它只读取设备上的音乐,不联网、无需登录。
+**Dolce Music** 是一款 Android 本地音乐播放器。它只读取设备上的音乐,不联网、无需登录。
 
-> Dolce Music is a local music player for Android with a Groove Music inspired look. It only reads music stored on your device — no internet, no sign-in.
+> Dolce Music is a local music player for Android. It only reads music stored on your device — no internet, no sign-in.
 
 ## 功能
 
@@ -20,9 +20,9 @@
 - **均衡器**:启用开关、系统预设、各频段手动调节,设置自动保存
 - **定时关闭**:15/30/45/60/90 分钟或自定义,到点暂停播放
 - **桌面小组件**:2×2 小组件显示当前歌曲封面、歌名和艺术家,可播放/暂停、上一首,标志为蓝色音符图标
-- **外观**:主题选择(白色回忆 / 夜黑风高 / 跟随系统 / 红粉青蛾,默认夜黑风高;红粉青蛾为粉色主题并使用 Mochi Mono 字体,压缩包内置在应用里,在设置 → 插件里本地解压安装后才出现,不需要联网)、播放界面背景可选、封面背景、始终显示背景图、背景图模糊(按封面颜色模糊压暗,歌词用封面主色突出)、下雪效果
+- **外观**:主题选择(白色回忆 / 夜黑风高 / 跟随系统 / 红粉青蛾,默认跟随系统;红粉青蛾为粉色主题并使用 Mochi Mono 字体,压缩包内置在应用里,在设置 → 插件里本地解压安装后才出现,不需要联网)、播放界面背景可选、封面背景、始终显示背景图、背景图模糊(按封面颜色模糊压暗,歌词用封面主色突出)、下雪效果
 - **多语言**:中文 / English / 한국어 / 日本語 / हिन्दी,可跟随系统语言;首页标题随语言显示(我的音乐 / My Music / 내 음악 / 私の音楽 / मेरा संगीत)
-- **捐赠与反馈**:设置 → 更多里可通过微信支付 / 支付宝捐赠,或一键把设备信息和问题描述通过邮件反馈给作者
+- **捐赠**:设置 → 更多里可通过微信支付 / 支付宝捐赠
 
 ## 下载与安装
 
@@ -44,20 +44,20 @@
 
 ## 反馈
 
-发现 Bug 可以在应用内「设置 → 更多 → 反馈 Bug」直接发送邮件,或写信到 sjiashuo411@163.com,也可以在 GitHub 提 Issue。
+发现 Bug 可以写信到 sjiashuo411@163.com,也可以在 GitHub 提 Issue。
 
 ## 开源许可
 
 本项目源代码以 [MIT License](LICENSE) 开源。
 
-需要注意:仓库中沿用或仿照 Groove Music 的视觉资源(配色、图标、字体等)版权属于微软,Roboto 字体、Mochi Mono 字体(SIL Open Font License 1.1,见 licenses/MochiMono-OFL.txt)、微信支付 / 支付宝标志与收款码等第三方素材也归各自权利人所有,不在 MIT 许可范围内,详见 [LICENSE](LICENSE) 末尾的第三方声明。再分发时请自行确认相关素材的使用合规。
+需要注意:Roboto 字体、Mochi Mono 字体(SIL Open Font License 1.1,见 licenses/MochiMono-OFL.txt)、微信支付 / 支付宝标志与收款码等第三方素材归各自权利人所有,不在 MIT 许可范围内,详见 [LICENSE](LICENSE) 末尾的第三方声明。再分发时请自行确认相关素材的使用合规。
 
 ## English
 
-Dolce Music is an Android local music player (Kotlin, package `app.groove.local`) inspired by the look of Groove Music.
+Dolce Music is an Android local music player (Kotlin, package `com.sjiashuo.dolcemusic`) .
 
-Features include: scan-first library (songs appear only after you scan, with filters for short songs, small files, excluded folders, or included folders only); Songs / Playlists / Albums / Artists tabs with starred favorites pinned to the front; long-press multi-select to add songs to playlists or delete them; search by title, artist, or album; playback restore after relaunch with swipe-to-skip on the mini player title; lyrics from same-name `.lrc` files or embedded lyrics (ID3 USLT/SYLT, FLAC/OGG LYRICS tag, M4A ©lyr) with highlighted auto-scrolling; audio visualization (swipe right in the player for visualization plus lyrics, swipe left back to lyrics; Blob/Blast/Wave/Bar/CircleLine/Hifi styles, no microphone permission); equalizer with presets; sleep timer; a 2×2 home-screen widget; theme selection (White Memories / Dark Night / Follow system / Pink Moth, dark by default), custom player backgrounds, always-background and blurred-background (cover-color blur with accent-colored lyrics) options, and a snow effect; five languages (Chinese, English, Korean, Japanese, Hindi) following the system language by default; and in-app donation (WeChat Pay / Alipay) and bug feedback by email.
+Features include: scan-first library (songs appear only after you scan, with filters for short songs, small files, excluded folders, or included folders only); Songs / Playlists / Albums / Artists tabs with starred favorites pinned to the front; long-press multi-select to add songs to playlists or delete them; search by title, artist, or album; playback restore after relaunch with swipe-to-skip on the mini player title; lyrics from same-name `.lrc` files or embedded lyrics (ID3 USLT/SYLT, FLAC/OGG LYRICS tag, M4A ©lyr) with highlighted auto-scrolling; audio visualization (swipe right in the player for visualization plus lyrics, swipe left back to lyrics; Blob/Blast/Wave/Bar/CircleLine/Hifi styles, no microphone permission); equalizer with presets; sleep timer; a 2×2 home-screen widget; theme selection (White Memories / Dark Night / Follow system / Pink Moth, follow system by default), custom player backgrounds, always-background and blurred-background (cover-color blur with accent-colored lyrics) options, and a snow effect; five languages (Chinese, English, Korean, Japanese, Hindi) following the system language by default; and in-app donation (WeChat Pay / Alipay).
 
 Build with Android Studio or `./gradlew assembleDebug`, or download the APK from the latest [Release](https://github.com/sjiashuo411-hash/DolceMusic/releases/latest). Requires Android 6.0 (API 23) or later.
 
-Licensed under the [MIT License](LICENSE). Third-party assets (Groove Music derived visuals, Roboto, payment logos/QR codes, libraries) remain under their owners' rights; see the third-party notices in [LICENSE](LICENSE).
+Licensed under the [MIT License](LICENSE). Third-party assets (Roboto, Mochi Mono, payment logos/QR codes, libraries) remain under their owners' rights; see the third-party notices in [LICENSE](LICENSE).

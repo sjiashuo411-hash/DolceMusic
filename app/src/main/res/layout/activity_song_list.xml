@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="?attr/grooveBg">
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="?attr/dolceBg">
     <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="64dp"
-        android:background="?attr/grooveHeader" app:navigationIcon="@drawable/ic_back" app:navigationIconTint="?attr/grooveIcon" app:titleTextColor="?attr/grooveTextPrimary" app:subtitleTextColor="?attr/grooveTextSecondary"
+        android:background="?attr/dolceHeader" app:navigationIcon="@drawable/ic_back" app:navigationIconTint="?attr/dolceIcon" app:titleTextColor="?attr/dolceTextPrimary" app:subtitleTextColor="?attr/dolceTextSecondary"
         app:titleTextAppearance="@style/ToolbarTitle" />
     <include layout="@layout/selection_bar" />
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <androidx.recyclerview.widget.RecyclerView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent" />
         <TextView android:id="@+id/empty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"
             android:gravity="center" android:padding="24dp"
-            android:text="@string/playlist_empty" android:textColor="?attr/grooveTextSecondary" android:textSize="16sp" android:fontFamily="?attr/grooveFontLight" android:visibility="gone" />
+            android:text="@string/playlist_empty" android:textColor="?attr/dolceTextSecondary" android:textSize="16sp" android:fontFamily="?attr/dolceFontLight" android:visibility="gone" />
     </FrameLayout>
-    <app.groove.local.MiniPlayerView android:id="@+id/miniPlayer" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.sjiashuo.dolcemusic.MiniPlayerView android:id="@+id/miniPlayer" android:layout_width="match_parent" android:layout_height="wrap_content" />
 </LinearLayout>

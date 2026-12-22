@@ -1,0 +1,55 @@
+package com.sjiashuo.dolcemusic
+
+import android.os.Bundle
+import android.view.View
+import android.view.ViewGroup
+import androidx.appcompat.app.AppCompatActivity
+
+/**
+ * 所有界面的基类:红粉青蛾主题要在界面创建前套上粉色主题(配色),
+ * 字体是插件下载的 Mochi Mono,界面建好后统一换上(标题粗体,其他细体)。
+ * 在设置里换了主题后,退回之前打开的界面时也要跟着换,不能还停在旧主题。
+ */
+open class BaseActivity : AppCompatActivity() {
+    private var appliedTheme: String? = null
+    private var fontListenerAdded = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        appliedTheme = Prefs.effectiveTheme(this)
+        if (Prefs.isPink(this)) setTheme(R.style.Theme_Dolce_Pink)
+        super.onCreate(savedInstanceState)
+    }
+
+    override fun setContentView(view: View?) {
+        super.setContentView(view)
+        applyPinkFont()
+    }
+
+    override fun setContentView(layoutResID: Int) {
+        super.setContentView(layoutResID)
+        applyPinkFont()
+    }
+
+    override fun setContentView(view: View?, params: ViewGroup.LayoutParams?) {
+        super.setContentView(view, params)
+        applyPinkFont()
+    }
+
+    private fun applyPinkFont() {
+        if (!Prefs.isPink(this)) return
+        Fonts.apply(window.decorView)
+        if (!fontListenerAdded) {
+            fontListenerAdded = true
+            // 列表、标签等后建的控件在布局完成时再补换字体
+            window.decorView.viewTreeObserver.addOnGlobalLayoutListener {
+                if (Prefs.isPink(this)) Fonts.apply(window.decorView)
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (appliedTheme != null && appliedTheme != Prefs.effectiveTheme(this)) recreate()
+        else applyPinkFont()
+    }
+}

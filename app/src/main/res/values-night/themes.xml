@@ -1,31 +1,31 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- 夜黑风高(夜间,也是默认主题);跟随系统且系统为夜间时也走这套 -->
-    <style name="Theme.Groove" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="grooveBg">#101010</item>
-        <item name="grooveHeader">#171717</item>
-        <item name="grooveToolbar">#2B2B2B</item>
-        <item name="grooveTextPrimary">#FFFFFFFF</item>
-        <item name="grooveTextSecondary">#99FFFFFF</item>
-        <item name="grooveIcon">#FFFFFFFF</item>
-        <item name="grooveAccent">#0078D7</item>
-        <item name="grooveMiniPlayer">#F2045BA4</item>
-        <item name="grooveRipple">#1AFFFFFF</item>
-        <item name="grooveSelectionBg">#330078D7</item>
-        <item name="grooveScanButton">#1E88E5</item>
-        <item name="grooveFontLight">@font/roboto_light</item>
-        <item name="grooveFontRegular">@font/roboto_regular</item>
-        <item name="grooveFontMedium">@font/roboto_medium</item>
-        <item name="grooveFontTitle">@font/roboto_light</item>
-        <item name="colorPrimary">?attr/grooveAccent</item>
-        <item name="colorPrimaryVariant">?attr/grooveHeader</item>
-        <item name="colorSecondary">?attr/grooveAccent</item>
-        <item name="colorSurface">?attr/grooveBg</item>
-        <item name="colorOnSurface">?attr/grooveTextPrimary</item>
-        <item name="android:windowBackground">?attr/grooveBg</item>
-        <item name="android:statusBarColor">?attr/grooveHeader</item>
-        <item name="android:navigationBarColor">?attr/grooveBg</item>
+    <style name="Theme.Dolce" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="dolceBg">#101010</item>
+        <item name="dolceHeader">#171717</item>
+        <item name="dolceToolbar">#2B2B2B</item>
+        <item name="dolceTextPrimary">#FFFFFFFF</item>
+        <item name="dolceTextSecondary">#99FFFFFF</item>
+        <item name="dolceIcon">#FFFFFFFF</item>
+        <item name="dolceAccent">#0078D7</item>
+        <item name="dolceMiniPlayer">#F2045BA4</item>
+        <item name="dolceRipple">#1AFFFFFF</item>
+        <item name="dolceSelectionBg">#330078D7</item>
+        <item name="dolceScanButton">#1E88E5</item>
+        <item name="dolceFontLight">@font/roboto_light</item>
+        <item name="dolceFontRegular">@font/roboto_regular</item>
+        <item name="dolceFontMedium">@font/roboto_medium</item>
+        <item name="dolceFontTitle">@font/roboto_light</item>
+        <item name="colorPrimary">?attr/dolceAccent</item>
+        <item name="colorPrimaryVariant">?attr/dolceHeader</item>
+        <item name="colorSecondary">?attr/dolceAccent</item>
+        <item name="colorSurface">?attr/dolceBg</item>
+        <item name="colorOnSurface">?attr/dolceTextPrimary</item>
+        <item name="android:windowBackground">?attr/dolceBg</item>
+        <item name="android:statusBarColor">?attr/dolceHeader</item>
+        <item name="android:navigationBarColor">?attr/dolceBg</item>
         <item name="android:windowLightStatusBar">@bool/light_bars</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/light_bars</item>
-        <item name="android:fontFamily">?attr/grooveFontRegular</item>
+        <item name="android:fontFamily">?attr/dolceFontRegular</item>
     </style>
 </resources>

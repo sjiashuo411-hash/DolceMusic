@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="?attr/grooveBg">
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="?attr/dolceBg">
     <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="64dp"
-        android:background="?attr/grooveHeader" app:title="@string/settings" app:navigationIcon="@drawable/ic_back" app:navigationIconTint="?attr/grooveIcon"
-        app:titleTextColor="?attr/grooveTextPrimary" app:titleTextAppearance="@style/ToolbarTitle" />
+        android:background="?attr/dolceHeader" app:title="@string/settings" app:navigationIcon="@drawable/ic_back" app:navigationIconTint="?attr/dolceIcon"
+        app:titleTextColor="?attr/dolceTextPrimary" app:titleTextAppearance="@style/ToolbarTitle" />
     <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
 
@@ -12,19 +12,19 @@
             <LinearLayout android:id="@+id/rowLanguage" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
                 android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/language" android:textSize="16sp" android:textColor="?attr/grooveTextPrimary" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/language" android:textSize="16sp" android:textColor="?attr/dolceTextPrimary" />
                     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/language_desc"
-                        android:textSize="13sp" android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" />
+                        android:textSize="13sp" android:textColor="?attr/dolceTextSecondary" android:fontFamily="?attr/dolceFontLight" />
                 </LinearLayout>
                 <TextView android:id="@+id/languageValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="14sp" android:textColor="?attr/grooveTextSecondary" />
+                    android:textSize="14sp" android:textColor="?attr/dolceTextSecondary" />
             </LinearLayout>
 
             <LinearLayout android:id="@+id/rowScan" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
                 android:orientation="vertical" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/scan_music" android:textSize="16sp" android:textColor="?attr/grooveTextPrimary" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/scan_music" android:textSize="16sp" android:textColor="?attr/dolceTextPrimary" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/scan_desc"
-                    android:textSize="13sp" android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" />
+                    android:textSize="13sp" android:textColor="?attr/dolceTextSecondary" android:fontFamily="?attr/dolceFontLight" />
             </LinearLayout>
 
             <TextView style="@style/SectionTitle" android:tag="font_bold" android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -32,12 +32,12 @@
             <LinearLayout android:id="@+id/rowTheme" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
                 android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/theme_select" android:textSize="16sp" android:textColor="?attr/grooveTextPrimary" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/theme_select" android:textSize="16sp" android:textColor="?attr/dolceTextPrimary" />
                     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/theme_select_desc"
-                        android:textSize="13sp" android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" />
+                        android:textSize="13sp" android:textColor="?attr/dolceTextSecondary" android:fontFamily="?attr/dolceFontLight" />
                 </LinearLayout>
                 <TextView android:id="@+id/themeValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="14sp" android:textColor="?attr/grooveTextSecondary" />
+                    android:textSize="14sp" android:textColor="?attr/dolceTextSecondary" />
             </LinearLayout>
 
             <TextView style="@style/SectionTitle" android:tag="font_bold" android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -45,9 +45,9 @@
             <LinearLayout android:id="@+id/rowSnow" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
                 android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/plugin_snow" android:textSize="16sp" android:textColor="?attr/grooveTextPrimary" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/plugin_snow" android:textSize="16sp" android:textColor="?attr/dolceTextPrimary" />
                     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/plugin_snow_desc"
-                        android:textSize="13sp" android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" />
+                        android:textSize="13sp" android:textColor="?attr/dolceTextSecondary" android:fontFamily="?attr/dolceFontLight" />
                 </LinearLayout>
                 <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchSnow" android:layout_width="wrap_content" android:layout_height="wrap_content" />
             </LinearLayout>
@@ -55,9 +55,9 @@
             <LinearLayout android:id="@+id/rowLyrics" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
                 android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/plugin_lyrics" android:textSize="16sp" android:textColor="?attr/grooveTextPrimary" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/plugin_lyrics" android:textSize="16sp" android:textColor="?attr/dolceTextPrimary" />
                     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/plugin_lyrics_desc"
-                        android:textSize="13sp" android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" />
+                        android:textSize="13sp" android:textColor="?attr/dolceTextSecondary" android:fontFamily="?attr/dolceFontLight" />
                 </LinearLayout>
                 <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchLyrics" android:layout_width="wrap_content" android:layout_height="wrap_content" />
             </LinearLayout>
@@ -65,26 +65,26 @@
             <LinearLayout android:id="@+id/rowVisualizer" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
                 android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/visualizer" android:textSize="16sp" android:textColor="?attr/grooveTextPrimary" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/visualizer" android:textSize="16sp" android:textColor="?attr/dolceTextPrimary" />
                     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/visualizer_desc"
-                        android:textSize="13sp" android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" />
+                        android:textSize="13sp" android:textColor="?attr/dolceTextSecondary" android:fontFamily="?attr/dolceFontLight" />
                 </LinearLayout>
                 <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchVisualizer" android:layout_width="wrap_content" android:layout_height="wrap_content" />
             </LinearLayout>
 
             <LinearLayout android:id="@+id/rowBg" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
                 android:orientation="vertical" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/bg_title" android:textSize="16sp" android:textColor="?attr/grooveTextPrimary" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/bg_title" android:textSize="16sp" android:textColor="?attr/dolceTextPrimary" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/bg_title_desc"
-                    android:textSize="13sp" android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" />
+                    android:textSize="13sp" android:textColor="?attr/dolceTextSecondary" android:fontFamily="?attr/dolceFontLight" />
             </LinearLayout>
 
             <LinearLayout android:id="@+id/rowBgAlways" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
                 android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/bg_always" android:textSize="16sp" android:textColor="?attr/grooveTextPrimary" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/bg_always" android:textSize="16sp" android:textColor="?attr/dolceTextPrimary" />
                     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/bg_always_desc"
-                        android:textSize="13sp" android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" />
+                        android:textSize="13sp" android:textColor="?attr/dolceTextSecondary" android:fontFamily="?attr/dolceFontLight" />
                 </LinearLayout>
                 <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchBgAlways" android:layout_width="wrap_content" android:layout_height="wrap_content" />
             </LinearLayout>
@@ -92,9 +92,9 @@
             <LinearLayout android:id="@+id/rowBgBlur" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
                 android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/bg_blur" android:textSize="16sp" android:textColor="?attr/grooveTextPrimary" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/bg_blur" android:textSize="16sp" android:textColor="?attr/dolceTextPrimary" />
                     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/bg_blur_desc"
-                        android:textSize="13sp" android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" />
+                        android:textSize="13sp" android:textColor="?attr/dolceTextSecondary" android:fontFamily="?attr/dolceFontLight" />
                 </LinearLayout>
                 <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchBgBlur" android:layout_width="wrap_content" android:layout_height="wrap_content" />
             </LinearLayout>
@@ -104,32 +104,26 @@
                 android:paddingHorizontal="16dp" android:paddingTop="20dp" android:paddingBottom="8dp" android:text="@string/plugins" />
             <LinearLayout android:id="@+id/rowPlugins" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
                 android:orientation="vertical" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/plugins" android:textSize="16sp" android:textColor="?attr/grooveTextPrimary" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/plugins" android:textSize="16sp" android:textColor="?attr/dolceTextPrimary" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/plugins_desc"
-                    android:textSize="13sp" android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" />
+                    android:textSize="13sp" android:textColor="?attr/dolceTextSecondary" android:fontFamily="?attr/dolceFontLight" />
             </LinearLayout>
 
             <TextView style="@style/SectionTitle" android:tag="font_bold" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:paddingHorizontal="16dp" android:paddingTop="20dp" android:paddingBottom="8dp" android:text="@string/section_more" />
             <LinearLayout android:id="@+id/rowDonate" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
                 android:orientation="vertical" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/donate" android:textSize="16sp" android:textColor="?attr/grooveTextPrimary" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/donate" android:textSize="16sp" android:textColor="?attr/dolceTextPrimary" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/donate_row_desc"
-                    android:textSize="13sp" android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" />
+                    android:textSize="13sp" android:textColor="?attr/dolceTextSecondary" android:fontFamily="?attr/dolceFontLight" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/rowFeedback" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
-                android:orientation="vertical" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/feedback" android:textSize="16sp" android:textColor="?attr/grooveTextPrimary" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/feedback_row_desc"
-                    android:textSize="13sp" android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" />
-            </LinearLayout>
-
+            
             <LinearLayout android:id="@+id/rowAbout" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
                 android:orientation="vertical" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/about_player" android:textSize="16sp" android:textColor="?attr/grooveTextPrimary" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/about_player" android:textSize="16sp" android:textColor="?attr/dolceTextPrimary" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/about_player_desc"
-                    android:textSize="13sp" android:textColor="?attr/grooveTextSecondary" android:fontFamily="?attr/grooveFontLight" />
+                    android:textSize="13sp" android:textColor="?attr/dolceTextSecondary" android:fontFamily="?attr/dolceFontLight" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

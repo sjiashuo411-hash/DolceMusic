@@ -92,7 +92,7 @@
     <string name="about_player">プレーヤーについて</string>
     <string name="about_player_desc">バージョンと情報</string>
     <string name="version_fmt">バージョン %s</string>
-    <string name="about_desc">Groove Music の見た目のローカル音楽プレーヤーです。\nデバイス上の音楽のみを読み取ります。インターネットもログインも不要です。</string>
+    <string name="about_desc">Dolce Music はローカル音楽プレーヤーです。\nデバイス上の音楽のみを読み取ります。インターネットもログインも不要です。</string>
     <string name="about_social">ソーシャル</string>
     <string name="social_douyin">Douyin</string>
     <string name="social_douyin_desc">Douyin でフォロー</string>
@@ -146,18 +146,6 @@
     <string name="donate_save_qr">QRコードをギャラリーに保存</string>
     <string name="donate_saved">Pictures/Dolce Musicに保存しました</string>
     <string name="donate_save_failed">保存に失敗しました</string>
-    <string name="feedback">バグ報告</string>
-    <string name="feedback_row_desc">メールで作者に送信</string>
-    <string name="feedback_desc">問題を説明して送信をタップするとメールアプリが開きます。デバイス情報が自動で添付され、sjiashuo411@163.comに送信されます。</string>
-    <string name="feedback_hint">例:特定の曲で落ちる、歌詞が表示されない...</string>
-    <string name="feedback_device_info">添付されるデバイス情報</string>
-    <string name="feedback_send">メールで送信</string>
-    <string name="feedback_copy">報告内容をコピー</string>
-    <string name="feedback_copied">コピーしました。任意のメールやチャットに貼り付けて送信してください</string>
-    <string name="feedback_no_email_app">メールアプリが見つかりません。下の内容をコピーして手動で送信してください</string>
-    <string name="feedback_subject">Dolce Music バグ報告</string>
-    <string name="feedback_body_desc">問題の説明:</string>
-    <string name="feedback_body_empty">(未入力)</string>
     <string name="bg_always">常に背景を表示</string>
     <string name="bg_always_desc">オンにすると曲にカバーがあってもプレーヤーには選択した背景が常に表示されます</string>
     <string name="bg_blur">背景をぼかす</string>
@@ -184,4 +172,10 @@
     <string name="close">閉じる</string>
     <string name="scp_website">SCPサイト</string>
     <string name="eve_video">Eve.aic動画</string>
+    <string name="intro_page1_title">左右スワイプで曲を切り替え</string>
+    <string name="intro_page1_desc">下部プレーヤーバーの曲名部分をスワイプ:\n左で前の曲、右で次の曲</string>
+    <string name="intro_page1_bar">曲名をスワイプ</string>
+    <string name="intro_page2_title">純粋に音楽を聴くことに戻りましょう</string>
+    <string name="intro_next">次へ</string>
+    <string name="intro_enter">アプリに入る</string>
 </resources>

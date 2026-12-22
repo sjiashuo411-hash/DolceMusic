@@ -1,63 +1,63 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- 白色回忆(白天);夜黑风高在 values-night/themes.xml 覆盖同名主题,跟随系统由系统夜间状态决定走哪套 -->
-    <style name="Theme.Groove" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="grooveBg">#FFFFFF</item>
-        <item name="grooveHeader">#F2F2F2</item>
-        <item name="grooveToolbar">#E6E6E6</item>
-        <item name="grooveTextPrimary">#FF111111</item>
-        <item name="grooveTextSecondary">#99000000</item>
-        <item name="grooveIcon">#FF111111</item>
-        <item name="grooveAccent">#0078D7</item>
-        <item name="grooveMiniPlayer">#F2045BA4</item>
-        <item name="grooveRipple">#1A000000</item>
-        <item name="grooveSelectionBg">#1F0078D7</item>
-        <item name="grooveScanButton">#1E88E5</item>
-        <item name="grooveFontLight">@font/roboto_light</item>
-        <item name="grooveFontRegular">@font/roboto_regular</item>
-        <item name="grooveFontMedium">@font/roboto_medium</item>
-        <item name="grooveFontTitle">@font/roboto_light</item>
-        <item name="colorPrimary">?attr/grooveAccent</item>
-        <item name="colorPrimaryVariant">?attr/grooveHeader</item>
-        <item name="colorSecondary">?attr/grooveAccent</item>
-        <item name="colorSurface">?attr/grooveBg</item>
-        <item name="colorOnSurface">?attr/grooveTextPrimary</item>
-        <item name="android:windowBackground">?attr/grooveBg</item>
-        <item name="android:statusBarColor">?attr/grooveHeader</item>
-        <item name="android:navigationBarColor">?attr/grooveBg</item>
+    <style name="Theme.Dolce" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="dolceBg">#FFFFFF</item>
+        <item name="dolceHeader">#F2F2F2</item>
+        <item name="dolceToolbar">#E6E6E6</item>
+        <item name="dolceTextPrimary">#FF111111</item>
+        <item name="dolceTextSecondary">#99000000</item>
+        <item name="dolceIcon">#FF111111</item>
+        <item name="dolceAccent">#0078D7</item>
+        <item name="dolceMiniPlayer">#F2045BA4</item>
+        <item name="dolceRipple">#1A000000</item>
+        <item name="dolceSelectionBg">#1F0078D7</item>
+        <item name="dolceScanButton">#1E88E5</item>
+        <item name="dolceFontLight">@font/roboto_light</item>
+        <item name="dolceFontRegular">@font/roboto_regular</item>
+        <item name="dolceFontMedium">@font/roboto_medium</item>
+        <item name="dolceFontTitle">@font/roboto_light</item>
+        <item name="colorPrimary">?attr/dolceAccent</item>
+        <item name="colorPrimaryVariant">?attr/dolceHeader</item>
+        <item name="colorSecondary">?attr/dolceAccent</item>
+        <item name="colorSurface">?attr/dolceBg</item>
+        <item name="colorOnSurface">?attr/dolceTextPrimary</item>
+        <item name="android:windowBackground">?attr/dolceBg</item>
+        <item name="android:statusBarColor">?attr/dolceHeader</item>
+        <item name="android:navigationBarColor">?attr/dolceBg</item>
         <item name="android:windowLightStatusBar">@bool/light_bars</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/light_bars</item>
-        <item name="android:fontFamily">?attr/grooveFontRegular</item>
+        <item name="android:fontFamily">?attr/dolceFontRegular</item>
     </style>
     <!-- 红粉青蛾:粉底 #F5C2CB,底部音乐栏用图2按钮的玫粉 #E456A0,字体用插件下载的 Mochi Mono(标题粗体,其他细体),没下载插件时没有这个主题选项 -->
-    <style name="Theme.Groove.Pink" parent="Theme.Groove">
-        <item name="grooveBg">#F5C2CB</item>
-        <item name="grooveHeader">#F5C2CB</item>
-        <item name="grooveToolbar">#EFA9B8</item>
-        <item name="grooveTextPrimary">#FF33272A</item>
-        <item name="grooveTextSecondary">#99574143</item>
-        <item name="grooveIcon">#FF33272A</item>
-        <item name="grooveAccent">#E456A0</item>
-        <item name="grooveMiniPlayer">#F2E456A0</item>
-        <item name="grooveRipple">#1AE456A0</item>
-        <item name="grooveSelectionBg">#33E456A0</item>
-        <item name="grooveScanButton">#E456A0</item>
-        <item name="grooveFontLight">@font/roboto_light</item>
-        <item name="grooveFontRegular">@font/roboto_regular</item>
-        <item name="grooveFontMedium">@font/roboto_medium</item>
-        <item name="grooveFontTitle">@font/roboto_medium</item>
+    <style name="Theme.Dolce.Pink" parent="Theme.Dolce">
+        <item name="dolceBg">#F5C2CB</item>
+        <item name="dolceHeader">#F5C2CB</item>
+        <item name="dolceToolbar">#EFA9B8</item>
+        <item name="dolceTextPrimary">#FF33272A</item>
+        <item name="dolceTextSecondary">#99574143</item>
+        <item name="dolceIcon">#FF33272A</item>
+        <item name="dolceAccent">#E456A0</item>
+        <item name="dolceMiniPlayer">#F2E456A0</item>
+        <item name="dolceRipple">#1AE456A0</item>
+        <item name="dolceSelectionBg">#33E456A0</item>
+        <item name="dolceScanButton">#E456A0</item>
+        <item name="dolceFontLight">@font/roboto_light</item>
+        <item name="dolceFontRegular">@font/roboto_regular</item>
+        <item name="dolceFontMedium">@font/roboto_medium</item>
+        <item name="dolceFontTitle">@font/roboto_medium</item>
     </style>
     <style name="TabText" parent="TextAppearance.Design.Tab">
-        <item name="android:fontFamily">?attr/grooveFontMedium</item>
+        <item name="android:fontFamily">?attr/dolceFontMedium</item>
         <item name="android:textSize">14sp</item>
         <item name="textAllCaps">false</item>
     </style>
     <style name="ToolbarTitle" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
-        <item name="android:fontFamily">?attr/grooveFontTitle</item>
+        <item name="android:fontFamily">?attr/dolceFontTitle</item>
         <item name="android:textSize">22sp</item>
     </style>
     <style name="SectionTitle">
-        <item name="android:textColor">?attr/grooveAccent</item>
+        <item name="android:textColor">?attr/dolceAccent</item>
         <item name="android:textSize">13sp</item>
-        <item name="android:fontFamily">?attr/grooveFontMedium</item>
+        <item name="android:fontFamily">?attr/dolceFontMedium</item>
     </style>
 </resources>

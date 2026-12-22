@@ -92,7 +92,7 @@
     <string name="about_player">플레이어 정보</string>
     <string name="about_player_desc">버전 및 정보</string>
     <string name="version_fmt">버전 %s</string>
-    <string name="about_desc">Groove Music의 모습을 닮은 로컬 음악 플레이어입니다.\n기기의 음악만 읽습니다. 인터넷도, 로그인도 필요 없습니다.</string>
+    <string name="about_desc">Dolce Music은 로컬 음악 플레이어입니다.\n기기의 음악만 읽습니다. 인터넷도, 로그인도 필요 없습니다.</string>
     <string name="about_social">소셜</string>
     <string name="social_douyin">Douyin</string>
     <string name="social_douyin_desc">Douyin에서 팔로우하세요</string>
@@ -146,18 +146,6 @@
     <string name="donate_save_qr">QR 코드를 갤러리에 저장</string>
     <string name="donate_saved">Pictures/Dolce Music에 저장됨</string>
     <string name="donate_save_failed">저장 실패</string>
-    <string name="feedback">버그 신고</string>
-    <string name="feedback_row_desc">이메일로 개발자에게 보내기</string>
-    <string name="feedback_desc">문제를 설명하고 보내기를 누르면 메일 앱이 열립니다. 기기 정보가 자동으로 첨부되어 sjiashuo411@163.com으로 전송됩니다.</string>
-    <string name="feedback_hint">예: 특정 곡 재생 시 종료됨, 가사가 표시되지 않음...</string>
-    <string name="feedback_device_info">첨부될 기기 정보</string>
-    <string name="feedback_send">이메일로 보내기</string>
-    <string name="feedback_copy">신고 내용 복사</string>
-    <string name="feedback_copied">복사됨. 아무 메일이나 채팅에 붙여넣어 보내세요</string>
-    <string name="feedback_no_email_app">메일 앱을 찾을 수 없습니다. 아래 내용을 복사해 직접 보내세요</string>
-    <string name="feedback_subject">Dolce Music 버그 신고</string>
-    <string name="feedback_body_desc">문제 설명:</string>
-    <string name="feedback_body_empty">(미입력)</string>
     <string name="bg_always">항상 배경 표시</string>
     <string name="bg_always_desc">켜면 곡에 커버가 있어도 플레이어에 선택한 배경이 항상 표시됩니다</string>
     <string name="bg_blur">배경 흐리게</string>
@@ -184,4 +172,10 @@
     <string name="close">닫기</string>
     <string name="scp_website">SCP 웹사이트</string>
     <string name="eve_video">Eve.aic 동영상</string>
+    <string name="intro_page1_title">좌우로 밀어 곡 전환</string>
+    <string name="intro_page1_desc">하단 재생 바의 곡 제목 부분을 미세요:\n왼쪽은 이전 곡, 오른쪽은 다음 곡</string>
+    <string name="intro_page1_bar">제목을 밀어 전환</string>
+    <string name="intro_page2_title">순수하게 음악 듣기로 돌아가요</string>
+    <string name="intro_next">다음</string>
+    <string name="intro_enter">앱 들어가기</string>
 </resources>

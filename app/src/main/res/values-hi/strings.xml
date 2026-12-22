@@ -92,7 +92,7 @@
     <string name="about_player">प्लेयर के बारे में</string>
     <string name="about_player_desc">संस्करण और जानकारी</string>
     <string name="version_fmt">संस्करण %s</string>
-    <string name="about_desc">Groove Music जैसी दिखने वाला स्थानीय संगीत प्लेयर।\nयह केवल आपके डिवाइस का संगीत पढ़ता है। इंटरनेट नहीं, साइन-इन नहीं।</string>
+    <string name="about_desc">Dolce Music एक स्थानीय संगीत प्लेयर है।\nयह केवल आपके डिवाइस का संगीत पढ़ता है। इंटरनेट नहीं, साइन-इन नहीं।</string>
     <string name="about_social">सोशल</string>
     <string name="social_douyin">Douyin</string>
     <string name="social_douyin_desc">Douyin पर मुझे फ़ॉलो करें</string>
@@ -146,18 +146,6 @@
     <string name="donate_save_qr">QR कोड गैलरी में सहेजें</string>
     <string name="donate_saved">Pictures/Dolce Music में सहेजा गया</string>
     <string name="donate_save_failed">सहेजना विफल रहा</string>
-    <string name="feedback">बग रिपोर्ट करें</string>
-    <string name="feedback_row_desc">ईमेल से लेखक को भेजें</string>
-    <string name="feedback_desc">समस्या बताएँ और भेजें दबाएँ, ईमेल ऐप खुलेगा। डिवाइस जानकारी अपने आप जुड़कर sjiashuo411@163.com पर भेजी जाएगी।</string>
-    <string name="feedback_hint">उदाहरण: किसी गाने पर ऐप बंद हो जाता है, बोल नहीं दिखते...</string>
-    <string name="feedback_device_info">जोड़ी जाने वाली डिवाइस जानकारी</string>
-    <string name="feedback_send">ईमेल से भेजें</string>
-    <string name="feedback_copy">रिपोर्ट टेक्स्ट कॉपी करें</string>
-    <string name="feedback_copied">कॉपी हो गया। किसी भी ईमेल या चैट में चिपकाकर भेजें</string>
-    <string name="feedback_no_email_app">कोई ईमेल ऐप नहीं मिला। नीचे का टेक्स्ट कॉपी करके खुद भेजें</string>
-    <string name="feedback_subject">Dolce Music बग रिपोर्ट</string>
-    <string name="feedback_body_desc">समस्या का विवरण:</string>
-    <string name="feedback_body_empty">(नहीं भरा गया)</string>
     <string name="bg_always">हमेशा पृष्ठभूमि दिखाएँ</string>
     <string name="bg_always_desc">चालू होने पर गाने का कवर होने पर भी प्लेयर में चुनी हुई पृष्ठभूमि ही दिखेगी</string>
     <string name="bg_blur">पृष्ठभूमि धुंधली करें</string>
@@ -184,4 +172,10 @@
     <string name="close">बंद करें</string>
     <string name="scp_website">SCP वेबसाइट</string>
     <string name="eve_video">Eve.aic वीडियो</string>
+    <string name="intro_page1_title">बाएँ-दाएँ स्वाइप करके गाना बदलें</string>
+    <string name="intro_page1_desc">नीचे के प्लेयर बार में गाने के नाम पर स्वाइप करें:\nबाएँ पिछला, दाएँ अगला</string>
+    <string name="intro_page1_bar">नाम पर स्वाइप करें</string>
+    <string name="intro_page2_title">आइए शुद्ध संगीत सुनने की ओर लौटें</string>
+    <string name="intro_next">अगला</string>
+    <string name="intro_enter">ऐप में जाएँ</string>
 </resources>

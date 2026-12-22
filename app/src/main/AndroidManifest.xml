@@ -8,13 +8,14 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- 读取与歌曲同文件夹的 .lrc 歌词文件(设置里打开歌词开关时引导授权) -->
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
-    <application android:name=".GrooveApp" android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:theme="@style/Theme.Groove" android:allowBackup="true" android:localeConfig="@xml/locales_config">
+    <application android:name=".DolceApp" android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:theme="@style/Theme.Dolce" android:allowBackup="true" android:localeConfig="@xml/locales_config">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".IntroActivity" />
         <activity android:name=".SongListActivity" />
         <activity android:name=".SearchActivity" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".EqualizerActivity" />
@@ -24,21 +25,20 @@
         <activity android:name=".ScanSettingsActivity" />
         <activity android:name=".AboutActivity" />
         <activity android:name=".DonateActivity" />
-        <activity android:name=".FeedbackActivity" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".BackgroundActivity" />
         <activity android:name=".NowPlayingActivity" android:launchMode="singleTop" />
         <service android:name=".PlaybackService" android:exported="true" android:foregroundServiceType="mediaPlayback">
             <intent-filter><action android:name="androidx.media3.session.MediaSessionService" /></intent-filter>
         </service>
         <!-- 2x2 桌面小组件 -->
-        <receiver android:name=".GrooveWidgetProvider" android:exported="false" android:label="@string/app_name">
+        <receiver android:name=".DolceWidgetProvider" android:exported="false" android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="app.groove.local.WIDGET_PLAY" />
-                <action android:name="app.groove.local.WIDGET_NEXT" />
-                <action android:name="app.groove.local.WIDGET_PREV" />
+                <action android:name="com.sjiashuo.dolcemusic.WIDGET_PLAY" />
+                <action android:name="com.sjiashuo.dolcemusic.WIDGET_NEXT" />
+                <action android:name="com.sjiashuo.dolcemusic.WIDGET_PREV" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/groove_widget_info" />
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/dolce_widget_info" />
         </receiver>
         <!-- AppCompat per-app language:保存所选语言,下次启动自动生效 -->
         <service android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

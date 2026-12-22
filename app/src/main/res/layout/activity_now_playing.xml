@@ -8,7 +8,7 @@
             <ImageButton android:id="@+id/back" android:layout_width="56dp" android:layout_height="56dp" android:padding="16dp" android:src="@drawable/ic_back"
                 android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@null" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/now_playing" android:textColor="#FFFFFF"
-                android:textSize="18sp" android:tag="font_bold" android:fontFamily="?attr/grooveFontTitle" />
+                android:textSize="18sp" android:tag="font_bold" android:fontFamily="?attr/dolceFontTitle" />
         </LinearLayout>
         <!-- 中间占位区:歌词关掉时也占着空间,控制键始终在底部,不会往上移 -->
         <FrameLayout android:id="@+id/pagerArea" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
@@ -25,21 +25,21 @@
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end">
                     <TextView android:id="@+id/styleButton" android:layout_width="wrap_content" android:layout_height="wrap_content"
                         android:paddingHorizontal="16dp" android:paddingVertical="8dp" android:background="@drawable/bg_visualizer_style"
-                        android:textColor="#FFFFFF" android:textSize="14sp" android:tag="font_bold" android:fontFamily="?attr/grooveFontTitle" />
+                        android:textColor="#FFFFFF" android:textSize="14sp" android:tag="font_bold" android:fontFamily="?attr/dolceFontTitle" />
                 </LinearLayout>
-                <app.groove.local.AudioVisualizerView android:id="@+id/visualizerView" android:layout_width="match_parent"
+                <com.sjiashuo.dolcemusic.AudioVisualizerView android:id="@+id/visualizerView" android:layout_width="match_parent"
                     android:layout_height="0dp" android:layout_weight="1" />
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
                     android:gravity="center_horizontal" android:paddingBottom="18dp">
                     <TextView android:id="@+id/miniPrev" android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:gravity="center" android:singleLine="true" android:ellipsize="end"
-                        android:textColor="@color/white_40" android:textSize="13sp" android:fontFamily="?attr/grooveFontRegular" />
+                        android:textColor="@color/white_40" android:textSize="13sp" android:fontFamily="?attr/dolceFontRegular" />
                     <TextView android:id="@+id/miniCurrent" android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:layout_marginTop="6dp" android:gravity="center" android:maxLines="2" android:ellipsize="end"
-                        android:textColor="#FFFFFF" android:textSize="19sp" android:tag="font_bold" android:fontFamily="?attr/grooveFontTitle" />
+                        android:textColor="#FFFFFF" android:textSize="19sp" android:tag="font_bold" android:fontFamily="?attr/dolceFontTitle" />
                     <TextView android:id="@+id/miniNext" android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:layout_marginTop="6dp" android:gravity="center" android:singleLine="true" android:ellipsize="end"
-                        android:textColor="@color/white_40" android:textSize="13sp" android:fontFamily="?attr/grooveFontRegular" />
+                        android:textColor="@color/white_40" android:textSize="13sp" android:fontFamily="?attr/dolceFontRegular" />
                 </LinearLayout>
             </LinearLayout>
             <LinearLayout android:id="@+id/pageDots" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -50,12 +50,12 @@
             </LinearLayout>
         </FrameLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="24dp" android:paddingBottom="24dp">
-            <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="28sp" android:tag="font_bold" android:fontFamily="?attr/grooveFontTitle"
+            <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="28sp" android:tag="font_bold" android:fontFamily="?attr/dolceFontTitle"
                 android:textColor="#FFFFFF" android:maxLines="2" android:ellipsize="end" />
-            <TextView android:id="@+id/artist" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:fontFamily="?attr/grooveFontRegular"
+            <TextView android:id="@+id/artist" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:fontFamily="?attr/dolceFontRegular"
                 android:textColor="@color/white_60" android:singleLine="true" android:ellipsize="end" />
             <SeekBar android:id="@+id/seek" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp"
-                android:paddingHorizontal="0dp" android:progressTint="?attr/grooveAccent" android:thumbTint="?attr/grooveAccent" android:progressBackgroundTint="@color/white_40" />
+                android:paddingHorizontal="0dp" android:progressTint="?attr/dolceAccent" android:thumbTint="?attr/dolceAccent" android:progressBackgroundTint="@color/white_40" />
             <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
                 <TextView android:id="@+id/pos" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white_60" android:textSize="12sp" />
                 <TextView android:id="@+id/dur" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:textColor="@color/white_60" android:textSize="12sp" />
@@ -74,6 +74,6 @@
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
-    <app.groove.local.SnowView android:id="@+id/snow" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone"
+    <com.sjiashuo.dolcemusic.SnowView android:id="@+id/snow" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone"
         android:clickable="false" android:focusable="false" />
 </FrameLayout>

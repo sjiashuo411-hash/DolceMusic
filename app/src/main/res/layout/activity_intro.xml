@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="?attr/dolceBg"
+    android:paddingHorizontal="32dp" android:paddingTop="72dp" android:paddingBottom="48dp">
+
+    <LinearLayout android:id="@+id/introPage1" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical"
+        android:gravity="center_horizontal">
+        <ImageView android:layout_width="96dp" android:layout_height="96dp"
+            android:src="@mipmap/ic_launcher" android:contentDescription="@null" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="28dp" android:text="@string/intro_page1_title"
+            android:textSize="24sp" android:textStyle="bold" android:textColor="?attr/dolceTextPrimary"
+            android:gravity="center" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:text="@string/intro_page1_desc"
+            android:textSize="16sp" android:textColor="?attr/dolceTextSecondary"
+            android:gravity="center" android:lineSpacingMultiplier="1.4" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="64dp"
+            android:layout_marginTop="44dp" android:orientation="horizontal"
+            android:gravity="center_vertical" android:paddingHorizontal="16dp"
+            android:background="?attr/dolceMiniPlayer">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="←" android:textSize="22sp" android:textColor="?attr/dolceAccent" />
+            <TextView android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:gravity="center"
+                android:text="@string/intro_page1_bar" android:textSize="16sp"
+                android:textColor="?attr/dolceTextPrimary" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="→" android:textSize="22sp" android:textColor="?attr/dolceAccent" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/introPage2" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical"
+        android:gravity="center" android:visibility="gone">
+        <ImageView android:layout_width="120dp" android:layout_height="120dp"
+            android:src="@mipmap/ic_launcher" android:contentDescription="@null" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="32dp" android:text="@string/intro_page2_title"
+            android:textSize="26sp" android:textStyle="bold" android:textColor="?attr/dolceTextPrimary"
+            android:gravity="center" />
+    </LinearLayout>
+
+    <Button android:id="@+id/introNext" android:layout_width="match_parent"
+        android:layout_height="54dp" android:text="@string/intro_next"
+        android:textSize="17sp" android:textStyle="bold" android:textAllCaps="false" />
+</LinearLayout>

@@ -2,16 +2,16 @@
 <!-- 长按多选顶部操作栏:在 fragment_library / activity_song_list 里 include -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/selectionBar"
     android:layout_width="match_parent" android:layout_height="52dp" android:orientation="horizontal" android:gravity="center_vertical"
-    android:background="?attr/grooveHeader" android:paddingHorizontal="4dp" android:visibility="gone">
+    android:background="?attr/dolceHeader" android:paddingHorizontal="4dp" android:visibility="gone">
     <TextView android:id="@+id/selClose" android:layout_width="44dp" android:layout_height="match_parent" android:gravity="center"
-        android:text="✕" android:textSize="18sp" android:textColor="?attr/grooveTextPrimary" android:background="?attr/selectableItemBackgroundBorderless" />
+        android:text="✕" android:textSize="18sp" android:textColor="?attr/dolceTextPrimary" android:background="?attr/selectableItemBackgroundBorderless" />
     <TextView android:id="@+id/selCount" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-        android:textSize="15sp" android:textColor="?attr/grooveTextPrimary" android:singleLine="true" android:ellipsize="end" />
+        android:textSize="15sp" android:textColor="?attr/dolceTextPrimary" android:singleLine="true" android:ellipsize="end" />
     <TextView android:id="@+id/selAll" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center"
-        android:paddingHorizontal="10dp" android:text="@string/select_all" android:textSize="14sp" android:textColor="?attr/grooveAccent"
+        android:paddingHorizontal="10dp" android:text="@string/select_all" android:textSize="14sp" android:textColor="?attr/dolceAccent"
         android:background="?attr/selectableItemBackgroundBorderless" />
     <TextView android:id="@+id/selAdd" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center"
-        android:paddingHorizontal="10dp" android:text="@string/add_to_playlist" android:textSize="14sp" android:textColor="?attr/grooveAccent"
+        android:paddingHorizontal="10dp" android:text="@string/add_to_playlist" android:textSize="14sp" android:textColor="?attr/dolceAccent"
         android:background="?attr/selectableItemBackgroundBorderless" />
     <TextView android:id="@+id/selDelete" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center"
         android:paddingHorizontal="10dp" android:text="@string/delete" android:textSize="14sp" android:textColor="#E81123"

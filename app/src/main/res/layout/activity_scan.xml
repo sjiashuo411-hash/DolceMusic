@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="?attr/grooveBg">
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="?attr/dolceBg">
     <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="56dp"
-        android:background="?attr/grooveHeader" app:title="@string/scan_music" app:titleTextColor="?attr/grooveTextPrimary" app:navigationIconTint="?attr/grooveIcon"
+        android:background="?attr/dolceHeader" app:title="@string/scan_music" app:titleTextColor="?attr/dolceTextPrimary" app:navigationIconTint="?attr/dolceIcon"
         app:navigationIcon="@drawable/ic_back" app:menu="@menu/scan" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
         android:orientation="vertical" android:gravity="center" android:paddingHorizontal="32dp">
         <ImageView android:layout_width="120dp" android:layout_height="120dp" android:src="@drawable/ic_scan_target" android:contentDescription="@null" />
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp"
-            android:text="@string/scan_desc" android:textColor="?attr/grooveTextSecondary" android:textSize="15sp" android:fontFamily="?attr/grooveFontLight" />
+            android:text="@string/scan_desc" android:textColor="?attr/dolceTextSecondary" android:textSize="15sp" android:fontFamily="?attr/dolceFontLight" />
         <Button android:id="@+id/scanButton" android:layout_width="220dp" android:layout_height="48dp" android:layout_marginTop="28dp"
             android:text="@string/scan_now" android:textSize="16sp" android:textStyle="bold" android:textColor="#FFFFFF" android:background="@drawable/btn_blue_rounded" android:stateListAnimator="@null" />
         <TextView android:id="@+id/scanResult" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp"
-            android:textColor="?attr/grooveTextSecondary" android:textSize="15sp" android:visibility="gone" />
+            android:textColor="?attr/dolceTextSecondary" android:textSize="15sp" android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

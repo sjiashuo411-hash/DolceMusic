@@ -92,7 +92,7 @@
     <string name="about_player">About the player</string>
     <string name="about_player_desc">Version and info</string>
     <string name="version_fmt">Version %s</string>
-    <string name="about_desc">Dolce Music is a local music player with the look of Groove Music.\nIt only reads music on your device. No internet, no sign-in.</string>
+    <string name="about_desc">Dolce Music is a local music player.\nIt only reads music on your device. No internet, no sign-in.</string>
     <string name="about_social">Social</string>
     <string name="social_douyin">Douyin</string>
     <string name="social_douyin_desc">Follow me on Douyin</string>
@@ -146,18 +146,6 @@
     <string name="donate_save_qr">Save QR code to gallery</string>
     <string name="donate_saved">Saved to Pictures/Dolce Music</string>
     <string name="donate_save_failed">Save failed</string>
-    <string name="feedback">Report a bug</string>
-    <string name="feedback_row_desc">Send it to the author by email</string>
-    <string name="feedback_desc">Describe the problem and tap send to open your email app. Device info is attached automatically and sent to sjiashuo411@163.com.</string>
-    <string name="feedback_hint">For example: the app crashes on a song, lyrics do not show...</string>
-    <string name="feedback_device_info">Device info that will be attached</string>
-    <string name="feedback_send">Send by email</string>
-    <string name="feedback_copy">Copy feedback text</string>
-    <string name="feedback_copied">Copied. Paste it into any email or chat to send</string>
-    <string name="feedback_no_email_app">No email app found. Copy the text below and send it manually</string>
-    <string name="feedback_subject">Dolce Music bug report</string>
-    <string name="feedback_body_desc">Description:</string>
-    <string name="feedback_body_empty">(not filled in)</string>
     <string name="bg_always">Always show background</string>
     <string name="bg_always_desc">When on, the player always shows the selected background, even if the song has cover art</string>
     <string name="bg_blur">Blur background</string>
@@ -184,4 +172,10 @@
     <string name="close">Close</string>
     <string name="scp_website">SCP website</string>
     <string name="eve_video">Eve.aic video</string>
+    <string name="intro_page1_title">Swipe to switch songs</string>
+    <string name="intro_page1_desc">Swipe on the song title in the bottom player bar:\nswipe left for previous, right for next</string>
+    <string name="intro_page1_bar">Swipe title to switch</string>
+    <string name="intro_page2_title">Let us return to pure listening</string>
+    <string name="intro_next">Next</string>
+    <string name="intro_enter">Enter APP</string>
 </resources>

@@ -6,9 +6,9 @@
         <androidx.recyclerview.widget.RecyclerView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent" />
         <TextView android:id="@+id/empty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"
             android:gravity="center" android:padding="24dp"
-            android:text="@string/empty" android:textColor="?attr/grooveTextSecondary" android:textSize="16sp" android:fontFamily="?attr/grooveFontLight" android:visibility="gone" />
+            android:text="@string/empty" android:textColor="?attr/dolceTextSecondary" android:textSize="16sp" android:fontFamily="?attr/dolceFontLight" android:visibility="gone" />
         <Button android:id="@+id/createPlaylist" android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="20dp"
-            android:text="@string/playlist_create" android:backgroundTint="?attr/grooveAccent" android:textColor="#FFFFFF" android:visibility="gone" />
+            android:text="@string/playlist_create" android:backgroundTint="?attr/dolceAccent" android:textColor="#FFFFFF" android:visibility="gone" />
     </FrameLayout>
 </LinearLayout>

@@ -1,47 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="?attr/grooveBg">
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="?attr/dolceBg">
     <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="56dp"
-        android:background="?attr/grooveHeader" app:title="@string/scan_settings" app:titleTextColor="?attr/grooveTextPrimary" app:navigationIconTint="?attr/grooveIcon"
+        android:background="?attr/dolceHeader" app:title="@string/scan_settings" app:titleTextColor="?attr/dolceTextPrimary" app:navigationIconTint="?attr/dolceIcon"
         app:navigationIcon="@drawable/ic_back" />
     <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="16dp"
-                android:paddingTop="16dp" android:paddingBottom="8dp" android:text="@string/scan_filter" android:textColor="?attr/grooveTextSecondary" android:textSize="14sp" />
+                android:paddingTop="16dp" android:paddingBottom="8dp" android:text="@string/scan_filter" android:textColor="?attr/dolceTextSecondary" android:textSize="14sp" />
             <LinearLayout android:id="@+id/rowFilterShort" android:layout_width="match_parent" android:layout_height="64dp" android:gravity="center_vertical"
                 android:orientation="horizontal" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                    android:text="@string/scan_filter_short" android:textColor="?attr/grooveTextPrimary" android:textSize="16sp" />
+                    android:text="@string/scan_filter_short" android:textColor="?attr/dolceTextPrimary" android:textSize="16sp" />
                 <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchFilterShort" android:layout_width="wrap_content" android:layout_height="wrap_content" />
             </LinearLayout>
             <LinearLayout android:id="@+id/rowFilterSmall" android:layout_width="match_parent" android:layout_height="64dp" android:gravity="center_vertical"
                 android:orientation="horizontal" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                    android:text="@string/scan_filter_small" android:textColor="?attr/grooveTextPrimary" android:textSize="16sp" />
+                    android:text="@string/scan_filter_small" android:textColor="?attr/dolceTextPrimary" android:textSize="16sp" />
                 <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchFilterSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" />
             </LinearLayout>
             <LinearLayout android:id="@+id/rowExcluded" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="64dp"
                 android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingVertical="10dp">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/scan_excluded" android:textColor="?attr/grooveTextPrimary" android:textSize="16sp" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/scan_excluded" android:textColor="?attr/dolceTextPrimary" android:textSize="16sp" />
                     <TextView android:id="@+id/excludedSummary" android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:textColor="?attr/grooveTextSecondary" android:textSize="13sp" android:fontFamily="?attr/grooveFontLight" />
+                        android:textColor="?attr/dolceTextSecondary" android:textSize="13sp" android:fontFamily="?attr/dolceFontLight" />
                 </LinearLayout>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="?attr/grooveTextSecondary" android:textSize="22sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="?attr/dolceTextSecondary" android:textSize="22sp" />
             </LinearLayout>
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="16dp"
-                android:paddingTop="20dp" android:paddingBottom="8dp" android:text="@string/scan_custom" android:textColor="?attr/grooveTextSecondary" android:textSize="14sp" />
+                android:paddingTop="20dp" android:paddingBottom="8dp" android:text="@string/scan_custom" android:textColor="?attr/dolceTextSecondary" android:textSize="14sp" />
             <LinearLayout android:id="@+id/rowCustom" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="64dp"
                 android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingVertical="10dp">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/scan_custom_folder" android:textColor="?attr/grooveTextPrimary" android:textSize="16sp" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/scan_custom_folder" android:textColor="?attr/dolceTextPrimary" android:textSize="16sp" />
                     <TextView android:id="@+id/customSummary" android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:textColor="?attr/grooveTextSecondary" android:textSize="13sp" android:fontFamily="?attr/grooveFontLight" />
+                        android:textColor="?attr/dolceTextSecondary" android:textSize="13sp" android:fontFamily="?attr/dolceFontLight" />
                 </LinearLayout>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="?attr/grooveTextSecondary" android:textSize="22sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="?attr/dolceTextSecondary" android:textSize="22sp" />
             </LinearLayout>
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp"
-                android:text="@string/scan_folder_hint" android:textColor="?attr/grooveTextSecondary" android:textSize="13sp" android:fontFamily="?attr/grooveFontLight" />
+                android:text="@string/scan_folder_hint" android:textColor="?attr/dolceTextSecondary" android:textSize="13sp" android:fontFamily="?attr/dolceFontLight" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

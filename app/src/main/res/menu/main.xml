@@ -1,4 +1,4 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <item android:id="@+id/action_shuffle" android:title="@string/shuffle_all" android:icon="@drawable/ic_shuffle" app:iconTint="?attr/grooveIcon" app:showAsAction="always" />
-    <item android:id="@+id/action_more" android:title="@string/more" android:icon="@drawable/ic_more" app:iconTint="?attr/grooveIcon" app:showAsAction="always" />
+    <item android:id="@+id/action_shuffle" android:title="@string/shuffle_all" android:icon="@drawable/ic_shuffle" app:iconTint="?attr/dolceIcon" app:showAsAction="always" />
+    <item android:id="@+id/action_more" android:title="@string/more" android:icon="@drawable/ic_more" app:iconTint="?attr/dolceIcon" app:showAsAction="always" />
 </menu>

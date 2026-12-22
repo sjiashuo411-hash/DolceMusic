@@ -24,13 +24,10 @@ SOFTWARE.
 
 Third-party notices
 
-The MIT License above applies to the GrooveLocal source code written for
+The MIT License above applies to the Dolce Music source code written for
 this project. It does not grant any rights to third-party material included
 in or referenced by this repository, including but not limited to:
 
-- Visual design elements, icons, fonts, and other assets derived from or
-  inspired by Microsoft Groove Music. Groove Music and related marks and
-  assets belong to Microsoft Corporation.
 - The Roboto font family, licensed under the Apache License 2.0.
 - WeChat Pay and Alipay names, logos, and payment QR code images, which
   belong to their respective owners and are included only so users can
@@ -38,6 +35,6 @@ in or referenced by this repository, including but not limited to:
 - AndroidX, Media3, Material Components, and other libraries, which remain
   under their own licenses.
 
-If you redistribute GrooveLocal or a derivative work, you are responsible
+If you redistribute Dolce Music or a derivative work, you are responsible
 for making sure your use of any third-party material complies with the
 rights of its owners.
