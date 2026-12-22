@@ -54,8 +54,9 @@
                 android:textColor="#FFFFFF" android:maxLines="2" android:ellipsize="end" />
             <TextView android:id="@+id/artist" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:fontFamily="?attr/dolceFontRegular"
                 android:textColor="@color/white_60" android:singleLine="true" android:ellipsize="end" />
+            <!-- 左右各留 16dp:拖动圆点在 0:00 和结尾时不会被裁成半圆 -->
             <SeekBar android:id="@+id/seek" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp"
-                android:paddingHorizontal="0dp" android:progressTint="?attr/dolceAccent" android:thumbTint="?attr/dolceAccent" android:progressBackgroundTint="@color/white_40" />
+                android:paddingHorizontal="16dp" android:progressTint="?attr/dolceAccent" android:thumbTint="?attr/dolceAccent" android:progressBackgroundTint="@color/white_40" />
             <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
                 <TextView android:id="@+id/pos" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white_60" android:textSize="12sp" />
                 <TextView android:id="@+id/dur" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:textColor="@color/white_60" android:textSize="12sp" />
