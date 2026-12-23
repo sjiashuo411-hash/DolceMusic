@@ -158,6 +158,8 @@
     <string name="bg_always_desc">켜면 곡에 커버가 있어도 플레이어에 선택한 배경이 항상 표시됩니다</string>
     <string name="bg_blur">배경 흐리게</string>
     <string name="bg_blur_desc">켜면 플레이어 배경이 커버 색상으로 흐려지고 어두워지며, 가사는 커버 강조 색상으로 표시됩니다</string>
+    <string name="keep_screen_on">화면 켜짐 유지</string>
+    <string name="keep_screen_on_desc">음악을 들을 때 화면이 꺼지지 않습니다. 번인과 배터리 소모가 빨라질 수 있으니 주의하세요.</string>
     <string name="empty_nothing">비어 있어요 o(┬﹏┬)o</string>
     <string name="add_music">음악 추가</string>
     <string name="scan_music">음악 스캔</string>

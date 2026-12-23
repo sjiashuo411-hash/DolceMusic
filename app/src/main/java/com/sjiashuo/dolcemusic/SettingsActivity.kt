@@ -120,6 +120,10 @@ class SettingsActivity : BaseActivity() {
         b.switchBgBlur.isChecked = Prefs.isBgBlur(this)
         b.switchBgBlur.setOnCheckedChangeListener { _, on -> Prefs.setBgBlur(this, on) }
         b.rowBgBlur.setOnClickListener { b.switchBgBlur.toggle() }
+        // 高级:保持屏幕常亮(听歌时不熄屏,备注烧屏/耗电)
+        b.switchKeepScreenOn.isChecked = Prefs.isKeepScreenOn(this)
+        b.switchKeepScreenOn.setOnCheckedChangeListener { _, on -> Prefs.setKeepScreenOn(this, on) }
+        b.rowKeepScreenOn.setOnClickListener { b.switchKeepScreenOn.toggle() }
         b.rowScan.setOnClickListener { startActivity(Intent(this, ScanActivity::class.java)) }
         b.rowPlugins.setOnClickListener { startActivity(Intent(this, PluginActivity::class.java)) }
         b.rowDonate.setOnClickListener { startActivity(Intent(this, DonateActivity::class.java)) }

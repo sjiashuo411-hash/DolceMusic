@@ -10,6 +10,7 @@ import android.os.Looper
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
+import android.view.WindowManager
 import android.widget.ImageButton
 import android.widget.SeekBar
 import android.widget.TextView
@@ -111,6 +112,9 @@ class NowPlayingActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
+        // 保持屏幕常亮:设置里打开后,播放界面听歌时不熄屏
+        if (Prefs.isKeepScreenOn(this)) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         // 下雪插件:开关打开才显示,关闭则不生效
         b.snow.visibility = if (Prefs.isSnow(this)) View.VISIBLE else View.GONE
         refreshVisualizerPane()

@@ -22,15 +22,16 @@ class IntroActivity : BaseActivity() {
         b = ActivityIntroBinding.inflate(layoutInflater)
         setContentView(b.root)
         page = savedInstanceState?.getInt("intro_page", 0) ?: 0
-        showPage(page)
+        showPage(page, animate = true)
+        startArrowBounce()
         refreshThemeSelection()
         b.introThemeWhite.setOnClickListener { chooseTheme("white") }
         b.introThemeDark.setOnClickListener { chooseTheme("dark") }
         b.introThemeSystem.setOnClickListener { chooseTheme("system") }
         b.introNext.setOnClickListener {
             when (page) {
-                0 -> { page = 1; showPage(page) }
-                1 -> { page = 2; showPage(page) }
+                0 -> { page = 1; showPage(page, animate = true) }
+                1 -> { page = 2; showPage(page, animate = true) }
                 else -> {
                     Prefs.setIntroSeen(this)
                     startActivity(Intent(this, MainActivity::class.java))
@@ -45,12 +46,38 @@ class IntroActivity : BaseActivity() {
         outState.putInt("intro_page", page)
     }
 
-    private fun showPage(p: Int) {
-        b.introPage1.visibility = if (p == 0) View.VISIBLE else View.GONE
-        b.introPage2.visibility = if (p == 1) View.VISIBLE else View.GONE
-        b.introPage3.visibility = if (p == 2) View.VISIBLE else View.GONE
+    private fun showPage(p: Int, animate: Boolean = false) {
+        val pages = listOf(b.introPage1, b.introPage2, b.introPage3)
+        pages.forEachIndexed { i, v -> v.visibility = if (i == p) View.VISIBLE else View.GONE }
         b.introNext.contentDescription =
             getString(if (p == 2) R.string.intro_enter else R.string.intro_next)
+        if (animate) animatePageIn(pages[p])
+    }
+
+    /** 页面入场:整体淡入上滑,子控件依次错开出现 */
+    private fun animatePageIn(pageView: View) {
+        val group = pageView as? android.view.ViewGroup ?: return
+        for (i in 0 until group.childCount) {
+            val child = group.getChildAt(i)
+            child.alpha = 0f
+            child.translationY = 48f
+            child.animate().alpha(1f).translationY(0f)
+                .setStartDelay(i * 90L).setDuration(420)
+                .setInterpolator(android.view.animation.DecelerateInterpolator())
+                .start()
+        }
+    }
+
+    /** 圆形箭头按钮轻轻上下浮动,提示可以点 */
+    private fun startArrowBounce() {
+        b.introNext.animate().translationY(-10f).setDuration(650)
+            .setInterpolator(android.view.animation.AccelerateDecelerateInterpolator())
+            .withEndAction {
+                b.introNext.animate().translationY(0f).setDuration(650)
+                    .setInterpolator(android.view.animation.AccelerateDecelerateInterpolator())
+                    .withEndAction { if (!isFinishing) startArrowBounce() }
+                    .start()
+            }.start()
     }
 
     private fun chooseTheme(v: String) {

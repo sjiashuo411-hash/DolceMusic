@@ -158,6 +158,8 @@
     <string name="bg_always_desc">オンにすると曲にカバーがあってもプレーヤーには選択した背景が常に表示されます</string>
     <string name="bg_blur">背景をぼかす</string>
     <string name="bg_blur_desc">オンにするとプレーヤー背景がカバーの色でぼかされて暗くなり、歌詞はカバーのアクセント色で強調されます</string>
+    <string name="keep_screen_on">画面を常時オン</string>
+    <string name="keep_screen_on_desc">音楽を聴いている間、画面が消えません。焼き付きや電池消耗が早くなる場合があります。</string>
     <string name="empty_nothing">空っぽです o(┬﹏┬)o</string>
     <string name="add_music">音楽を追加</string>
     <string name="scan_music">音楽をスキャン</string>

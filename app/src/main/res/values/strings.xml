@@ -158,6 +158,8 @@
     <string name="bg_always_desc">打开后无论歌曲有没有封面,播放界面都显示所选背景图</string>
     <string name="bg_blur">背景图模糊</string>
     <string name="bg_blur_desc">打开后播放背景按封面颜色模糊压暗,歌词用封面主色突出显示</string>
+    <string name="keep_screen_on">保持屏幕常亮</string>
+    <string name="keep_screen_on_desc">听歌时屏幕不熄屏,请注意可能会造成烧屏、耗电快的问题</string>
     <string name="empty_nothing">空空如也 o(┬﹏┬)o</string>
     <string name="add_music">添加音乐</string>
     <string name="scan_music">扫描音乐</string>
