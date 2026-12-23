@@ -187,7 +187,7 @@ class SettingsActivity : BaseActivity() {
     }
 
     private fun refreshBatteryStatus() {
-        b.batteryStatus.text = getString(
+        findViewById<android.widget.TextView>(R.id.batteryStatus)?.text = getString(
             if (Battery.isIgnoring(this)) R.string.battery_done else R.string.battery_not_done
         )
     }
