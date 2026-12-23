@@ -160,6 +160,11 @@
     <string name="bg_blur_desc">打开后播放背景按封面颜色模糊压暗,歌词用封面主色突出显示</string>
     <string name="keep_screen_on">保持屏幕常亮</string>
     <string name="keep_screen_on_desc">听歌时屏幕不熄屏,请注意可能会造成烧屏、耗电快的问题</string>
+    <string name="battery_title">关闭电池优化</string>
+    <string name="battery_desc">为了听歌时不被系统杀后台,请把 Dolce Music 的电池限制设为「无限制」,或禁止系统杀后台</string>
+    <string name="battery_open">去设置</string>
+    <string name="battery_done">已关闭电池优化,后台播放更稳定</string>
+    <string name="battery_not_done">尚未关闭,可能会被系统杀后台</string>
     <string name="empty_nothing">空空如也 o(┬﹏┬)o</string>
     <string name="add_music">添加音乐</string>
     <string name="scan_music">扫描音乐</string>

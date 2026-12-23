@@ -160,6 +160,11 @@
     <string name="bg_blur_desc">When on, the player background is blurred and darkened from the cover colors, and lyrics are highlighted in the cover accent color</string>
     <string name="keep_screen_on">Keep screen on</string>
     <string name="keep_screen_on_desc">Keep the screen awake while listening. Note: this may cause screen burn-in and faster battery drain.</string>
+    <string name="battery_title">Turn off battery optimization</string>
+    <string name="battery_desc">To keep music playing in the background, set Dolce Music battery usage to Unrestricted, or stop the system from killing it in the background.</string>
+    <string name="battery_open">Open settings</string>
+    <string name="battery_done">Battery optimization is off. Background playback is more stable.</string>
+    <string name="battery_not_done">Not turned off yet. The system may kill background playback.</string>
     <string name="empty_nothing">Nothing here o(┬﹏┬)o</string>
     <string name="add_music">Add music</string>
     <string name="scan_music">Scan music</string>

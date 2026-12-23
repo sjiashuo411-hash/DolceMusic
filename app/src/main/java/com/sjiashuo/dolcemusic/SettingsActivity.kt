@@ -124,6 +124,9 @@ class SettingsActivity : BaseActivity() {
         b.switchKeepScreenOn.isChecked = Prefs.isKeepScreenOn(this)
         b.switchKeepScreenOn.setOnCheckedChangeListener { _, on -> Prefs.setKeepScreenOn(this, on) }
         b.rowKeepScreenOn.setOnClickListener { b.switchKeepScreenOn.toggle() }
+        // 高级:关闭电池优化(点击跳转系统应用限制,选无限制/禁止杀后台)
+        b.rowBattery.setOnClickListener { Battery.openSettings(this) }
+        refreshBatteryStatus()
         b.rowScan.setOnClickListener { startActivity(Intent(this, ScanActivity::class.java)) }
         b.rowPlugins.setOnClickListener { startActivity(Intent(this, PluginActivity::class.java)) }
         b.rowDonate.setOnClickListener { startActivity(Intent(this, DonateActivity::class.java)) }
@@ -172,6 +175,7 @@ class SettingsActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
+        refreshBatteryStatus()
         // 从插件页下载回来后,主题选择里要立刻出现红粉青蛾
         val v = findViewById<android.widget.TextView>(R.id.themeValue)
         v?.text = getString(when (Prefs.effectiveTheme(this)) {
@@ -180,5 +184,11 @@ class SettingsActivity : BaseActivity() {
             "pink" -> R.string.theme_pink
             else -> R.string.theme_dark
         })
+    }
+
+    private fun refreshBatteryStatus() {
+        b.batteryStatus.text = getString(
+            if (Battery.isIgnoring(this)) R.string.battery_done else R.string.battery_not_done
+        )
     }
 }

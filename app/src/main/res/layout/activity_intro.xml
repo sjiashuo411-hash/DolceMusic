@@ -64,7 +64,32 @@
             android:background="@drawable/intro_theme_option" />
     </LinearLayout>
 
-    <!-- 第 3 页:进入(LOGO 和字稍微抬高) -->
+    <!-- 第 3 页:关闭电池优化 -->
+    <LinearLayout android:id="@+id/introPageBattery" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical"
+        android:gravity="center_horizontal" android:visibility="gone">
+        <ImageView android:layout_width="96dp" android:layout_height="96dp"
+            android:src="@mipmap/ic_launcher" android:contentDescription="@null" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="28dp" android:text="@string/battery_title"
+            android:textSize="24sp" android:textStyle="bold" android:textColor="?attr/dolceTextPrimary"
+            android:gravity="center" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="@string/battery_desc"
+            android:textSize="15sp" android:textColor="?attr/dolceTextSecondary"
+            android:gravity="center" />
+        <Button android:id="@+id/introBatteryOpen" android:layout_width="match_parent"
+            android:layout_height="60dp" android:layout_marginTop="36dp"
+            android:text="@string/battery_open" android:textSize="18sp" android:textAllCaps="false"
+            android:textColor="?attr/dolceTextPrimary"
+            android:background="@drawable/intro_theme_option" />
+        <TextView android:id="@+id/introBatteryStatus" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="16dp"
+            android:textSize="14sp" android:textColor="?attr/dolceTextSecondary"
+            android:gravity="center" />
+    </LinearLayout>
+
+    <!-- 第 4 页:进入(LOGO 和字稍微抬高) -->
     <LinearLayout android:id="@+id/introPage3" android:layout_width="match_parent"
         android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical"
         android:gravity="center_horizontal" android:visibility="gone">

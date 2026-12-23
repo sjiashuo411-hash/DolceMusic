@@ -160,6 +160,11 @@
     <string name="bg_blur_desc">켜면 플레이어 배경이 커버 색상으로 흐려지고 어두워지며, 가사는 커버 강조 색상으로 표시됩니다</string>
     <string name="keep_screen_on">화면 켜짐 유지</string>
     <string name="keep_screen_on_desc">음악을 들을 때 화면이 꺼지지 않습니다. 번인과 배터리 소모가 빨라질 수 있으니 주의하세요.</string>
+    <string name="battery_title">배터리 최적화 끄기</string>
+    <string name="battery_desc">백그라운드에서 음악이 끊기지 않도록 Dolce Music 배터리 사용을 「제한 없음」으로 설정하거나 시스템이 백그라운드에서 종료하지 못하게 하세요.</string>
+    <string name="battery_open">설정 열기</string>
+    <string name="battery_done">배터리 최적화가 꺼져 있습니다. 백그라운드 재생이 더 안정적입니다.</string>
+    <string name="battery_not_done">아직 꺼지지 않았습니다. 시스템이 백그라운드 재생을 종료할 수 있습니다.</string>
     <string name="empty_nothing">비어 있어요 o(┬﹏┬)o</string>
     <string name="add_music">음악 추가</string>
     <string name="scan_music">음악 스캔</string>

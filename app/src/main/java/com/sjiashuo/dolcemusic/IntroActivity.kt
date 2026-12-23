@@ -6,10 +6,11 @@ import android.view.View
 import com.sjiashuo.dolcemusic.databinding.ActivityIntroBinding
 
 /**
- * 首次进入的简单介绍,共三页:
+ * 首次进入的简单介绍,共四页:
  * 第 1 页介绍:音乐播放栏左滑右滑切换歌曲;
  * 第 2 页主题:白色回忆 / 夜黑风高 / 跟随系统,点选立即生效;
- * 第 3 页进入:让我们回归纯粹的听歌吧。
+ * 第 3 页电池:关闭电池优化,跳转系统应用限制设置;
+ * 第 4 页进入:让我们回归纯粹的听歌吧。
  * 每页底部都是圆形箭头按钮,最后一页点它进入 APP 并标记已看过,之后永不再弹。
  * 按返回键直接退出应用,不标记。
  */
@@ -28,10 +29,13 @@ class IntroActivity : BaseActivity() {
         b.introThemeWhite.setOnClickListener { chooseTheme("white") }
         b.introThemeDark.setOnClickListener { chooseTheme("dark") }
         b.introThemeSystem.setOnClickListener { chooseTheme("system") }
+        b.introBatteryOpen.setOnClickListener { Battery.openSettings(this) }
+        refreshBatteryStatus()
         b.introNext.setOnClickListener {
             when (page) {
                 0 -> { page = 1; showPage(page, animate = true) }
                 1 -> { page = 2; showPage(page, animate = true) }
+                2 -> { page = 3; showPage(page, animate = true) }
                 else -> {
                     Prefs.setIntroSeen(this)
                     startActivity(Intent(this, MainActivity::class.java))
@@ -41,16 +45,27 @@ class IntroActivity : BaseActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        refreshBatteryStatus()
+    }
+
+    private fun refreshBatteryStatus() {
+        b.introBatteryStatus.text = getString(
+            if (Battery.isIgnoring(this)) R.string.battery_done else R.string.battery_not_done
+        )
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putInt("intro_page", page)
     }
 
     private fun showPage(p: Int, animate: Boolean = false) {
-        val pages = listOf(b.introPage1, b.introPage2, b.introPage3)
+        val pages = listOf(b.introPage1, b.introPage2, b.introPageBattery, b.introPage3)
         pages.forEachIndexed { i, v -> v.visibility = if (i == p) View.VISIBLE else View.GONE }
         b.introNext.contentDescription =
-            getString(if (p == 2) R.string.intro_enter else R.string.intro_next)
+            getString(if (p == 3) R.string.intro_enter else R.string.intro_next)
         if (animate) animatePageIn(pages[p])
     }
 

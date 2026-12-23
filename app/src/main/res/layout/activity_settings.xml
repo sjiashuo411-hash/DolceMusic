@@ -109,6 +109,13 @@
                 <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchKeepScreenOn" android:layout_width="wrap_content" android:layout_height="wrap_content" />
             </LinearLayout>
 
+            <LinearLayout android:id="@+id/rowBattery" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
+                android:orientation="vertical" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/battery_title" android:textSize="16sp" android:textColor="?attr/dolceTextPrimary" />
+                <TextView android:id="@+id/batteryStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp"
+                    android:textSize="13sp" android:textColor="?attr/dolceTextSecondary" android:fontFamily="?attr/dolceFontLight" />
+            </LinearLayout>
+
 
             <TextView style="@style/SectionTitle" android:tag="font_bold" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:paddingHorizontal="16dp" android:paddingTop="20dp" android:paddingBottom="8dp" android:text="@string/plugins" />
