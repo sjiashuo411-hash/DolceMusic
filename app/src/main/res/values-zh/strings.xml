@@ -182,6 +182,8 @@
     <string name="intro_page1_desc">在底部音乐播放栏的歌名区域滑动:\n左滑上一首,右滑下一首</string>
     <string name="intro_page1_bar">歌名区域滑动切歌</string>
     <string name="intro_page2_title">让我们回归纯粹的听歌吧</string>
+    <string name="intro_theme_title">选择主题</string>
+    <string name="intro_theme_desc">选一个你喜欢的样子,之后在设置里也能换</string>
     <string name="intro_next">下一步</string>
     <string name="intro_enter">进入 APP</string>
     <string name="uninstall_title">确定要卸载吗？</string>

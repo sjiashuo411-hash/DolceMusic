@@ -40,8 +40,8 @@ class MiniPlayerView(ctx: Context, attrs: AttributeSet?) : FrameLayout(ctx, attr
                     val dy = e.y - downY
                     val threshold = 48 * resources.displayMetrics.density
                     when {
-                        dx < -threshold && kotlin.math.abs(dx) > kotlin.math.abs(dy) -> player?.seekToPrevious()
-                        dx > threshold && kotlin.math.abs(dx) > kotlin.math.abs(dy) -> player?.seekToNext()
+                        dx < -threshold && kotlin.math.abs(dx) > kotlin.math.abs(dy) -> { player?.seekToPrevious(); player?.play() }
+                        dx > threshold && kotlin.math.abs(dx) > kotlin.math.abs(dy) -> { player?.seekToNext(); player?.play() }
                         kotlin.math.abs(dx) < 12 * resources.displayMetrics.density ->
                             context.startActivity(Intent(context, NowPlayingActivity::class.java))
                     }

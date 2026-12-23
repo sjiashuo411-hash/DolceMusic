@@ -182,6 +182,8 @@
     <string name="intro_page1_desc">Swipe on the song title in the bottom player bar:\nswipe left for previous, right for next</string>
     <string name="intro_page1_bar">Swipe title to switch</string>
     <string name="intro_page2_title">Let us return to pure listening</string>
+    <string name="intro_theme_title">Choose a theme</string>
+    <string name="intro_theme_desc">Pick the look you like. You can change it later in Settings.</string>
     <string name="intro_next">Next</string>
     <string name="intro_enter">Enter APP</string>
     <string name="uninstall_title">Uninstall Dolce Music?</string>

@@ -182,6 +182,8 @@
     <string name="intro_page1_desc">नीचे के प्लेयर बार में गाने के नाम पर स्वाइप करें:\nबाएँ पिछला, दाएँ अगला</string>
     <string name="intro_page1_bar">नाम पर स्वाइप करें</string>
     <string name="intro_page2_title">आइए शुद्ध संगीत सुनने की ओर लौटें</string>
+    <string name="intro_theme_title">थीम चुनें</string>
+    <string name="intro_theme_desc">अपनी पसंद का रूप चुनें। बाद में सेटिंग्स में बदल सकते हैं।</string>
     <string name="intro_next">अगला</string>
     <string name="intro_enter">ऐप में जाएँ</string>
     <string name="uninstall_title">क्या आप अनइंस्टॉल करना चाहते हैं?</string>

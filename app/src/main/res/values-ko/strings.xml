@@ -182,6 +182,8 @@
     <string name="intro_page1_desc">하단 재생 바의 곡 제목 부분을 미세요:\n왼쪽은 이전 곡, 오른쪽은 다음 곡</string>
     <string name="intro_page1_bar">제목을 밀어 전환</string>
     <string name="intro_page2_title">순수하게 음악 듣기로 돌아가요</string>
+    <string name="intro_theme_title">테마 선택</string>
+    <string name="intro_theme_desc">마음에 드는 모습을 고르세요. 나중에 설정에서 바꿀 수 있어요.</string>
     <string name="intro_next">다음</string>
     <string name="intro_enter">앱 들어가기</string>
     <string name="uninstall_title">정말 삭제하시겠습니까?</string>

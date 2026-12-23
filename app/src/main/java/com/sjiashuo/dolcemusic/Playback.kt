@@ -13,6 +13,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
+import androidx.media3.common.ForwardingPlayer
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
@@ -61,6 +62,14 @@ class PlaybackService : MediaSessionService() {
             .setWakeMode(C.WAKE_MODE_LOCAL)
             .build()
         EqEngine.attach(this, player.audioSessionId)
+        // 切歌后自动播放:无论暂停状态下点按键、滑动播放栏,还是通知栏/耳机切歌,
+        // seekToNext/seekToPrevious 都顺带 play(),不再切过去还停着
+        val wrapped = object : ForwardingPlayer(player) {
+            override fun seekToNext() { super.seekToNext(); play() }
+            override fun seekToNextMediaItem() { super.seekToNextMediaItem(); play() }
+            override fun seekToPrevious() { super.seekToPrevious(); play() }
+            override fun seekToPreviousMediaItem() { super.seekToPreviousMediaItem(); play() }
+        }
         player.addListener(object : Player.Listener {
             override fun onAudioSessionIdChanged(audioSessionId: Int) { EqEngine.attach(this@PlaybackService, audioSessionId) }
             override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
@@ -78,7 +87,7 @@ class PlaybackService : MediaSessionService() {
             }
         })
         val open = PendingIntent.getActivity(this, 0, Intent(this, NowPlayingActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-        session = MediaSession.Builder(this, player).setSessionActivity(open).setBitmapLoader(DolceBitmapLoader(this)).build()
+        session = MediaSession.Builder(this, wrapped).setSessionActivity(open).setBitmapLoader(DolceBitmapLoader(this)).build()
         handler.post(saveTick)
     }
 

@@ -69,8 +69,8 @@ class NowPlayingActivity : BaseActivity() {
         WindowCompat.getInsetsController(window, b.root).let { it.isAppearanceLightStatusBars = false; it.isAppearanceLightNavigationBars = false }
         b.back.setOnClickListener { finish() }
         b.play.setOnClickListener { player?.let { if (it.isPlaying) it.pause() else it.play() } }
-        b.prev.setOnClickListener { player?.seekToPrevious() }
-        b.next.setOnClickListener { player?.seekToNext() }
+        b.prev.setOnClickListener { player?.seekToPrevious(); player?.play() }
+        b.next.setOnClickListener { player?.seekToNext(); player?.play() }
         b.shuffle.setOnClickListener { player?.let { it.shuffleModeEnabled = !it.shuffleModeEnabled } }
         b.repeat.setOnClickListener {
             player?.let {

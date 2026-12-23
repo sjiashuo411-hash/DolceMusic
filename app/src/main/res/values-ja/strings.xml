@@ -182,6 +182,8 @@
     <string name="intro_page1_desc">下部プレーヤーバーの曲名部分をスワイプ:\n左で前の曲、右で次の曲</string>
     <string name="intro_page1_bar">曲名をスワイプ</string>
     <string name="intro_page2_title">純粋に音楽を聴くことに戻りましょう</string>
+    <string name="intro_theme_title">テーマを選択</string>
+    <string name="intro_theme_desc">好みの見た目を選んでください。あとで設定から変更できます。</string>
     <string name="intro_next">次へ</string>
     <string name="intro_enter">アプリに入る</string>
     <string name="uninstall_title">アンインストールしますか？</string>
