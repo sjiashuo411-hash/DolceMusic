@@ -78,7 +78,10 @@
     <string name="plugins_desc">Themes and extras, built in, no network needed</string>
     <string name="plugin_welcome">Welcome to Dolce Music Plugins</string>
     <string name="plugin_welcome_desc">New features and skins to try</string>
-    <string name="plugin_available">No plugins available yet, recommended skins below</string>
+    <string name="plugin_available">Themes by Dolce-chan below</string>
+    <string name="plugin_bili_name">Bilibili Cache Audio Extractor</string>
+    <string name="plugin_bili_desc">Extract Bilibili cached audio files via Root or Shizuku</string>
+    <string name="plugin_bili_button">Open GitHub</string>
     <string name="plugin_pink_desc">Pink theme with the Mochi Mono font, bold titles and regular text</string>
     <string name="download">Download</string>
     <string name="downloading">Installing %d%%</string>

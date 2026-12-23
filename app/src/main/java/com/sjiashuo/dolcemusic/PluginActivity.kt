@@ -1,5 +1,7 @@
 package com.sjiashuo.dolcemusic
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
 import com.sjiashuo.dolcemusic.databinding.ActivityPluginBinding
@@ -15,6 +17,14 @@ class PluginActivity : BaseActivity() {
         b = ActivityPluginBinding.inflate(layoutInflater); setContentView(b.root)
         b.toolbar.setNavigationOnClickListener { finish() }
         refresh()
+        // 哔哩缓存音频提取:按钮导向 GitHub 仓库
+        b.biliButton.setOnClickListener {
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/sjiashuo411-hash/biliCAE-")))
+            } catch (e: Exception) {
+                Toast.makeText(this, "https://github.com/sjiashuo411-hash/biliCAE-", Toast.LENGTH_LONG).show()
+            }
+        }
         b.downloadButton.setOnClickListener {
             if (downloading) return@setOnClickListener
             if (Plugins.isPinkInstalled(this)) {

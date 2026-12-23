@@ -78,7 +78,10 @@
     <string name="plugins_desc">主题等扩展功能，内置解压，不需要联网</string>
     <string name="plugin_welcome">欢迎使用 Dolce Music 插件</string>
     <string name="plugin_welcome_desc">新功能，新皮肤体验入口</string>
-    <string name="plugin_available">暂无可用插件，推荐以下皮肤</string>
+    <string name="plugin_available">以下是Dolce娘推出的主题</string>
+    <string name="plugin_bili_name">哔哩缓存音频提取</string>
+    <string name="plugin_bili_desc">通过 Root 或 Shizuku 提取哔哩哔哩缓存音频文件</string>
+    <string name="plugin_bili_button">前往 GitHub</string>
     <string name="plugin_pink_desc">粉色主题 + Mochi Mono 字体，标题粗体、其他细体</string>
     <string name="download">下载</string>
     <string name="downloading">解压中 %d%%</string>

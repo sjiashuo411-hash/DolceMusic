@@ -78,7 +78,10 @@
     <string name="plugins_desc">테마 등 확장 기능, 내장이라 네트워크 불필요</string>
     <string name="plugin_welcome">Dolce Music 플러그인에 오신 것을 환영합니다</string>
     <string name="plugin_welcome_desc">새 기능, 새 스킨 체험 입구</string>
-    <string name="plugin_available">아직 사용 가능한 플러그인이 없습니다, 아래 스킨을 추천합니다</string>
+    <string name="plugin_available">아래는 Dolce양이 만든 테마입니다</string>
+    <string name="plugin_bili_name">빌리빌리 캐시 오디오 추출</string>
+    <string name="plugin_bili_desc">Root 또는 Shizuku로 빌리빌리 캐시 오디오 파일 추출</string>
+    <string name="plugin_bili_button">GitHub 열기</string>
     <string name="plugin_pink_desc">핑크 테마와 Mochi Mono 글꼴, 제목은 굵게 나머지는 가늘게</string>
     <string name="download">다운로드</string>
     <string name="downloading">설치 중 %d%%</string>
