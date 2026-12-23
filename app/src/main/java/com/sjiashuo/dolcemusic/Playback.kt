@@ -203,8 +203,18 @@ object PlayerConnection {
             ?.split(",")?.mapNotNull { it.toLongOrNull() } ?: return@whenReady
         if (ids.isEmpty()) return@whenReady
         val byId = Library.songs.associateBy { it.id }
-        val songs = ids.mapNotNull { byId[it] }
-        if (songs.isEmpty()) return@whenReady
+        var songs = ids.mapNotNull { byId[it] }
+        if (songs.isEmpty()) {
+            // 外部打开的音频文件不在曲库里,按保存的 uri/标题恢复,底部播放条留下痕迹
+            val uri = sp.getString("last_uri", null)?.let { android.net.Uri.parse(it) }
+                ?: return@whenReady
+            songs = listOf(Song(
+                sp.getLong("last_song_id", -1L),
+                sp.getString("last_title", null) ?: "",
+                sp.getString("last_artist", null) ?: "",
+                "", sp.getLong("last_album_id", -1L), 0, uri
+            ))
+        }
         val savedId = sp.getLong("last_song_id", -1L)
         val found = songs.indexOfFirst { it.id == savedId }
         val index = if (found >= 0) found else sp.getInt("last_index", 0).coerceIn(songs.indices)

@@ -27,7 +27,7 @@ class MainActivity : BaseActivity() {
     override fun onCreate(s: Bundle?) {
         super.onCreate(s)
         // 首次进入先看简单介绍,看完点进入后永不再弹
-        if (!Prefs.isIntroSeen(this)) {
+        if (!Prefs.isIntroSeen(this) && !isExternalAudio(intent)) {
             startActivity(android.content.Intent(this, IntroActivity::class.java))
             finish()
             return
@@ -45,6 +45,7 @@ class MainActivity : BaseActivity() {
             }
             true
         }
+        handleExternalAudio(intent)
         b.grantButton.setOnClickListener { askAudio.launch(audioPerm) }
         b.addMusicButton.setOnClickListener { startActivity(android.content.Intent(this, ScanActivity::class.java)) }
         // 标签页只建一次,并且在读歌曲之前就建好。以前是后台读完歌曲才给
@@ -64,6 +65,43 @@ class MainActivity : BaseActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         showShortcutEasterEgg(intent)
+        handleExternalAudio(intent)
+    }
+
+    private fun isExternalAudio(intent: Intent?): Boolean =
+        intent?.action == Intent.ACTION_VIEW && intent.data != null
+
+    /** 其他应用里用 Dolce Music 打开音频:直接播放该文件并进播放界面,底部播放条留下痕迹 */
+    private fun handleExternalAudio(intent: Intent?) {
+        if (!isExternalAudio(intent)) return
+        val uri = intent!!.data ?: return
+        try {
+            contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        } catch (e: Exception) { /* 对方没给持久权限也能播这一次 */ }
+        Thread {
+            var title = ""
+            var artist = ""
+            try {
+                contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+                    if (c.moveToFirst()) title = c.getString(0) ?: ""
+                }
+            } catch (e: Exception) { }
+            try {
+                val mmr = android.media.MediaMetadataRetriever()
+                mmr.setDataSource(this, uri)
+                mmr.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_TITLE)
+                    ?.takeIf { it.isNotBlank() }?.let { title = it }
+                artist = mmr.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_ARTIST) ?: ""
+                mmr.release()
+            } catch (e: Exception) { }
+            if (title.isBlank()) title = uri.lastPathSegment ?: "Dolce Music"
+            title = title.substringBeforeLast('.').ifBlank { title }
+            val song = Song(-(uri.toString().hashCode().toLong()), title, artist, "", -1L, 0, uri)
+            runOnUiThread {
+                PlayerConnection.play(this, listOf(song), 0)
+                startActivity(Intent(this, NowPlayingActivity::class.java))
+            }
+        }.start()
     }
 
     // 长按图标快捷方式彩蛋:点进来先被吓一跳
