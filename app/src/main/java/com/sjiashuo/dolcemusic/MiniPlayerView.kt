@@ -20,9 +20,15 @@ class MiniPlayerView(ctx: Context, attrs: AttributeSet?) : FrameLayout(ctx, attr
     init {
         visibility = View.GONE
         b.miniProgress.max = 1000
-        b.root.setOnClickListener { context.startActivity(Intent(context, NowPlayingActivity::class.java)) }
+        b.root.setOnClickListener { openNowPlaying() }
         b.miniPlay.setOnClickListener { player?.let { if (it.isPlaying) it.pause() else it.play() } }
         setupSwipe()
+    }
+
+    /** 点底部音乐栏:播放页一镜到底向上展开 */
+    private fun openNowPlaying() {
+        context.startActivity(Intent(context, NowPlayingActivity::class.java))
+        (context as? android.app.Activity)?.overridePendingTransition(R.anim.np_enter, R.anim.np_hold)
     }
 
     /**
@@ -42,8 +48,7 @@ class MiniPlayerView(ctx: Context, attrs: AttributeSet?) : FrameLayout(ctx, attr
                     when {
                         dx < -threshold && kotlin.math.abs(dx) > kotlin.math.abs(dy) -> { player?.seekToPrevious(); player?.play() }
                         dx > threshold && kotlin.math.abs(dx) > kotlin.math.abs(dy) -> { player?.seekToNext(); player?.play() }
-                        kotlin.math.abs(dx) < 12 * resources.displayMetrics.density ->
-                            context.startActivity(Intent(context, NowPlayingActivity::class.java))
+                        kotlin.math.abs(dx) < 12 * resources.displayMetrics.density -> openNowPlaying()
                     }
                     true
                 }

@@ -61,6 +61,16 @@ class NowPlayingActivity : BaseActivity() {
     private var swipeInPager = false
     private var swipeHandled = false
 
+    /** 退出:向下滑回底部音乐栏位置 */
+    private fun closeWithSlide() {
+        finish()
+        @Suppress("DEPRECATION")
+        overridePendingTransition(R.anim.np_hold, R.anim.np_exit)
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() { closeWithSlide() }
+
     override fun onCreate(s: Bundle?) {
         super.onCreate(s)
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -68,7 +78,7 @@ class NowPlayingActivity : BaseActivity() {
         b = ActivityNowPlayingBinding.inflate(layoutInflater); setContentView(b.root)
         // 正在播放页始终是深色封面背景,状态栏/导航栏图标保持浅色(白天模式下也一样)
         WindowCompat.getInsetsController(window, b.root).let { it.isAppearanceLightStatusBars = false; it.isAppearanceLightNavigationBars = false }
-        b.back.setOnClickListener { finish() }
+        b.back.setOnClickListener { closeWithSlide() }
         b.play.setOnClickListener { player?.let { if (it.isPlaying) it.pause() else it.play() } }
         b.prev.setOnClickListener { player?.seekToPrevious(); player?.play() }
         b.next.setOnClickListener { player?.seekToNext(); player?.play() }

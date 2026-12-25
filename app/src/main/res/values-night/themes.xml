@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- 夜黑风高(夜间);蓝黑底色配 logo 的长春花蓝一端,跟随系统且系统为夜间时也走这套 -->
-    <style name="Theme.Dolce" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.Dolce" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="dolceBg">#0A0F1E</item>
         <item name="dolceHeader">#101830</item>
         <item name="dolceToolbar">#1C2A4D</item>

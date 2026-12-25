@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 一镜到底:退出播放页向下滑回底部音乐栏位置,带渐变 -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:anim/accelerate_interpolator">
+    <translate android:fromYDelta="0" android:toYDelta="100%p" android:duration="320" />
+    <alpha android:fromAlpha="1.0" android:toAlpha="0.35" android:duration="320" />
+</set>

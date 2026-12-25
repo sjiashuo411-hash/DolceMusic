@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- 白色回忆(白天);配色取自 logo:深蓝 #1A56D6(左下)、青蓝(中)、长春花蓝 #8EA4EF(右上),渐变方向与 logo 一致(左下→右上)。夜黑风高在 values-night/themes.xml 覆盖同名主题,跟随系统由系统夜间状态决定走哪套 -->
-    <style name="Theme.Dolce" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.Dolce" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="dolceBg">#FFFFFF</item>
         <item name="dolceHeader">#EEF3FE</item>
         <item name="dolceToolbar">#DFE9FD</item>
