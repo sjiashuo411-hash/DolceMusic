@@ -3,7 +3,7 @@ android {
     namespace = "com.sjiashuo.dolcemusic"
     compileSdk = 34
     defaultConfig {
-        applicationId = "com.sjiashuo.dolcemusic"; minSdk = 23; targetSdk = 34
+        applicationId = "com.sjiashuo.dolcemusic"; minSdk = 24; targetSdk = 34
         versionCode = 2; versionName = "1.1"
         // 只保留应用支持的五种语言,裁掉第三方库自带的其他语言资源,减小安装包
         resConfigs("zh", "en", "ko", "ja", "hi")

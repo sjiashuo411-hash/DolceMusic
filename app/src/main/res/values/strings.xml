@@ -70,6 +70,9 @@
     <string name="night_mode_desc">关闭后使用白天模式</string>
     <string name="theme_select">主题选择</string>
     <string name="theme_select_desc">选择适合自己的主题风格</string>
+    <string name="monet_title">莫奈取色</string>
+    <string name="monet_desc">根据手机壁纸颜色调整应用配色</string>
+    <string name="monet_unsupported">安卓版本太老,不支持莫奈取色(需安卓 12 及以上)</string>
     <string name="theme_white">白色回忆</string>
     <string name="theme_dark">夜黑风高</string>
     <string name="theme_system">跟随系统</string>

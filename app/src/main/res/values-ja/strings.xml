@@ -70,6 +70,9 @@
     <string name="night_mode_desc">オフにするとライトモードになります</string>
     <string name="theme_select">テーマ選択</string>
     <string name="theme_select_desc">自分に合ったテーマスタイルを選択</string>
+    <string name="monet_title">モネカラー</string>
+    <string name="monet_desc">壁紙の色に合わせてアプリの配色を調整</string>
+    <string name="monet_unsupported">Androidのバージョンが古いためモネカラーに対応していません(Android 12以上が必要)</string>
     <string name="theme_white">白色回忆</string>
     <string name="theme_dark">夜黑风高</string>
     <string name="theme_system">跟随系统</string>

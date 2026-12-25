@@ -40,6 +40,16 @@
                     android:textSize="14sp" android:textColor="?attr/dolceTextSecondary" />
             </LinearLayout>
 
+            <LinearLayout android:id="@+id/rowMonet" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
+                android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="?attr/selectableItemBackground">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/monet_title" android:textSize="16sp" android:textColor="?attr/dolceTextPrimary" />
+                    <TextView android:id="@+id/monetDesc" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/monet_desc"
+                        android:textSize="13sp" android:textColor="?attr/dolceTextSecondary" android:fontFamily="?attr/dolceFontLight" />
+                </LinearLayout>
+                <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchMonet" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+
             <TextView style="@style/SectionTitle" android:tag="font_bold" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:paddingHorizontal="16dp" android:paddingTop="20dp" android:paddingBottom="8dp" android:text="@string/section_plugins" />
             <LinearLayout android:id="@+id/rowSnow" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"

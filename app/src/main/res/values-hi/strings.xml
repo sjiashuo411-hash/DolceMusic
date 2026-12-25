@@ -70,6 +70,9 @@
     <string name="night_mode_desc">लाइट मोड के लिए बंद करें</string>
     <string name="theme_select">थीम चुनें</string>
     <string name="theme_select_desc">अपने लिए उपयुक्त थीम शैली चुनें</string>
+    <string name="monet_title">मोनेट रंग</string>
+    <string name="monet_desc">वॉलपेपर के रंग के अनुसार ऐप के रंग बदलें</string>
+    <string name="monet_unsupported">Android संस्करण पुराना है, मोनेट रंग समर्थित नहीं (Android 12+ चाहिए)</string>
     <string name="theme_white">白色回忆</string>
     <string name="theme_dark">夜黑风高</string>
     <string name="theme_system">跟随系统</string>

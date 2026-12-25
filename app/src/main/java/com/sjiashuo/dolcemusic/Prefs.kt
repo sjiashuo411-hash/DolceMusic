@@ -28,6 +28,11 @@ object Prefs {
         if (theme(c) == "pink" && !Plugins.isPinkInstalled(c)) "dark" else theme(c)
     fun isPink(c: Context) = effectiveTheme(c) == "pink"
 
+    /** 外观:莫奈取色(按手机壁纸颜色调整强调色/渐变,安卓12+才有系统取色) */
+    fun isMonet(c: Context) = sp(c).getBoolean("monet", false)
+    fun setMonet(c: Context, v: Boolean) { sp(c).edit().putBoolean("monet", v).apply() }
+    fun monetSupported() = android.os.Build.VERSION.SDK_INT >= 31
+
     /** 当前实际是不是深色(小组件配色用):跟随系统时看系统夜间状态 */
     fun isNight(c: Context): Boolean = when (effectiveTheme(c)) {
         "dark" -> true

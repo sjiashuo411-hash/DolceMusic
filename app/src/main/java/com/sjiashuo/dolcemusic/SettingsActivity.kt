@@ -76,6 +76,21 @@ class SettingsActivity : BaseActivity() {
                 }
                 .show().also { Fonts.applyDialog(it) }
         }
+        // 外观:莫奈取色(按壁纸颜色调整;安卓太老禁止开关)
+        if (Prefs.monetSupported()) {
+            b.switchMonet.isChecked = Prefs.isMonet(this)
+            b.switchMonet.setOnCheckedChangeListener { _, on ->
+                Prefs.setMonet(this, on)
+                DolceWidgetProvider.updateAll(this)
+                recreate()
+            }
+            b.rowMonet.setOnClickListener { b.switchMonet.toggle() }
+        } else {
+            b.switchMonet.isEnabled = false
+            b.switchMonet.isChecked = false
+            b.monetDesc.text = getString(R.string.monet_unsupported)
+            b.rowMonet.alpha = 0.45f
+        }
         // 高级:下雪效果 / 换背景
         b.switchSnow.isChecked = Prefs.isSnow(this)
         b.switchSnow.setOnCheckedChangeListener { _, on -> Prefs.setSnow(this, on) }

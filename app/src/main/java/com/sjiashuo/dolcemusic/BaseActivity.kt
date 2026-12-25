@@ -21,8 +21,11 @@ open class BaseActivity : AppCompatActivity() {
     private var fontListenerAdded = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        appliedTheme = Prefs.effectiveTheme(this)
+        appliedTheme = Prefs.effectiveTheme(this) + "|" + Prefs.isMonet(this)
         if (Prefs.isPink(this)) setTheme(R.style.Theme_Dolce_Pink)
+        // 莫奈取色:安卓12+按壁纸颜色套系统动态色覆盖强调色和渐变
+        if (Prefs.isMonet(this) && Prefs.monetSupported())
+            theme.applyStyle(R.style.ThemeOverlay_Dolce_Monet, true)
         super.onCreate(savedInstanceState)
     }
 
@@ -55,7 +58,7 @@ open class BaseActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (appliedTheme != null && appliedTheme != Prefs.effectiveTheme(this)) recreate()
+        if (appliedTheme != null && appliedTheme != Prefs.effectiveTheme(this) + "|" + Prefs.isMonet(this)) recreate()
         else applyPinkFont()
     }
 }

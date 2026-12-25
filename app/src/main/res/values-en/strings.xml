@@ -70,6 +70,9 @@
     <string name="night_mode_desc">Turn off to use light mode</string>
     <string name="theme_select">Theme</string>
     <string name="theme_select_desc">Choose a theme style that suits you</string>
+    <string name="monet_title">Monet colors</string>
+    <string name="monet_desc">Match app colors to your wallpaper</string>
+    <string name="monet_unsupported">Android version too old for Monet colors (Android 12+ required)</string>
     <string name="theme_white">白色回忆</string>
     <string name="theme_dark">夜黑风高</string>
     <string name="theme_system">跟随系统</string>
