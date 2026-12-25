@@ -1,9 +1,9 @@
-plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
+plugins { id("com.android.application") }
 android {
     namespace = "com.sjiashuo.dolcemusic"
-    compileSdk = 34
+    compileSdk = 37
     defaultConfig {
-        applicationId = "com.sjiashuo.dolcemusic"; minSdk = 24; targetSdk = 34
+        applicationId = "com.sjiashuo.dolcemusic"; minSdk = 21; targetSdk = 37
         versionCode = 2; versionName = "1.1"
         // 只保留应用支持的五种语言,裁掉第三方库自带的其他语言资源,减小安装包
         resConfigs("zh", "en", "ko", "ja", "hi")
@@ -11,7 +11,6 @@ android {
     packaging { resources { excludes += setOf("/META-INF/{AL2.0,LGPL2.1}") } }
     buildFeatures { viewBinding = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
-    kotlinOptions { jvmTarget = "17" }
 }
 dependencies {
     implementation("androidx.appcompat:appcompat:1.7.0")
