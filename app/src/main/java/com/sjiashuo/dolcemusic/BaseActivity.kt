@@ -5,6 +5,8 @@ import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
 /**
  * 所有界面的基类:红粉青蛾主题要在界面创建前套上粉色主题(配色),
@@ -31,16 +33,31 @@ open class BaseActivity : AppCompatActivity() {
 
     override fun setContentView(view: View?) {
         super.setContentView(view)
+        applyStatusBarInset()
         applyPinkFont()
+    }
+
+    /** targetSdk 35+ 系统强制沉浸式,内容会顶到状态栏下面;给根布局加上状态栏高度的顶部内边距 */
+    private fun applyStatusBarInset() {
+        val root = findViewById<ViewGroup>(android.R.id.content)?.getChildAt(0) ?: return
+        val baseTop = root.paddingTop
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val top = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
+            v.setPadding(v.paddingLeft, baseTop + top, v.paddingRight, v.paddingBottom)
+            insets
+        }
+        ViewCompat.requestApplyInsets(root)
     }
 
     override fun setContentView(layoutResID: Int) {
         super.setContentView(layoutResID)
+        applyStatusBarInset()
         applyPinkFont()
     }
 
     override fun setContentView(view: View?, params: ViewGroup.LayoutParams?) {
         super.setContentView(view, params)
+        applyStatusBarInset()
         applyPinkFont()
     }
 
