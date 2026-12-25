@@ -25,7 +25,7 @@ open class BaseActivity : AppCompatActivity() {
         if (Prefs.isPink(this)) setTheme(R.style.Theme_Dolce_Pink)
         // 莫奈取色:安卓12+按壁纸颜色套系统动态色覆盖强调色和渐变
         if (Prefs.isMonet(this) && Prefs.monetSupported())
-            theme.applyStyle(R.style.ThemeOverlay_Dolce_Monet, true)
+            theme.applyStyle(R.style.ThemeOverlayDolceMonet, true)
         super.onCreate(savedInstanceState)
     }
 

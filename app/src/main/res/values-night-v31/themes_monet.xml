@@ -1,5 +1,5 @@
 <resources>
-    <style name="ThemeOverlay.Dolce.Monet">
+    <style name="ThemeOverlayDolceMonet">
         <item name="dolceAccent">@android:color/system_accent1_200</item>
         <item name="dolceHeader">@android:color/system_neutral1_900</item>
         <item name="dolceToolbar">@android:color/system_neutral1_800</item>
