@@ -11,5 +11,5 @@
             android:gravity="center" android:padding="24dp"
             android:text="@string/playlist_empty" android:textColor="?attr/dolceTextSecondary" android:textSize="16sp" android:fontFamily="?attr/dolceFontLight" android:visibility="gone" />
     </FrameLayout>
-    <com.sjiashuo.dolcemusic.MiniPlayerView android:id="@+id/miniPlayer" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.sjiashuo.dolcemusic.MiniPlayerView android:id="@+id/miniPlayer" android:layout_marginTop="-72dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
 </LinearLayout>
