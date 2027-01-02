@@ -97,18 +97,7 @@ class SettingsActivity : BaseActivity() {
                 if (Prefs.playerUi(this) == "common") R.string.player_ui_common else R.string.player_ui_simple)
         }
         refreshPlayerUi()
-        b.rowPlayerUi.setOnClickListener {
-            val names = arrayOf(getString(R.string.player_ui_simple), getString(R.string.player_ui_common))
-            val checked = if (Prefs.playerUi(this) == "common") 1 else 0
-            MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.player_ui)
-                .setSingleChoiceItems(names, checked) { dialog, which ->
-                    dialog.dismiss()
-                    Prefs.setPlayerUi(this, if (which == 1) "common" else "simple")
-                    refreshPlayerUi()
-                }
-                .show().also { Fonts.applyDialog(it) }
-        }
+        b.rowPlayerUi.setOnClickListener { showPlayerUiPicker { refreshPlayerUi() } }
         // 高级:下雪效果 / 换背景
         b.switchSnow.isChecked = Prefs.isSnow(this)
         b.switchSnow.setOnCheckedChangeListener { _, on -> Prefs.setSnow(this, on) }
@@ -224,4 +213,77 @@ class SettingsActivity : BaseActivity() {
             if (Battery.isIgnoring(this)) R.string.battery_done else R.string.battery_not_done
         )
     }
+}
+
+/** 播放器界面选择:照系统导航方式页,左右两张大卡片,选中蓝框 */
+private fun android.app.Activity.showPlayerUiPicker(onDone: () -> Unit) {
+    val ctx = this
+    val d = resources.displayMetrics.density
+    fun dp(v: Int) = (v * d).toInt()
+    val current = Prefs.playerUi(ctx)
+    lateinit var dialog: androidx.appcompat.app.AlertDialog
+    fun card(tag: String, label: Int, preview: (android.widget.FrameLayout) -> Unit): android.widget.LinearLayout {
+        val frame = android.widget.FrameLayout(ctx).apply {
+            layoutParams = android.widget.LinearLayout.LayoutParams(-1, dp(300))
+            background = android.graphics.drawable.GradientDrawable().apply {
+                cornerRadius = dp(24).toFloat()
+                setColor(if (tag == "common") android.graphics.Color.parseColor("#7E8894")
+                    else android.graphics.Color.parseColor("#1B2A4A"))
+                if (current == tag) setStroke(dp(3), android.graphics.Color.parseColor("#2E7CF6"))
+            }
+            clipToOutline = true
+            outlineProvider = object : android.view.ViewOutlineProvider() {
+                override fun getOutline(v: android.view.View, o: android.graphics.Outline) =
+                    o.setRoundRect(0, 0, v.width, v.height, dp(24).toFloat())
+            }
+        }
+        preview(frame)
+        val col = android.widget.LinearLayout(ctx).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            layoutParams = android.widget.LinearLayout.LayoutParams(0, -2, 1f)
+                .apply { marginStart = dp(6); marginEnd = dp(6) }
+            addView(frame)
+            addView(android.widget.TextView(ctx).apply {
+                text = getString(label); textSize = 17f; gravity = android.view.Gravity.CENTER
+                setPadding(0, dp(12), 0, dp(4))
+                setTextColor(if (current == tag) android.graphics.Color.parseColor("#2E7CF6")
+                    else Prefs.themeColor(ctx, R.attr.dolceTextPrimary))
+            })
+            setOnClickListener {
+                Prefs.setPlayerUi(ctx, tag); dialog.dismiss(); onDone()
+            }
+        }
+        return col
+    }
+    fun dot(parent: android.widget.FrameLayout, w: Int, h: Int, color: String, gravity: Int, top: Int, radius: Int = 12) {
+        parent.addView(android.view.View(ctx).apply {
+            layoutParams = android.widget.FrameLayout.LayoutParams(dp(w), dp(h), gravity)
+                .apply { topMargin = dp(top); marginStart = dp(14); marginEnd = dp(14) }
+            background = android.graphics.drawable.GradientDrawable().apply {
+                cornerRadius = dp(radius).toFloat()
+                setColor(android.graphics.Color.parseColor(color))
+            }
+        })
+    }
+    val row = android.widget.LinearLayout(ctx).apply {
+        orientation = android.widget.LinearLayout.HORIZONTAL
+        setPadding(dp(14), dp(18), dp(14), dp(10))
+        addView(card("simple", R.string.player_ui_simple) { f ->
+            dot(f, 110, 190, "#3E6FB5", android.view.Gravity.TOP or android.view.Gravity.CENTER_HORIZONTAL, 26, 16)
+            dot(f, 120, 12, "#FFFFFF", android.view.Gravity.TOP or android.view.Gravity.CENTER_HORIZONTAL, 232, 6)
+            dot(f, 44, 44, "#00000000", android.view.Gravity.TOP or android.view.Gravity.CENTER_HORIZONTAL, 252, 22)
+        })
+        addView(card("common", R.string.player_ui_common) { f ->
+            dot(f, 118, 118, "#4A5560", android.view.Gravity.TOP or android.view.Gravity.CENTER_HORIZONTAL, 22, 12)
+            dot(f, 120, 5, "#111111", android.view.Gravity.TOP or android.view.Gravity.CENTER_HORIZONTAL, 162, 3)
+            dot(f, 90, 13, "#111111", android.view.Gravity.TOP or android.view.Gravity.CENTER_HORIZONTAL, 184, 6)
+            dot(f, 52, 52, "#0A0A0A", android.view.Gravity.TOP or android.view.Gravity.CENTER_HORIZONTAL, 216, 16)
+        })
+    }
+    dialog = MaterialAlertDialogBuilder(ctx)
+        .setTitle(R.string.player_ui)
+        .setView(row)
+        .setNegativeButton(R.string.cancel, null)
+        .create()
+    dialog.show().also { Fonts.applyDialog(it) }
 }

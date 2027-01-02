@@ -8,7 +8,7 @@
         <ImageView android:id="@+id/art" android:layout_width="match_parent" android:layout_height="match_parent"
             android:scaleType="centerCrop" android:background="@drawable/bg_cover_card" android:clipToOutline="true" />
         <ScrollView android:id="@+id/lyricsScroll" android:layout_width="match_parent" android:layout_height="match_parent"
-            android:background="#E6E9ED" android:padding="20dp" android:visibility="gone" android:scrollbars="none">
+            android:background="#00000000" android:padding="20dp" android:visibility="gone" android:scrollbars="none">
             <LinearLayout android:id="@+id/lyricsList" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="vertical" />
         </ScrollView>
@@ -52,6 +52,8 @@
             android:src="@drawable/ic_lyrics" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/lyrics" />
         <ImageButton android:id="@+id/favorite" android:layout_width="56dp" android:layout_height="52dp" android:padding="13dp"
             android:src="@drawable/ic_favorite_border" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/favorite" />
+        <ImageButton android:id="@+id/queueBtn" android:layout_width="56dp" android:layout_height="52dp" android:padding="13dp"
+            android:src="@drawable/ic_playlist" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@null" />
         <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
         <ImageButton android:id="@+id/more" android:layout_width="52dp" android:layout_height="52dp" android:padding="14dp"
             android:src="@drawable/ic_more" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@null" />

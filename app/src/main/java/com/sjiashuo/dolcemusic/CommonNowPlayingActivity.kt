@@ -19,6 +19,9 @@ class CommonNowPlayingActivity : BaseActivity() {
     private var dragging = false
     private var lastId: String? = null
     private var lyricsShown = false
+    private var lyricLines: List<LyricLine> = emptyList()
+    private var lyricViews: List<TextView> = emptyList()
+    private var currentLyric = -2
     private val handler = Handler(Looper.getMainLooper())
     private val pool = Executors.newSingleThreadExecutor()
     private val listener = object : Player.Listener { override fun onEvents(p: Player, e: Player.Events) = update() }
@@ -60,6 +63,8 @@ class CommonNowPlayingActivity : BaseActivity() {
             Prefs.toggleFavorite(this, id); Library.resortFavorites(this); update()
         }
         b.more.setOnClickListener { MoreMenu.show(this, b.more) }
+        b.queueBtn.setColorFilter(Color.parseColor("#111111"))
+        b.queueBtn.setOnClickListener { showQueue() }
         b.seek.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(sb: SeekBar, p: Int, fromUser: Boolean) {
                 if (fromUser) b.pos.text = fmt(p.toLong())
@@ -91,6 +96,34 @@ class CommonNowPlayingActivity : BaseActivity() {
             b.seek.progress = p.currentPosition.toInt()
             b.pos.text = fmt(p.currentPosition); b.dur.text = fmt(dur)
         }
+        if (lyricsShown && lyricLines.isNotEmpty()) highlightLyric(p.currentPosition)
+    }
+
+    private fun highlightLyric(pos: Long) {
+        var idx = lyricLines.indexOfLast { it.timeMs <= pos }
+        if (idx < 0) idx = 0
+        if (idx == currentLyric) return
+        currentLyric = idx
+        lyricViews.forEachIndexed { i, v ->
+            v.setTextColor(if (i == idx) Color.parseColor("#0A0A0A") else Color.parseColor("#5A646E"))
+            v.textSize = if (i == idx) 30f else 26f
+        }
+        lyricViews.getOrNull(idx)?.let { v ->
+            b.lyricsScroll.smoothScrollTo(0, (v.top - b.lyricsScroll.height / 3).coerceAtLeast(0))
+        }
+    }
+
+    private fun showQueue() {
+        val p = player ?: return
+        val titles = (0 until p.mediaItemCount).map { i ->
+            val item = p.getMediaItemAt(i)
+            val song = Library.songs.firstOrNull { it.id.toString() == item.mediaId }
+            (if (i == p.currentMediaItemIndex) "▶ " else "") + (song?.title ?: item.mediaMetadata.title ?: "")
+        }
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.now_playing)
+            .setItems(titles.toTypedArray()) { _, which -> p.seekTo(which, 0L); p.play() }
+            .show().also { Fonts.applyDialog(it) }
     }
 
     private fun update() {
@@ -110,8 +143,32 @@ class CommonNowPlayingActivity : BaseActivity() {
             b.title.text = song?.title ?: item.mediaMetadata.title ?: ""
             b.artist.text = song?.artist ?: item.mediaMetadata.artist ?: ""
             if (song != null) ArtLoader.load(b.art, song, 1024) else ArtLoader.load(b.art, item, 1024)
+            applyCoverColor(song)
             if (lyricsShown) loadLyrics()
             progress()
+        }
+    }
+
+    /** 背景按专辑图取色:封面平均色调成灰调铺满,跟参考图一样 */
+    private fun applyCoverColor(song: Song?) {
+        val item = player?.currentMediaItem ?: return
+        pool.execute {
+            val bmp = when {
+                song != null && CustomSongs.coverFile(applicationContext, song.id).exists() ->
+                    android.graphics.BitmapFactory.decodeFile(CustomSongs.coverFile(applicationContext, song.id).path)
+                song != null -> ArtLoader.embedded(applicationContext, song.uri, 128)
+                else -> item.localConfiguration?.uri?.let { ArtLoader.embedded(applicationContext, it, 128) }
+            } ?: return@execute
+            val small = android.graphics.Bitmap.createScaledBitmap(bmp, 16, 16, true)
+            var r = 0L; var g = 0L; var bl = 0L
+            for (x in 0 until 16) for (y in 0 until 16) {
+                val c = small.getPixel(x, y); r += Color.red(c); g += Color.green(c); bl += Color.blue(c)
+            }
+            val n = 256L
+            // 向中灰靠拢,保证黑字可读
+            fun mix(v: Long) = ((v / n) * 0.45 + 128 * 0.55).toInt().coerceIn(96, 176)
+            val bg = Color.rgb(mix(r), mix(g), mix(bl))
+            runOnUiThread { b.root.setBackgroundColor(bg) }
         }
     }
 
@@ -123,16 +180,23 @@ class CommonNowPlayingActivity : BaseActivity() {
             val lines = Lyrics.load(applicationContext, song?.fileName, song?.title, song?.path,
                 song?.uri?.toString(), dur)
             runOnUiThread {
+                lyricLines = lines; currentLyric = -2
                 b.lyricsList.removeAllViews()
                 if (lines.isEmpty()) {
+                    lyricViews = emptyList()
                     b.lyricsList.addView(TextView(this).apply {
-                        text = getString(R.string.no_lyrics); textSize = 16f; setTextColor(Color.DKGRAY)
+                        text = getString(R.string.no_lyrics); textSize = 20f
+                        gravity = android.view.Gravity.CENTER; setTextColor(Color.parseColor("#3A444E"))
                     })
-                } else lines.forEach { line ->
-                    b.lyricsList.addView(TextView(this).apply {
-                        text = line.text; textSize = 17f; setTextColor(Color.parseColor("#222222"))
-                        setPadding(0, 10, 0, 10)
-                    })
+                } else {
+                    lyricViews = lines.map { line ->
+                        TextView(this).apply {
+                            text = line.text; textSize = 26f
+                            gravity = android.view.Gravity.CENTER
+                            setTextColor(Color.parseColor("#5A646E"))
+                            setPadding(0, 26, 0, 26)
+                        }.also { b.lyricsList.addView(it) }
+                    }
                 }
             }
         }
