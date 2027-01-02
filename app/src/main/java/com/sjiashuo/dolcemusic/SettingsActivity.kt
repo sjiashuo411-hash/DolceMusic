@@ -285,5 +285,6 @@ private fun android.app.Activity.showPlayerUiPicker(onDone: () -> Unit) {
         .setView(row)
         .setNegativeButton(R.string.cancel, null)
         .create()
-    dialog.show().also { Fonts.applyDialog(it) }
+    dialog.show()
+    Fonts.applyDialog(dialog)
 }
