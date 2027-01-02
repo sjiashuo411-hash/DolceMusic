@@ -23,33 +23,12 @@ class MiniPlayerView(ctx: Context, attrs: AttributeSet?) : FrameLayout(ctx, attr
         b.root.setOnClickListener { openNowPlaying() }
         b.miniPlay.setOnClickListener { player?.let { if (it.isPlaying) it.pause() else it.play() } }
         setupSwipe()
-        b.miniNext.setOnClickListener { player?.seekToNext() }
-        b.root.outlineProvider = rounded(32f)
-        b.root.clipToOutline = true
-        b.miniArt.outlineProvider = rounded(10f)
-        b.miniArt.clipToOutline = true
-    }
-
-    private fun rounded(radius: Float) = object : android.view.ViewOutlineProvider() {
-        override fun getOutline(v: View, o: android.graphics.Outline) =
-            o.setRoundRect(0, 0, v.width, v.height, radius * resources.displayMetrics.density)
-    }
-
-    /** 播放条悬浮在内容上方,给列表留出底部空间 */
-    private fun padLists(v: View) {
-        if (v is androidx.recyclerview.widget.RecyclerView) {
-            val bottom = if (visibility == View.VISIBLE) height else 0
-            if (v.paddingBottom != bottom) {
-                v.clipToPadding = false
-                v.setPadding(v.paddingLeft, v.paddingTop, v.paddingRight, bottom)
-            }
-        }
-        if (v is android.view.ViewGroup) for (i in 0 until v.childCount) padLists(v.getChildAt(i))
     }
 
     /** 点底部音乐栏:播放页一镜到底向上展开 */
     private fun openNowPlaying() {
-        context.startActivity(Intent(context, NowPlayingActivity::class.java))
+        context.startActivity(Intent(context,
+            if (Prefs.playerUi(context) == "common") CommonNowPlayingActivity::class.java else NowPlayingActivity::class.java))
         (context as? android.app.Activity)?.overridePendingTransition(R.anim.np_enter, R.anim.np_hold)
     }
 
@@ -106,12 +85,9 @@ class MiniPlayerView(ctx: Context, attrs: AttributeSet?) : FrameLayout(ctx, attr
         }
         b.miniPlay.setImageResource(if (p.isPlaying) R.drawable.pause_light else R.drawable.play_light)
         progress()
-        b.miniGlass.invalidate()
     }
 
     private fun progress() {
-        (parent as? View)?.let { padLists(it) }
-        b.miniGlass.invalidate()
         val p = player ?: return
         val d = p.duration
         if (d > 0) b.miniProgress.progress = (p.currentPosition * 1000 / d).toInt()

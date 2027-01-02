@@ -13,6 +13,9 @@
     <TextView android:id="@+id/selAdd" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center"
         android:paddingHorizontal="10dp" android:text="@string/add_to_playlist" android:textSize="14sp" android:textColor="?attr/dolceAccent"
         android:background="?attr/selectableItemBackgroundBorderless" />
+    <TextView android:id="@+id/selCustom" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center"
+        android:paddingHorizontal="10dp" android:text="@string/custom_song" android:textSize="14sp" android:textColor="?attr/dolceAccent"
+        android:background="?attr/selectableItemBackgroundBorderless" />
     <TextView android:id="@+id/selDelete" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center"
         android:paddingHorizontal="10dp" android:text="@string/delete" android:textSize="14sp" android:textColor="#E81123"
         android:background="?attr/selectableItemBackgroundBorderless" />

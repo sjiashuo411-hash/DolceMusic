@@ -27,5 +27,5 @@
             android:paddingHorizontal="32dp" android:paddingVertical="10dp" android:text="@string/scan_music" android:textSize="17sp"
             android:textStyle="bold" android:textColor="#FFFFFF" android:background="?attr/dolceScanButton" android:stateListAnimator="@null" />
     </LinearLayout>
-    <com.sjiashuo.dolcemusic.MiniPlayerView android:id="@+id/miniPlayer" android:layout_marginTop="-72dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.sjiashuo.dolcemusic.MiniPlayerView android:id="@+id/miniPlayer" android:layout_width="match_parent" android:layout_height="wrap_content" />
 </LinearLayout>

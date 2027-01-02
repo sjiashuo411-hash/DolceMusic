@@ -202,4 +202,19 @@
     <string name="uninstall_title">确定要卸载吗？</string>
     <string name="uninstall_content">卸载后本地歌单和播放记录将保留在设备中，确定要离开 Dolce Music 吗？</string>
     <string name="shortcut_easter_egg">不要啊，你只是在挪动图标对吗😨</string>
+    <string name="custom_song">自定义歌曲</string>
+    <string name="custom_cover_hint">点封面换图片</string>
+    <string name="custom_title">歌名</string>
+    <string name="custom_artist">歌手</string>
+    <string name="custom_album">专辑</string>
+    <string name="custom_saved">已保存</string>
+    <string name="custom_reset">恢复原始信息</string>
+    <string name="custom_one_only">自定义一次只能选一首歌</string>
+    <string name="player_ui">播放器界面</string>
+    <string name="player_ui_desc">点底部音乐栏打开的播放界面样式</string>
+    <string name="player_ui_simple">简洁</string>
+    <string name="player_ui_common">常见</string>
+    <string name="lyrics">歌词</string>
+    <string name="no_lyrics">暂无歌词</string>
+    <string name="save">保存</string>
 </resources>

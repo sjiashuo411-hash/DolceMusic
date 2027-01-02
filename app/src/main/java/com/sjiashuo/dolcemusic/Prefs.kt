@@ -33,6 +33,10 @@ object Prefs {
     fun setMonet(c: Context, v: Boolean) { sp(c).edit().putBoolean("monet", v).apply() }
     fun monetSupported() = android.os.Build.VERSION.SDK_INT >= 31
 
+    /** 外观:播放器界面 simple 简洁(原版) / common 常见 */
+    fun playerUi(c: Context) = sp(c).getString("player_ui", "simple") ?: "simple"
+    fun setPlayerUi(c: Context, v: String) { sp(c).edit().putString("player_ui", v).apply() }
+
     /** 当前实际是不是深色(小组件配色用):跟随系统时看系统夜间状态 */
     fun isNight(c: Context): Boolean = when (effectiveTheme(c)) {
         "dark" -> true

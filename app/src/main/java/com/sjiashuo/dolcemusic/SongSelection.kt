@@ -33,6 +33,16 @@ class SelectionBar(
                 PlaylistUi.showAddDialog(root.context, songs.map { it.id }) { adapter.exitSelection() }
             }
         }
+        root.findViewById<View>(R.id.selCustom).setOnClickListener {
+            val songs = adapter.selectedSongs()
+            if (songs.size == 1) {
+                root.context.startActivity(android.content.Intent(root.context, EditSongActivity::class.java)
+                    .putExtra("songId", songs[0].id))
+                adapter.exitSelection()
+            } else {
+                Toast.makeText(root.context, R.string.custom_one_only, Toast.LENGTH_SHORT).show()
+            }
+        }
         root.findViewById<View>(R.id.selDelete).setOnClickListener {
             val songs = adapter.selectedSongs()
             if (songs.isNotEmpty()) onDelete(songs)

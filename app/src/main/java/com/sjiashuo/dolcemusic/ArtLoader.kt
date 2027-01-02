@@ -25,12 +25,34 @@ object ArtLoader {
     private val pool = Executors.newFixedThreadPool(3)
     private val main = Handler(Looper.getMainLooper())
 
-    fun load(v: ImageView, s: Song, size: Int = 256, placeholder: Int = R.drawable.ic_missing_album_art) =
+    fun load(v: ImageView, s: Song, size: Int = 256, placeholder: Int = R.drawable.ic_missing_album_art) {
+        val cf = CustomSongs.coverFile(v.context, s.id)
+        if (cf.exists()) {
+            v.setTag(R.id.art_tag, "custom${s.id}@${cf.lastModified()}")
+            pool.execute {
+                val bmp = BitmapFactory.decodeFile(cf.path)
+                if (bmp != null) main.post { v.setImageBitmap(bmp) }
+            }
+            return
+        }
         load(v, s.uri, size, placeholder)
+    }
 
     /** [fallback]:歌曲没有封面(或读取失败)时显示的图片(播放界面用所选的默认背景);有封面时不会闪现它 */
     fun load(v: ImageView, item: MediaItem, size: Int = 256, placeholder: Int = R.drawable.ic_missing_album_art, fallback: (() -> android.graphics.drawable.Drawable?)? = null) {
         val uri = item.localConfiguration?.uri ?: return
+        val id = item.mediaId.toLongOrNull()
+        if (id != null) {
+            val cf = CustomSongs.coverFile(v.context, id)
+            if (cf.exists()) {
+                v.setTag(R.id.art_tag, "custom$id@${cf.lastModified()}")
+                pool.execute {
+                    val bmp = BitmapFactory.decodeFile(cf.path)
+                    if (bmp != null) main.post { v.setImageBitmap(bmp) }
+                }
+                return
+            }
+        }
         load(v, uri, size, placeholder, fallback)
     }
 

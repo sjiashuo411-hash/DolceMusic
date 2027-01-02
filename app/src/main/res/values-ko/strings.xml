@@ -201,4 +201,19 @@
     <string name="intro_enter">앱 들어가기</string>
     <string name="uninstall_title">정말 삭제하시겠습니까?</string>
     <string name="uninstall_content">로컬 재생 목록과 재생 기록은 기기에 남아 있습니다. Dolce Music을 떠나시겠습니까?</string>
+    <string name="custom_song">Customize song</string>
+    <string name="custom_cover_hint">Tap cover to change image</string>
+    <string name="custom_title">Title</string>
+    <string name="custom_artist">Artist</string>
+    <string name="custom_album">Album</string>
+    <string name="custom_saved">Saved</string>
+    <string name="custom_reset">Restore original</string>
+    <string name="custom_one_only">Select one song to customize</string>
+    <string name="player_ui">Player interface</string>
+    <string name="player_ui_desc">Style of the player opened from the bottom bar</string>
+    <string name="player_ui_simple">Simple</string>
+    <string name="player_ui_common">Common</string>
+    <string name="lyrics">Lyrics</string>
+    <string name="no_lyrics">No lyrics</string>
+    <string name="save">Save</string>
 </resources>

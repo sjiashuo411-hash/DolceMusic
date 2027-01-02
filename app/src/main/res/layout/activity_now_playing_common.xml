@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 常见播放器界面:灰底、大封面卡片、进度、居中歌名歌手、黑色方圆播放键、底部睡眠/歌词/收藏 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+    android:background="#7E8894" android:fitsSystemWindows="true" android:paddingHorizontal="22dp">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.25"
+        android:layout_marginTop="28dp">
+        <ImageView android:id="@+id/art" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:scaleType="centerCrop" android:background="@drawable/bg_cover_card" android:clipToOutline="true" />
+        <ScrollView android:id="@+id/lyricsScroll" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:background="#E6E9ED" android:padding="20dp" android:visibility="gone" android:scrollbars="none">
+            <LinearLayout android:id="@+id/lyricsList" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </ScrollView>
+    </FrameLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical"
+        android:layout_marginTop="26dp">
+        <TextView android:id="@+id/pos" android:layout_width="52dp" android:layout_height="wrap_content"
+            android:textColor="#111111" android:textSize="15sp" android:text="00:00" />
+        <SeekBar android:id="@+id/seek" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:progressTint="#111111" android:thumbTint="#111111" android:progressBackgroundTint="#5A646E" />
+        <TextView android:id="@+id/dur" android:layout_width="52dp" android:layout_height="wrap_content" android:gravity="end"
+            android:textColor="#111111" android:textSize="15sp" android:text="00:00" />
+    </LinearLayout>
+    <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="30dp" android:gravity="center" android:maxLines="2" android:ellipsize="end"
+        android:textColor="#111111" android:textSize="24sp" />
+    <TextView android:id="@+id/artist" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="14dp" android:gravity="center" android:singleLine="true" android:ellipsize="end"
+        android:textColor="#2B333B" android:textSize="17sp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical"
+        android:layout_marginTop="26dp">
+        <ImageButton android:id="@+id/repeat" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1"
+            android:padding="13dp" android:src="@drawable/ic_repeat" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@null" />
+        <ImageButton android:id="@+id/prev" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1"
+            android:padding="13dp" android:scaleType="fitCenter" android:src="@drawable/previous_light" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@null" />
+        <ImageButton android:id="@+id/play" android:layout_width="76dp" android:layout_height="76dp" android:padding="22dp"
+            android:scaleType="fitCenter" android:src="@drawable/play_light" android:background="@drawable/bg_play_square" android:contentDescription="@null" />
+        <ImageButton android:id="@+id/next" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1"
+            android:padding="13dp" android:scaleType="fitCenter" android:src="@drawable/skip_light" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@null" />
+        <ImageButton android:id="@+id/shuffle" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1"
+            android:padding="13dp" android:src="@drawable/ic_shuffle" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@null" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical"
+        android:layout_marginTop="18dp" android:layout_marginBottom="18dp">
+        <ImageButton android:id="@+id/back" android:layout_width="52dp" android:layout_height="52dp" android:padding="14dp"
+            android:src="@drawable/ic_collapse" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@null" />
+        <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+        <ImageButton android:id="@+id/sleep" android:layout_width="56dp" android:layout_height="52dp" android:padding="13dp"
+            android:src="@drawable/ic_moon" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/sleep_timer" />
+        <ImageButton android:id="@+id/lyricsBtn" android:layout_width="56dp" android:layout_height="52dp" android:padding="13dp"
+            android:src="@drawable/ic_lyrics" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/lyrics" />
+        <ImageButton android:id="@+id/favorite" android:layout_width="56dp" android:layout_height="52dp" android:padding="13dp"
+            android:src="@drawable/ic_favorite_border" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/favorite" />
+        <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+        <ImageButton android:id="@+id/more" android:layout_width="52dp" android:layout_height="52dp" android:padding="14dp"
+            android:src="@drawable/ic_more" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@null" />
+    </LinearLayout>
+</LinearLayout>

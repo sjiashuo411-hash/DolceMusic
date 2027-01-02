@@ -201,4 +201,19 @@
     <string name="intro_enter">アプリに入る</string>
     <string name="uninstall_title">アンインストールしますか？</string>
     <string name="uninstall_content">ローカルのプレイリストと再生履歴はデバイスに残ります。Dolce Music を離れますか？</string>
+    <string name="custom_song">Customize song</string>
+    <string name="custom_cover_hint">Tap cover to change image</string>
+    <string name="custom_title">Title</string>
+    <string name="custom_artist">Artist</string>
+    <string name="custom_album">Album</string>
+    <string name="custom_saved">Saved</string>
+    <string name="custom_reset">Restore original</string>
+    <string name="custom_one_only">Select one song to customize</string>
+    <string name="player_ui">Player interface</string>
+    <string name="player_ui_desc">Style of the player opened from the bottom bar</string>
+    <string name="player_ui_simple">Simple</string>
+    <string name="player_ui_common">Common</string>
+    <string name="lyrics">Lyrics</string>
+    <string name="no_lyrics">No lyrics</string>
+    <string name="save">Save</string>
 </resources>

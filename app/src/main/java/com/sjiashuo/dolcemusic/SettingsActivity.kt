@@ -91,6 +91,24 @@ class SettingsActivity : BaseActivity() {
             b.monetDesc.text = getString(R.string.monet_unsupported)
             b.rowMonet.alpha = 0.45f
         }
+        // 外观:播放器界面 简洁 / 常见
+        fun refreshPlayerUi() {
+            b.playerUiValue.text = getString(
+                if (Prefs.playerUi(this) == "common") R.string.player_ui_common else R.string.player_ui_simple)
+        }
+        refreshPlayerUi()
+        b.rowPlayerUi.setOnClickListener {
+            val names = arrayOf(getString(R.string.player_ui_simple), getString(R.string.player_ui_common))
+            val checked = if (Prefs.playerUi(this) == "common") 1 else 0
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.player_ui)
+                .setSingleChoiceItems(names, checked) { dialog, which ->
+                    dialog.dismiss()
+                    Prefs.setPlayerUi(this, if (which == 1) "common" else "simple")
+                    refreshPlayerUi()
+                }
+                .show().also { Fonts.applyDialog(it) }
+        }
         // 高级:下雪效果 / 换背景
         b.switchSnow.isChecked = Prefs.isSnow(this)
         b.switchSnow.setOnCheckedChangeListener { _, on -> Prefs.setSnow(this, on) }

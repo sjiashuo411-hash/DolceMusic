@@ -79,6 +79,9 @@ object Library {
         } catch (e: Exception) {
             return false
         }
+        // 自定义歌曲(用户改的歌名/歌手/专辑)覆盖显示,不改原文件
+        val customized = list.map { CustomSongs.apply(ctx, it) }
+        list.clear(); list.addAll(customized)
         // 收藏(星星)的歌默认排在前面,其余保持歌名顺序
         val favs = Prefs.favorites(ctx)
         songs = list.sortedByDescending { it.id in favs }
